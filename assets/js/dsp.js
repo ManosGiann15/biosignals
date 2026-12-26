@@ -1,0 +1,195 @@
+/* Signal processing used by the figures. Pure functions, no DOM:
+   also loadable from Node (see tests/check.js). */
+(function (g) {
+  "use strict";
+  const D = {};
+
+  /* repeatable random numbers, so a figure looks the same on every visit */
+  D.rng = function (seed) {
+    let a = seed >>> 0;
+    const u = () => {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    u.normal = () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+    return u;
+  };
+
+  D.mean = (x) => x.reduce((s, v) => s + v, 0) / x.length;
+  D.rms = (x) => Math.sqrt(x.reduce((s, v) => s + v * v, 0) / x.length);
+  D.p2p = (x) => { let a = Infinity, b = -Infinity; for (const v of x) { if (v < a) a = v; if (v > b) b = v; } return b - a; };
+  D.fullWave = (x) => x.map(Math.abs);
+  D.halfWave = (x) => x.map((v) => (v > 0 ? v : 0));
+
+  /* centred moving average over n samples */
+  D.movingAverage = function (x, n) {
+    const h = Math.floor(n / 2), c = new Float64Array(x.length + 1);
+    for (let i = 0; i < x.length; i++) c[i + 1] = c[i] + x[i];
+    return Array.from(x, (_, i) => {
+      const a = Math.max(0, i - h), b = Math.min(x.length, i + h + 1);
+      return (c[b] - c[a]) / (b - a);
+    });
+  };
+  D.movingRms = (x, n) => D.movingAverage(x.map((v) => v * v), n).map((v) => Math.sqrt(Math.max(0, v)));
+
+  /* running area under the curve */
+  D.integrate = function (x, fs) { let s = 0; return x.map((v) => (s += v / fs)); };
+
+  /* second-order Butterworth, run forwards then backwards (no delay) */
+  function biquad(x, b, a) {
+    const y = new Array(x.length);
+    let x1 = x[0], x2 = x[0], y1 = 0, y2 = 0;
+    const dc = (b[0] + b[1] + b[2]) / (1 + a[0] + a[1]);
+    y1 = y2 = x[0] * dc;
+    for (let i = 0; i < x.length; i++) {
+      const v = b[0] * x[i] + b[1] * x1 + b[2] * x2 - a[0] * y1 - a[1] * y2;
+      x2 = x1; x1 = x[i]; y2 = y1; y1 = v; y[i] = v;
+    }
+    return y;
+  }
+  function coeffs(type, fc, fs) {
+    const w = Math.tan((Math.PI * fc) / fs), n = 1 / (1 + Math.SQRT2 * w + w * w);
+    const a = [2 * (w * w - 1) * n, (1 - Math.SQRT2 * w + w * w) * n];
+    return type === "low" ? [[w * w * n, 2 * w * w * n, w * w * n], a] : [[n, -2 * n, n], a];
+  }
+  D.filter = function (x, type, fc, fs) {
+    const [b, a] = coeffs(type, fc, fs);
+    return biquad(biquad(x, b, a).reverse(), b, a).reverse();
+  };
+  D.bandpass = (x, lo, hi, fs) => D.filter(D.filter(x, "high", lo, fs), "low", hi, fs);
+
+  /* radix-2 FFT, in place */
+  D.fft = function (re, im) {
+    const n = re.length;
+    for (let i = 1, j = 0; i < n; i++) {
+      let bit = n >> 1;
+      for (; j & bit; bit >>= 1) j ^= bit;
+      j ^= bit;
+      if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; }
+    }
+    for (let len = 2; len <= n; len <<= 1) {
+      const ang = (-2 * Math.PI) / len;
+      for (let i = 0; i < n; i += len)
+        for (let k = 0; k < len / 2; k++) {
+          const c = Math.cos(ang * k), s = Math.sin(ang * k), p = i + k, q = p + len / 2;
+          const tr = re[q] * c - im[q] * s, ti = re[q] * s + im[q] * c;
+          re[q] = re[p] - tr; im[q] = im[p] - ti; re[p] += tr; im[p] += ti;
+        }
+    }
+  };
+
+  /* power spectral density by Welch's method (averaged, 50% overlap, Hann window) */
+  D.psd = function (x, fs, n = 512) {
+    const p = new Array(n / 2 + 1).fill(0);
+    let count = 0, wss = 0;
+    const w = Array.from({ length: n }, (_, i) => 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / n));
+    for (const v of w) wss += v * v;
+    for (let s = 0; s + n <= x.length; s += n / 2) {
+      const seg = x.slice(s, s + n), m = D.mean(seg);
+      const re = seg.map((v, i) => (v - m) * w[i]), im = new Array(n).fill(0);
+      D.fft(re, im);
+      for (let k = 0; k <= n / 2; k++) p[k] += (re[k] * re[k] + im[k] * im[k]) * (k && k < n / 2 ? 2 : 1);
+      count++;
+    }
+    return { f: p.map((_, k) => (k * fs) / n), p: p.map((v) => v / (count * fs * wss)) };
+  };
+  D.meanFreq = (s) => s.f.reduce((a, f, i) => a + f * s.p[i], 0) / s.p.reduce((a, v) => a + v, 0);
+  D.medianFreq = function (s) {
+    const half = s.p.reduce((a, v) => a + v, 0) / 2;
+    let c = 0;
+    for (let i = 0; i < s.p.length; i++) {
+      if (c + s.p[i] >= half) return s.f[i] + ((half - c) / s.p[i] - 0.5) * (s.f[1] - s.f[0]);
+      c += s.p[i];
+    }
+  };
+
+  /* size of a Morlet wavelet's match at one frequency, for every time */
+  D.wavelet = function (x, fs, freq, cycles = 6) {
+    const sd = cycles / (2 * Math.PI * freq), h = Math.ceil(3 * sd * fs);
+    const wr = [], wi = [];
+    let norm = 0;
+    for (let k = -h; k <= h; k++) {
+      const t = k / fs, e = Math.exp((-t * t) / (2 * sd * sd));
+      wr.push(e * Math.cos(2 * Math.PI * freq * t)); wi.push(e * Math.sin(2 * Math.PI * freq * t)); norm += e;
+    }
+    return (i) => {
+      let a = 0, b = 0;
+      for (let k = -h; k <= h; k++) { const v = x[i + k]; if (v !== undefined) { a += v * wr[k + h]; b += v * wi[k + h]; } }
+      return (2 * Math.hypot(a, b)) / norm;
+    };
+  };
+
+  /* ---- muscle model ----
+     A travelling action potential is modelled as three point sources (a
+     "tripole", Rosenfalck's values) that start at the junction, run to both
+     ends of the fibre and stop there. The voltage at an electrode is the sum of
+     source / distance. Lengths in mm, time in ms, speed in mm/ms (= m/s). */
+  const POLES = [[24.6, 0], [-35.4, 2.1], [10.8, 6.9]];
+  D.fibrePotential = function (t, zElec, depth, o) {
+    let v = 0;
+    for (const dir of [1, -1]) {
+      const end = dir > 0 ? o.len - o.nmj : o.nmj;
+      for (const [q, back] of POLES) {
+        const s = Math.min(Math.max(o.v * t - back * (o.stretch || 1), 0), end);
+        v += q / Math.hypot(o.nmj + dir * s - zElec, depth);
+      }
+    }
+    return v;
+  };
+  D.sfap = (t, e1, e2, depth, o) => D.fibrePotential(t, e1, depth, o) - D.fibrePotential(t, e2, depth, o);
+
+  /* one motor unit: fibres at slightly different depths, junctions and speeds */
+  D.makeUnit = function (seed, nFibres, depth, spread = 1) {
+    const r = D.rng(seed);
+    return Array.from({ length: nFibres }, () => ({
+      depth: depth + (r() - 0.5) * 3 * spread,
+      nmj: 40 + (r() - 0.5) * 9 * spread, len: 120, v: 4 + (r() - 0.5) * 0.7 * spread,
+    }));
+  };
+  /* its action potential, sampled at fs (Hz) for ms milliseconds */
+  D.muap = function (unit, fs, ms, e1 = 65, e2 = 85, slow = 1) {
+    const n = Math.round((ms * fs) / 1000), y = new Array(n).fill(0);
+    for (const f of unit)
+      for (let i = 0; i < n; i++) y[i] += D.sfap((i * 1000) / fs, e1, e2, f.depth, { ...f, v: f.v * slow });
+    return y;
+  };
+  /* firing times in seconds, with natural irregularity */
+  D.firing = function (rate, dur, seed, start = 0) {
+    const r = D.rng(seed), out = [];
+    for (let t = start + r() / rate; t < dur; t += Math.max(0.4, 1 + 0.15 * r.normal()) / rate) out.push(t);
+    return out;
+  };
+  D.addTrain = function (y, shape, times, fs, gain = 1) {
+    for (const t of times) {
+      const k = Math.round(t * fs);
+      for (let i = 0; i < shape.length && k + i < y.length; i++) y[k + i] += gain * shape[i];
+    }
+    return y;
+  };
+
+  /* EMG as the sum of many motor units. drive(t) in 0..1 switches units on:
+     small units first, bigger ones later, each firing faster as drive grows. */
+  D.simulateEmg = function (o) {
+    const { fs, dur, units = 30, seed = 1, drive, slow = 1 } = o;
+    const r = D.rng(seed), n = Math.round(fs * dur), y = new Array(n).fill(0);
+    for (let u = 0; u < units; u++) {
+      const size = u / (units - 1), thr = 0.75 * size;
+      const shape = D.muap(D.makeUnit(seed * 100 + u, 6, 7 + 5 * r(), 1.2), fs, 40 / slow, 65, 85, slow);
+      const gain = (0.35 + 1.5 * size) * (r() < 0.5 ? 1 : -1);
+      let t = r() * 0.1;
+      while (t < dur) {
+        const d = drive(t);
+        if (d > thr) {
+          D.addTrain(y, shape, [t], fs, gain);
+          t += Math.max(0.4, 1 + 0.18 * r.normal()) / (8 + 22 * (d - thr));
+        } else t += 0.01;
+      }
+    }
+    return y;
+  };
+
+  g.DSP = D;
+  if (typeof module !== "undefined") module.exports = D;
+})(typeof window !== "undefined" ? window : globalThis);

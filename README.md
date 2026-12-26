@@ -1,0 +1,96 @@
+# Biosignals study site
+
+Study notes with animations and tests, one page per signal. EMG is ready.
+Plain HTML, CSS and JavaScript: nothing to install or build.
+
+## Run it on your computer
+
+The tests are loaded from a file, so open the site through a small local server, not by double-clicking.
+
+```
+cd BiosignalStudy
+python -m http.server 8000 --protocol HTTP/1.1
+```
+
+Then open <http://localhost:8000>. Keep `--protocol HTTP/1.1` (Python 3.11 or newer): without it, the
+page sometimes hung while loading in Edge on Windows.
+
+## Publish it on GitHub Pages
+
+The parent folder `code` is already a git repository, so give this folder its own.
+
+1. Create an empty repository on GitHub, for example `biosignals`.
+2. In this folder:
+   ```
+   git init -b main
+   git add .
+   git status
+   git commit -m "EMG study site"
+   git remote add origin https://github.com/YOUR-NAME/biosignals.git
+   git push -u origin main
+   ```
+   Before the commit, check in `git status` that nothing from `source/` is listed. The professor's slides
+   stay on your computer: `.gitignore` excludes that folder.
+3. On GitHub: Settings, Pages, "Deploy from a branch", branch `main`, folder `/ (root)`.
+
+After a minute or so the site is at `https://YOUR-NAME.github.io/biosignals/`. All links are relative, so any
+repository name works.
+
+## Where things are
+
+| Path | What it is |
+|---|---|
+| `index.html` | Home page, one row per signal |
+| `emg/index.html` | The EMG notes |
+| `emg/generation.js`, `recording.js`, `processing.js` | The EMG figures: sections 1–5, 6–8, 9–10 |
+| `data/emg-questions.json` | All EMG questions |
+| `assets/css/site.css` | Design. Colors are at the top, for light and dark |
+| `assets/js/core.js` | Theme, table of contents, saving |
+| `assets/js/anim.js` | Figures: Play, Pause, Step, Restart, sliders, drawing |
+| `assets/js/quiz.js` | Tests, scores, review list |
+| `assets/js/dsp.js` | Signal math: filters, spectrum, simulated EMG |
+| `tests/check.js` | Content checks: `node tests/check.js` |
+| `source/` | The lecture slides. Not in git |
+
+## Change a question
+
+Each test in the JSON file has an `id` that matches `<div class="quiz" data-test="...">` on the page.
+
+```json
+{ "id": "s1-1", "type": "mc", "topic": "what EMG records",
+  "q": "What does EMG record?",
+  "options": [
+    { "t": "The right answer always comes first here" },
+    { "t": "A wrong answer", "why": "Why it is wrong" }
+  ],
+  "why": "Why the right answer is right",
+  "slides": [2], "link": "#s1-voluntary" }
+```
+
+- The page shuffles the options, so the right one is always **first in the file**. Use four.
+- Open questions use `"type": "open"` with `"model"` (the model answer) and `"points"` (a list to tick)
+  instead of `options` and `why`.
+- Exam questions also have `"section"`, from which section they come.
+- Answers are saved by `id`. If you change a question a lot, give it a new `id`.
+
+Run `node tests/check.js` afterwards.
+
+## Add the next signal
+
+Example: ECG.
+
+1. Put the slides in `source/`.
+2. Copy `emg/index.html` to `ecg/index.html`. Replace the text, keep the structure: `s1` to `s11`, `exam`,
+   `progress`, and the same links in the table of contents. At the bottom, change `bio.emg.read11` to
+   `bio.ecg.read11` and the question file to `../data/ecg-questions.json`.
+3. Write the figures in `ecg/*.js`. `Bio.stepper` makes a figure with steps, `Bio.figure` one with sliders or
+   buttons. The EMG files are examples. A figure needs `<div class="fig" id="...">` with a title and a note on the page.
+4. Create `data/ecg-questions.json` with `"signal": "ecg"`. This keeps its scores apart from EMG.
+5. In the home page `index.html`, turn the ECG row into a link like the EMG row.
+6. `tests/check.js` names the EMG files and slide count near the top. Copy it and change them.
+
+Give a new concept one color in `site.css`, in both light and dark, and always add a text label.
+
+## Font
+
+Atkinson Hyperlegible Next, included under the SIL Open Font License (`assets/fonts/LICENSE.txt`).

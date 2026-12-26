@@ -1,0 +1,5 @@
+# Lecture slides: never commit
+source/
+
+.DS_Store
+Thumbs.db

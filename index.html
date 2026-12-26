@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biosignals: study notes</title>
+<meta name="description" content="Study notes, animations and tests for a biosignals course.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/core.js"></script>
+</head>
+<body>
+<main class="home-main">
+  <h1>Biosignals, one signal at a time</h1>
+  <p class="lead">Notes, figures you can play, and tests. Each signal answers the same six questions: what produces it, what it looks like, how it is recorded, what corrupts it, how it is processed and what it is used for.</p>
+  <ul class="signals">
+    <li><a class="card" href="emg/index.html"><h2>EMG</h2><p>Electricity of the muscles. 10 sections with tests, a one-page summary and a final exam.<br><span class="go">Open the EMG notes</span></p>
+      <svg viewBox="0 0 220 56" role="img" aria-label="EMG: irregular bursts"><path d="" fill="none" stroke="var(--c-signal)" stroke-width="1.6" stroke-linejoin="round" id="emg-line"/></svg></a></li>
+    <li><div class="card later"><h2>ECG</h2><p>Electricity of the heart. Coming later.</p></div></li>
+    <li><div class="card later"><h2>EEG</h2><p>Electricity of the brain. Coming later.</p></div></li>
+    <li><div class="card later"><h2>fMRI</h2><p>Blood oxygen changes in the active brain. Coming later.</p></div></li>
+  </ul>
+  <p><button type="button" data-act="theme">Dark mode</button></p>
+</main>
+<script src="assets/js/dsp.js"></script>
+<script>
+  /* two simulated EMG bursts */
+  (function () {
+    const f = 1000, up = (t, a, b) => Math.max(0, Math.min(1, (t - a) / 0.1, (b - t) / 0.1));
+    const x = DSP.simulateEmg({ fs: f, dur: 1.1, seed: 4, units: 18, drive: (t) => 0.5 * up(t, 0.08, 0.42) + 0.85 * up(t, 0.62, 1.02) }), m = Math.max(...x.map(Math.abs));
+    document.getElementById("emg-line").setAttribute("d", "M" + x.map((v, i) => (i * 0.2).toFixed(1) + " " + (28 - (v / m) * 26).toFixed(1)).join("L"));
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,2101 @@
+{
+ "signal": "emg",
+ "name": "EMG",
+ "passMark": 0.85,
+ "tests": [
+  {
+   "id": "s1",
+   "title": "The big picture",
+   "questions": [
+    {
+     "id": "s1-1",
+     "type": "mc",
+     "topic": "what EMG records",
+     "q": "What does EMG record?",
+     "options": [
+      {
+       "t": "The electrical activity of skeletal muscles"
+      },
+      {
+       "t": "The mechanical force of skeletal muscles",
+       "why": "Force is the result of the contraction. EMG records the electricity that comes before it."
+      },
+      {
+       "t": "The electrical activity of the brain",
+       "why": "That is EEG. EMG listens to the muscle end of the chain."
+      },
+      {
+       "t": "The blood flow inside working muscles",
+       "why": "EMG measures voltages, not blood flow."
+      }
+     ],
+     "why": "EMG means recording (graphy) the electricity (electro) of muscle (myo), and it is applied to skeletal muscle.",
+     "slides": [
+      2
+     ],
+     "link": "#s1-voluntary"
+    },
+    {
+     "id": "s1-2",
+     "type": "mc",
+     "topic": "voluntary control",
+     "q": "What is special about skeletal muscle, compared with cardiac and smooth muscle?",
+     "options": [
+      {
+       "t": "It is under voluntary control"
+      },
+      {
+       "t": "It is the only muscle that contracts",
+       "why": "All three muscle types contract. The difference is who controls them."
+      },
+      {
+       "t": "It is the only muscle with cells",
+       "why": "Every muscle is made of cells."
+      },
+      {
+       "t": "It works without any nerve signal",
+       "why": "It is the opposite: a skeletal muscle waits for the command of a motor neuron."
+      }
+     ],
+     "why": "You can decide to contract a skeletal muscle. You cannot decide to contract the heart or the gut.",
+     "slides": [
+      2
+     ],
+     "link": "#s1-voluntary"
+    },
+    {
+     "id": "s1-3",
+     "type": "mc",
+     "topic": "surface vs intramuscular EMG",
+     "q": "You want to study one single motor unit in a deep muscle. Which method fits?",
+     "options": [
+      {
+       "t": "Intramuscular EMG, because it records locally"
+      },
+      {
+       "t": "Surface EMG, because it is non-invasive",
+       "why": "Being non-invasive is an advantage, but surface EMG sees only superficial muscles and many units at once."
+      },
+      {
+       "t": "Surface EMG, because it covers a larger area",
+       "why": "A larger area means more motor units mixed together. You want just one."
+      },
+      {
+       "t": "Intramuscular EMG, because it avoids the skin",
+       "why": "It does not avoid the skin; it goes through it. The reason to choose it is that it records locally."
+      }
+     ],
+     "why": "Electrodes inside the muscle are close to a few fibers, so individual motor units can be studied, also in deep muscles.",
+     "slides": [
+      2,
+      15
+     ],
+     "link": "#s1-types"
+    },
+    {
+     "id": "s1-4",
+     "type": "mc",
+     "topic": "order of the chain",
+     "q": "Which order is correct?",
+     "options": [
+      {
+       "t": "Motor neuron, junction, muscle action potential, contraction"
+      },
+      {
+       "t": "Motor neuron, contraction, junction, muscle action potential",
+       "why": "The contraction comes last. The message must first cross the junction."
+      },
+      {
+       "t": "Junction, motor neuron, muscle action potential, contraction",
+       "why": "The motor neuron brings the message to the junction, so it comes first."
+      },
+      {
+       "t": "Motor neuron, junction, contraction, muscle action potential",
+       "why": "The muscle action potential causes the contraction, so it must come before it."
+      }
+     ],
+     "why": "The command travels along the nerve, crosses at the junction, starts an action potential in the muscle, and then the muscle contracts.",
+     "slides": [
+      2
+     ],
+     "link": "#s1-chain"
+    },
+    {
+     "id": "s1-5",
+     "type": "open",
+     "topic": "the EMG pipeline",
+     "q": "Describe in a few sentences how a decision to move becomes a signal that EMG can record.",
+     "model": "The brain sends a motor command. It travels as an action potential along motor neurons to the neuromuscular junction. There it triggers an action potential in the muscle cells, which makes them contract. Electrodes in the muscle or on the skin detect the electrical activity of these muscle action potentials.",
+     "points": [
+      "The command travels as an action potential along motor neurons",
+      "It reaches the neuromuscular junction",
+      "A muscle action potential is triggered and causes contraction",
+      "Electrodes inside the muscle or on the skin record it"
+     ],
+     "slides": [
+      2
+     ],
+     "link": "#s1-chain"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Muscle structure",
+   "questions": [
+    {
+     "id": "s2-1",
+     "type": "mc",
+     "topic": "levels of muscle structure",
+     "q": "Which list goes correctly from big to small?",
+     "options": [
+      {
+       "t": "Muscle, fascicle, fiber, myofibril, sarcomere"
+      },
+      {
+       "t": "Muscle, fiber, fascicle, myofibril, sarcomere",
+       "why": "A fascicle is a bundle of fibers, so it is bigger than a fiber."
+      },
+      {
+       "t": "Muscle, fascicle, myofibril, fiber, sarcomere",
+       "why": "Myofibrils lie inside the fiber, so the fiber is bigger."
+      },
+      {
+       "t": "Muscle, fascicle, fiber, sarcomere, myofibril",
+       "why": "A myofibril is made of many sarcomeres in a row, so the sarcomere is smaller."
+      }
+     ],
+     "why": "A muscle contains fascicles, a fascicle contains fibers, a fiber contains myofibrils, and a myofibril is a row of sarcomeres.",
+     "slides": [
+      4,
+      5
+     ],
+     "link": "#s2-levels"
+    },
+    {
+     "id": "s2-2",
+     "type": "mc",
+     "topic": "perimysium",
+     "q": "What does the perimysium surround?",
+     "options": [
+      {
+       "t": "A bundle of muscle fibers"
+      },
+      {
+       "t": "The whole muscle",
+       "why": "That is the epimysium. Epi means on top."
+      },
+      {
+       "t": "A single muscle fiber",
+       "why": "That is the endomysium. Endo means inside."
+      },
+      {
+       "t": "A single myofibril",
+       "why": "None of the three wrappers goes around a myofibril."
+      }
+     ],
+     "why": "Peri means around. The perimysium goes around each fascicle, which is a bundle of fibers.",
+     "slides": [
+      4
+     ],
+     "link": "#s2-wrappers"
+    },
+    {
+     "id": "s2-3",
+     "type": "mc",
+     "topic": "sarcomere",
+     "q": "Why is the sarcomere called the functional unit of muscle?",
+     "options": [
+      {
+       "t": "Because the fiber contracts when its sarcomeres contract"
+      },
+      {
+       "t": "Because each fiber contains exactly one sarcomere",
+       "why": "A fiber contains a very large number of sarcomeres."
+      },
+      {
+       "t": "Because it is the place where the nerve meets the fiber",
+       "why": "That is the neuromuscular junction."
+      },
+      {
+       "t": "Because it wraps and protects the whole muscle fiber",
+       "why": "Wrapping is the job of the endomysium. The sarcomere does the work of contraction."
+      }
+     ],
+     "why": "Each sarcomere shortens a little. Many in a row make the whole fiber shorter.",
+     "slides": [
+      5
+     ],
+     "link": "#s2-sarcomere"
+    },
+    {
+     "id": "s2-4",
+     "type": "mc",
+     "topic": "thick and thin filaments",
+     "q": "Which statement about the myofilaments is correct?",
+     "options": [
+      {
+       "t": "Thick filaments are myosin, thin filaments are actin"
+      },
+      {
+       "t": "Thick filaments are actin, thin filaments are myosin",
+       "why": "It is the other way round."
+      },
+      {
+       "t": "Both filaments are actin, with different diameters",
+       "why": "They are made of two different proteins."
+      },
+      {
+       "t": "Both filaments are myosin, with different diameters",
+       "why": "They are made of two different proteins."
+      }
+     ],
+     "why": "Myosin is the thick one (about 12 nm) and actin the thin one (about 5 nm).",
+     "slides": [
+      5,
+      6
+     ],
+     "link": "#s2-sarcomere"
+    },
+    {
+     "id": "s2-5",
+     "type": "open",
+     "topic": "the three wrappers",
+     "q": "Name the three layers of connective tissue in a muscle and say what each one surrounds.",
+     "model": "The epimysium surrounds the whole muscle. The perimysium surrounds each fascicle, which is a bundle of muscle fibers. The endomysium surrounds each single muscle fiber.",
+     "points": [
+      "Epimysium: whole muscle",
+      "Perimysium: fascicle (bundle of fibers)",
+      "Endomysium: single muscle fiber"
+     ],
+     "slides": [
+      4
+     ],
+     "link": "#s2-wrappers"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Action potentials",
+   "questions": [
+    {
+     "id": "s3-1",
+     "type": "mc",
+     "topic": "all or none",
+     "q": "A stimulus is just above threshold. You make it twice as strong. What happens to the action potential in that fiber?",
+     "options": [
+      {
+       "t": "It stays the same size"
+      },
+      {
+       "t": "It becomes twice as high",
+       "why": "The size does not follow the stimulus. That would be a graded response, not all or none."
+      },
+      {
+       "t": "It disappears completely",
+       "why": "A stimulus above threshold triggers an action potential, also when it is stronger."
+      },
+      {
+       "t": "It becomes slightly higher",
+       "why": "Even a small increase would break the all-or-none rule."
+      }
+     ],
+     "why": "All or none: above the threshold the response is always complete, so a stronger stimulus cannot make it bigger.",
+     "slides": [
+      10,
+      11
+     ],
+     "link": "#s3-threshold"
+    },
+    {
+     "id": "s3-2",
+     "type": "mc",
+     "topic": "crossing the junction",
+     "q": "How does the message cross from nerve to muscle?",
+     "options": [
+      {
+       "t": "A chemical, ACh, is released and binds to receptors on the fiber"
+      },
+      {
+       "t": "The nerve action potential jumps electrically into the fiber",
+       "why": "There is a gap. The electrical pulse ends at the nerve terminal."
+      },
+      {
+       "t": "Calcium moves out of the nerve and binds to actin in the fiber",
+       "why": "Calcium acts inside the muscle fiber, and it binds to troponin. The messenger between the cells is ACh."
+      },
+      {
+       "t": "Myosin heads pull the nerve ending closer to the muscle fiber",
+       "why": "Myosin works inside the sarcomere and has no role at the junction."
+      }
+     ],
+     "why": "The junction is a chemical synapse. ACh carries the message, and the fiber then makes its own new action potential.",
+     "slides": [
+      9,
+      11
+     ],
+     "link": "#s3b"
+    },
+    {
+     "id": "s3-3",
+     "type": "mc",
+     "topic": "SFAP and MUAP",
+     "q": "What is a MUAP?",
+     "options": [
+      {
+       "t": "The sum of the SFAPs of one motor unit"
+      },
+      {
+       "t": "The action potential of one muscle fiber",
+       "why": "That is the SFAP, single fiber action potential."
+      },
+      {
+       "t": "The sum of all motor units in a muscle",
+       "why": "The sum of many MUAPs is the EMG signal."
+      },
+      {
+       "t": "The action potential in the nerve axon",
+       "why": "The MUAP belongs to the muscle fibers, not to the nerve."
+      }
+     ],
+     "why": "One motor neuron fires, all its fibers respond, and their single fiber action potentials add up to the motor unit action potential.",
+     "slides": [
+      11
+     ],
+     "link": "#s3-sum"
+    },
+    {
+     "id": "s3-4",
+     "type": "mc",
+     "topic": "direction of propagation",
+     "q": "Where does the muscle fiber action potential go after it starts at the junction?",
+     "options": [
+      {
+       "t": "Along the fiber in both directions"
+      },
+      {
+       "t": "Along the fiber in one direction only",
+       "why": "The membrane on both sides of the junction is ready, so the pulse runs both ways."
+      },
+      {
+       "t": "Back into the nerve axon",
+       "why": "The junction works in one direction, from nerve to muscle."
+      },
+      {
+       "t": "Into the neighboring motor units",
+       "why": "Each fiber follows its own motor neuron. The pulse stays in its fiber."
+      }
+     ],
+     "why": "It starts at the motor end plate and spreads away from it to both ends of the fiber.",
+     "slides": [
+      16
+     ],
+     "link": "#s3b"
+    },
+    {
+     "id": "s3-5",
+     "type": "open",
+     "topic": "from nerve to muscle",
+     "q": "Explain what happens at the neuromuscular junction. Why is it wrong to say that the nerve action potential \"crosses over\" into the muscle?",
+     "model": "The nerve action potential reaches the axon terminal and acetylcholine (ACh) is released. ACh binds to receptors on the muscle fiber, the fiber depolarizes, and a new action potential starts and spreads along its membrane. The nerve pulse itself ends at the terminal. The crossing is chemical, so the muscle action potential is a new one.",
+     "points": [
+      "The nerve action potential reaches the junction",
+      "ACh is released",
+      "ACh binds to receptors on the muscle fiber",
+      "A new action potential starts in the fiber; the crossing is chemical"
+     ],
+     "slides": [
+      9,
+      11
+     ],
+     "link": "#s3b"
+    },
+    {
+     "id": "s3-6",
+     "type": "open",
+     "topic": "SFAP, MUAP, EMG",
+     "q": "Explain the difference between an SFAP, a MUAP and the EMG signal.",
+     "model": "The SFAP is the action potential of a single muscle fiber. The MUAP is the sum of the SFAPs of all fibers of one motor unit, which is one motor neuron and the fibers it controls. The EMG is the algebraic sum of the MUAPs of many motor units near the electrodes.",
+     "points": [
+      "SFAP: one muscle fiber",
+      "MUAP: sum of the SFAPs of one motor unit",
+      "EMG: sum of the MUAPs of many motor units"
+     ],
+     "slides": [
+      11,
+      15,
+      21
+     ],
+     "link": "#s3-sum"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Electricity to force",
+   "questions": [
+    {
+     "id": "s4-1",
+     "type": "mc",
+     "topic": "sliding filaments",
+     "q": "What happens to the filaments when a sarcomere shortens?",
+     "options": [
+      {
+       "t": "They slide past each other and keep their length"
+      },
+      {
+       "t": "The actin filaments become shorter",
+       "why": "Actin moves, but its length stays the same."
+      },
+      {
+       "t": "The myosin filaments fold and become shorter",
+       "why": "Only the heads move. The myosin filament keeps its length."
+      },
+      {
+       "t": "Both filaments shorten by the same amount",
+       "why": "Neither shortens. That is the main idea of the sliding filament theory."
+      }
+     ],
+     "why": "Myosin pulls actin inwards. The overlap grows, so the sarcomere is shorter, although no filament is.",
+     "slides": [
+      7
+     ],
+     "link": "#s4-slide"
+    },
+    {
+     "id": "s4-2",
+     "type": "mc",
+     "topic": "role of calcium",
+     "q": "What does calcium do in the contraction?",
+     "options": [
+      {
+       "t": "It binds to troponin, so the binding sites on actin are exposed"
+      },
+      {
+       "t": "It binds to myosin and gives its heads the energy to pull",
+       "why": "The energy comes from ATP. Calcium works on the actin side."
+      },
+      {
+       "t": "It crosses the junction and binds to receptors on the fiber",
+       "why": "That is ACh. Calcium acts inside the fiber, near the filaments."
+      },
+      {
+       "t": "It binds to the Z discs and pulls them towards the center",
+       "why": "Nothing pulls the Z discs directly. Myosin pulls the actin that is fixed to them."
+      }
+     ],
+     "why": "With the sites exposed, myosin heads can bind to actin and pull.",
+     "slides": [
+      7,
+      9
+     ],
+     "link": "#s4-cover"
+    },
+    {
+     "id": "s4-3",
+     "type": "mc",
+     "topic": "excitation to contraction order",
+     "q": "What happens directly after the new action potential has spread along the muscle fiber membrane?",
+     "options": [
+      {
+       "t": "Ca²⁺ is released inside the fiber"
+      },
+      {
+       "t": "ACh is released from the nerve",
+       "why": "That happened earlier, before the muscle action potential started."
+      },
+      {
+       "t": "Myosin pulls the thin filaments",
+       "why": "First calcium must be released and bind to troponin."
+      },
+      {
+       "t": "The sarcomere returns to its length",
+       "why": "That is relaxation, at the very end."
+      }
+     ],
+     "why": "The action potential triggers the calcium release. Calcium then binds to troponin.",
+     "slides": [
+      9
+     ],
+     "link": "#s4-chain"
+    },
+    {
+     "id": "s4-4",
+     "type": "mc",
+     "topic": "role of ATP",
+     "q": "According to the lecture, what happens when a new ATP molecule binds to a myosin head that is attached to actin?",
+     "options": [
+      {
+       "t": "The head releases actin"
+      },
+      {
+       "t": "The head binds more tightly",
+       "why": "It is the opposite: ATP is needed to let go."
+      },
+      {
+       "t": "The actin filament dissolves",
+       "why": "The filaments stay intact during the whole cycle."
+      },
+      {
+       "t": "Calcium is set free from troponin",
+       "why": "ATP binds to myosin, not to troponin."
+      }
+     ],
+     "why": "A new ATP makes the cross-bridge let go. (For the whole muscle to relax, calcium must also be removed.)",
+     "slides": [
+      7
+     ],
+     "link": "#s4-atp"
+    },
+    {
+     "id": "s4-5",
+     "type": "open",
+     "topic": "excitation to contraction",
+     "q": "List the steps from the arrival of the nerve action potential to the production of force.",
+     "model": "The action potential reaches the neuromuscular junction. ACh is released and binds to receptors on the fiber. A new action potential spreads along the membrane and triggers the release of Ca²⁺. Ca²⁺ binds to troponin, so actin and myosin can interact. Myosin pulls the thin filaments, the sarcomeres shorten and force is produced.",
+     "points": [
+      "ACh is released and binds to receptors",
+      "A new action potential spreads along the fiber",
+      "Ca²⁺ is released inside the fiber",
+      "Ca²⁺ binds to troponin",
+      "Myosin pulls actin, sarcomeres shorten, force is produced"
+     ],
+     "slides": [
+      9
+     ],
+     "link": "#s4-chain"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Controlling force",
+   "questions": [
+    {
+     "id": "s5-1",
+     "type": "mc",
+     "topic": "definition of a motor unit",
+     "q": "What is a motor unit?",
+     "options": [
+      {
+       "t": "One motor neuron and all the fibers it controls"
+      },
+      {
+       "t": "One muscle fiber and all the neurons that reach it",
+       "why": "It is the other way round: one neuron, many fibers."
+      },
+      {
+       "t": "All the muscle fibers inside one fascicle",
+       "why": "A fascicle is a bundle by position. A motor unit is a group by control."
+      },
+      {
+       "t": "All the motor neurons that reach one muscle",
+       "why": "That would be many motor units, one for each neuron."
+      }
+     ],
+     "why": "When this neuron fires, all of its fibers contract together.",
+     "slides": [
+      11
+     ],
+     "link": "#s5-unit"
+    },
+    {
+     "id": "s5-2",
+     "type": "mc",
+     "topic": "order of recruitment",
+     "q": "You slowly increase your force from very light to very strong. Which motor units join first?",
+     "options": [
+      {
+       "t": "Small, slow-twitch units"
+      },
+      {
+       "t": "Large, fast-twitch units",
+       "why": "They join later, when the demand is higher."
+      },
+      {
+       "t": "All units at the same moment",
+       "why": "Then you could not make a small force. Units join one after the other."
+      },
+      {
+       "t": "A random mix of all units",
+       "why": "The order is not random. It goes from small to large."
+      }
+     ],
+     "why": "They are recruited first for low-intensity activity. Large, fast-twitch units follow when more force is needed.",
+     "slides": [
+      12
+     ],
+     "link": "#s5-recruit"
+    },
+    {
+     "id": "s5-3",
+     "type": "mc",
+     "topic": "firing rate",
+     "q": "How can a muscle increase its force without activating any new motor unit?",
+     "options": [
+      {
+       "t": "The active units fire more often"
+      },
+      {
+       "t": "The action potentials get higher",
+       "why": "Action potentials are all or none. Their size does not grow."
+      },
+      {
+       "t": "The actin filaments get longer",
+       "why": "Filaments keep their length."
+      },
+      {
+       "t": "The motor neurons add new fibers",
+       "why": "A motor unit cannot get new fibers during a contraction."
+      }
+     ],
+     "why": "With a higher firing rate the twitches add up in time (temporal summation), so the force grows.",
+     "slides": [
+      13
+     ],
+     "link": "#s5-rate"
+    },
+    {
+     "id": "s5-4",
+     "type": "mc",
+     "topic": "force and EMG amplitude",
+     "q": "Why does the EMG amplitude usually grow when the force grows?",
+     "options": [
+      {
+       "t": "More motor units are active, so more MUAPs add up"
+      },
+      {
+       "t": "Each fiber makes a larger action potential",
+       "why": "The action potential of a fiber is all or none. It does not get larger with force."
+      },
+      {
+       "t": "The electrodes get closer to the active fibers",
+       "why": "The electrodes stay where they are."
+      },
+      {
+       "t": "The amplifier raises its gain with the force",
+       "why": "The gain is a fixed setting of the equipment."
+      }
+     ],
+     "why": "More force means more active motor units, and their action potentials add up at the electrodes.",
+     "slides": [
+      12
+     ],
+     "link": "#s5-recruit"
+    },
+    {
+     "id": "s5-5",
+     "type": "open",
+     "topic": "all or none vs graded force",
+     "q": "One fiber responds \"all or none\", but a whole muscle can produce any force from weak to strong. Why is this not a contradiction?",
+     "model": "All or none describes one muscle fiber: it contracts fully or not at all. A muscle has many motor units. The nervous system controls force by changing how many motor units are active (recruitment) and how often they fire (firing rate). So many all-or-none parts together give a graded force.",
+     "points": [
+      "All or none is about a single fiber",
+      "Force depends on the number of active motor units (recruitment)",
+      "Force depends on the firing rate"
+     ],
+     "slides": [
+      10,
+      12,
+      13
+     ],
+     "link": "#s5-allnone"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Electrodes",
+   "questions": [
+    {
+     "id": "s6-1",
+     "type": "mc",
+     "topic": "fine-wire electrodes",
+     "q": "You need to record from inside a muscle while the person walks. Which electrode is the best choice?",
+     "options": [
+      {
+       "t": "Fine-wire electrode"
+      },
+      {
+       "t": "Needle electrode",
+       "why": "It also records inside, but it is less suitable during large movements."
+      },
+      {
+       "t": "Surface electrode",
+       "why": "It suits movement, but it records from the skin, not from inside."
+      },
+      {
+       "t": "Reference electrode",
+       "why": "This is the zero point of the measurement. It is not used to record the muscle."
+      }
+     ],
+     "why": "The wire stays in the muscle after the needle is removed, so it is better suited for dynamic movements.",
+     "slides": [
+      19
+     ],
+     "link": "#s6-types"
+    },
+    {
+     "id": "s6-2",
+     "type": "mc",
+     "topic": "distance between electrodes",
+     "q": "What happens when you move two surface electrodes further apart?",
+     "options": [
+      {
+       "t": "More muscle volume is monitored, with more crosstalk"
+      },
+      {
+       "t": "Less muscle volume is monitored, with less crosstalk",
+       "why": "That is what happens when you move them closer together."
+      },
+      {
+       "t": "More muscle volume is monitored, with less crosstalk",
+       "why": "The volume does grow, but so does the signal from the neighbors."
+      },
+      {
+       "t": "The volume stays the same, but the resistance falls",
+       "why": "Resistance depends on the electrode size and the skin, not on this distance."
+      }
+     ],
+     "why": "A larger distance picks up a larger volume, which can include neighboring muscles.",
+     "slides": [
+      23,
+      24
+     ],
+     "link": "#s6-distance"
+    },
+    {
+     "id": "s6-3",
+     "type": "mc",
+     "topic": "electrode size and resistance",
+     "q": "Why must the skin be prepared with special care when small electrodes are used?",
+     "options": [
+      {
+       "t": "Small electrodes have a higher resistance"
+      },
+      {
+       "t": "Small electrodes have a lower resistance",
+       "why": "It is the opposite: the smaller the electrode, the higher the resistance."
+      },
+      {
+       "t": "Small electrodes record a larger volume",
+       "why": "They record a smaller volume, and that is not a reason to clean the skin."
+      },
+      {
+       "t": "Small electrodes need no conductive gel",
+       "why": "Gel helps small electrodes as well. It lowers the resistance."
+      }
+     ],
+     "why": "Size and resistance are inversely proportional. Good skin preparation compensates for the higher resistance.",
+     "slides": [
+      18,
+      22,
+      25
+     ],
+     "link": "#s6-size"
+    },
+    {
+     "id": "s6-4",
+     "type": "mc",
+     "topic": "electrode placement",
+     "q": "Where should a pair of surface electrodes be placed?",
+     "options": [
+      {
+       "t": "Over the middle of the muscle, along the fibers"
+      },
+      {
+       "t": "Over the middle of the muscle, across the fibers",
+       "why": "The place is right, the direction is wrong. The pulse should pass one electrode after the other."
+      },
+      {
+       "t": "Over the tendon, along the fibers",
+       "why": "A tendon has no muscle fibers, so there is hardly any signal."
+      },
+      {
+       "t": "Over two different muscles, one on each",
+       "why": "Then you would mix two muscles. Both electrodes belong on the muscle you study."
+      }
+     ],
+     "why": "This is the preferred location in the lecture: over the central point of the muscle, in the direction of the fibers.",
+     "slides": [
+      21,
+      24
+     ],
+     "link": "#s6-place"
+    },
+    {
+     "id": "s6-5",
+     "type": "open",
+     "topic": "skin preparation",
+     "q": "Why and how do you prepare the skin before surface EMG, and which resistance do you want to reach?",
+     "model": "Dead skin cells give a high resistance between electrode and skin, which weakens the signal and lets in noise. So the skin is lightly rubbed with a rough material and cleaned with alcohol, and electrolytic gel is used. The target is about 5–10 kΩ, preferably 5 kΩ.",
+     "points": [
+      "The aim is to reduce the electrode–skin resistance",
+      "Rub off dead cells with a rough material",
+      "Clean with alcohol and/or use electrolytic gel",
+      "Target about 5–10 kΩ"
+     ],
+     "slides": [
+      24,
+      25
+     ],
+     "link": "#s6-skin"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Equipment",
+   "questions": [
+    {
+     "id": "s7-1",
+     "type": "mc",
+     "topic": "gain",
+     "q": "An amplifier turns an input of 2 mV into an output of 2 V. What is its gain?",
+     "options": [
+      {
+       "t": "1,000"
+      },
+      {
+       "t": "1",
+       "why": "You compared 2 with 2 but forgot the units: mV and V."
+      },
+      {
+       "t": "4",
+       "why": "Gain is a division of output by input, not a multiplication."
+      },
+      {
+       "t": "0.001",
+       "why": "You divided input by output. It is the other way round."
+      }
+     ],
+     "why": "Gain = output / input = 2 V / 0.002 V = 1,000.",
+     "slides": [
+      28
+     ],
+     "link": "#s7-gain"
+    },
+    {
+     "id": "s7-2",
+     "type": "mc",
+     "topic": "input impedance",
+     "q": "Should the input impedance of an EMG amplifier be high or low?",
+     "options": [
+      {
+       "t": "Very high, so that it draws almost no current"
+      },
+      {
+       "t": "Very low, so that it draws a lot of current",
+       "why": "Drawing current from such a weak source would make the signal smaller."
+      },
+      {
+       "t": "Equal to the skin resistance, about 5–10 kΩ",
+       "why": "Then about half of the voltage would be lost. It must be much higher."
+      },
+      {
+       "t": "Very low, so that the noise cannot get in",
+       "why": "A low input impedance weakens the EMG and does not keep noise out."
+      }
+     ],
+     "why": "The signal is weak. With a high input impedance almost all of the voltage reaches the amplifier.",
+     "slides": [
+      29
+     ],
+     "link": "#s7-imp"
+    },
+    {
+     "id": "s7-3",
+     "type": "mc",
+     "topic": "differential amplifier",
+     "q": "Why does a differential amplifier remove powerline noise but keep the EMG?",
+     "options": [
+      {
+       "t": "The noise is the same at both inputs, the EMG is different"
+      },
+      {
+       "t": "The noise is weaker than the EMG at both of the inputs",
+       "why": "The noise can be much larger than the EMG. Its size is not the point."
+      },
+      {
+       "t": "The noise has a higher frequency than the EMG signal",
+       "why": "50 Hz lies inside the EMG band. The amplifier does not select by frequency."
+      },
+      {
+       "t": "The noise is digital, but the EMG is an analog signal",
+       "why": "Both are analog voltages at this stage."
+      }
+     ],
+     "why": "It subtracts the inputs. What they have in common cancels, and what differs stays.",
+     "slides": [
+      32
+     ],
+     "link": "#s7-diff"
+    },
+    {
+     "id": "s7-4",
+     "type": "mc",
+     "topic": "minimum sampling rate",
+     "q": "A needle EMG contains frequencies up to 2,000 Hz. What is the lowest sampling rate allowed by the rule?",
+     "options": [
+      {
+       "t": "4,000 Hz"
+      },
+      {
+       "t": "1,000 Hz",
+       "why": "That is half of the highest frequency. It must be at least double."
+      },
+      {
+       "t": "2,000 Hz",
+       "why": "That equals the highest frequency. It would be right for a 1,000 Hz signal."
+      },
+      {
+       "t": "20,000 Hz",
+       "why": "This works, but it is far above the minimum and needs much more storage."
+      }
+     ],
+     "why": "The sampling rate must be at least 2 × fmax = 2 × 2,000 Hz.",
+     "slides": [
+      33
+     ],
+     "link": "#s7-sample"
+    },
+    {
+     "id": "s7-5",
+     "type": "open",
+     "topic": "amplifier characteristics",
+     "q": "Name the four main characteristics of an EMG amplifier and explain each in one short sentence.",
+     "model": "Gain: how many times larger the output is than the input. Input impedance: must be very high, so the weak signal is not reduced. Bandwidth: the range of frequencies that passes, matched to the EMG. CMRR: how well the amplifier rejects noise that is common to both inputs.",
+     "points": [
+      "Gain (and dynamic range): output / input",
+      "Input impedance: very high",
+      "Frequency response or bandwidth: range of frequencies that passes",
+      "CMRR: rejection of the signal common to both inputs"
+     ],
+     "slides": [
+      27,
+      28,
+      29,
+      30,
+      32
+     ],
+     "link": "#s7-amp"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "Noise and fixes",
+   "questions": [
+    {
+     "id": "s8-1",
+     "type": "mc",
+     "topic": "recognizing powerline noise",
+     "q": "A recording shows a steady, regular 50 Hz wave, also when the muscle is relaxed. What is the most likely source?",
+     "options": [
+      {
+       "t": "Powerline interference"
+      },
+      {
+       "t": "Crosstalk from another muscle",
+       "why": "Crosstalk looks like EMG: irregular bursts, not one regular wave."
+      },
+      {
+       "t": "The electrical activity of the heart",
+       "why": "The heart gives about one spike per second, not 50 waves."
+      },
+      {
+       "t": "Movement of the electrode cable",
+       "why": "This gives sudden, irregular jumps."
+      }
+     ],
+     "why": "Mains electricity has exactly 50 Hz (60 Hz in some countries) and does not depend on the muscle.",
+     "slides": [
+      35
+     ],
+     "link": "#s8-try"
+    },
+    {
+     "id": "s8-2",
+     "type": "mc",
+     "topic": "what crosstalk is",
+     "q": "What is crosstalk?",
+     "options": [
+      {
+       "t": "Signal from nearby muscles in your recording"
+      },
+      {
+       "t": "Signal from the heart in your recording",
+       "why": "That is the ECG artifact, a type of physiological noise."
+      },
+      {
+       "t": "Noise made inside the amplifier",
+       "why": "That is instrumentation noise."
+      },
+      {
+       "t": "Noise from a poor contact with the skin",
+       "why": "That is electrode–skin contact noise."
+      }
+     ],
+     "why": "The electrodes also pick up neighboring muscles, and this contaminates the muscle you study.",
+     "slides": [
+      35
+     ],
+     "link": "#s8-table"
+    },
+    {
+     "id": "s8-3",
+     "type": "mc",
+     "topic": "ECG artifact",
+     "q": "You record a muscle on the chest and see a spike at every heartbeat. What helps?",
+     "options": [
+      {
+       "t": "Move the electrodes out of line with the heart’s activity"
+      },
+      {
+       "t": "Place the two electrodes on opposite sides of the body",
+       "why": "This makes it worse. The slides say to avoid it."
+      },
+      {
+       "t": "Increase the gain until the spikes are no longer visible",
+       "why": "Gain makes the spikes larger together with the EMG."
+      },
+      {
+       "t": "Use a lower sampling rate so that the spikes are missed",
+       "why": "Then the EMG is also sampled wrongly."
+      }
+     ],
+     "why": "Changing the placement reduces the ECG at its source. Software can also detect and remove the QRS.",
+     "slides": [
+      37
+     ],
+     "link": "#s8-table"
+    },
+    {
+     "id": "s8-4",
+     "type": "mc",
+     "topic": "purpose of ICA",
+     "q": "What is ICA used for in EMG?",
+     "options": [
+      {
+       "t": "To split mixed signals into separate sources"
+      },
+      {
+       "t": "To amplify the signals before they are recorded",
+       "why": "That is the job of the amplifier. ICA is done later in software."
+      },
+      {
+       "t": "To turn the analog signals into digital numbers",
+       "why": "That is the A/D converter."
+      },
+      {
+       "t": "To make the negative values of a signal positive",
+       "why": "That is rectification."
+      }
+     ],
+     "why": "With several electrodes, ICA separates the mixture into components, so noisy ones can be found and removed.",
+     "slides": [
+      37
+     ],
+     "link": "#s8-ica"
+    },
+    {
+     "id": "s8-5",
+     "type": "open",
+     "topic": "sources of noise",
+     "q": "Name four sources of noise in EMG and give one way to reduce each.",
+     "model": "Instrumentation noise: fix the cables and filter. Electrode–skin contact: clean the skin and use gel. Powerline 50/60 Hz: use a differential amplifier with a high CMRR. ECG: change the electrode placement or remove the QRS with software. Crosstalk: reduce the electrode distance, use more electrodes or ICA. (Any four.)",
+     "points": [
+      "A first source with a suitable fix",
+      "A second source with a suitable fix",
+      "A third source with a suitable fix",
+      "A fourth source with a suitable fix"
+     ],
+     "slides": [
+      35,
+      37
+     ],
+     "link": "#s8-table"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "Processing",
+   "questions": [
+    {
+     "id": "s9-1",
+     "type": "mc",
+     "topic": "why rectify",
+     "q": "Why do we rectify the EMG before averaging it?",
+     "options": [
+      {
+       "t": "Otherwise positive and negative parts cancel to about zero"
+      },
+      {
+       "t": "Otherwise the sampling rate would be too low for averaging",
+       "why": "Rectification has nothing to do with the sampling rate."
+      },
+      {
+       "t": "Because it removes the powerline noise from the raw signal",
+       "why": "Rectification keeps the noise. A differential amplifier and filters remove it."
+      },
+      {
+       "t": "Because it moves the signal from time to frequency domain",
+       "why": "That is Fourier analysis. A rectified signal is still in the time domain."
+      }
+     ],
+     "why": "The raw EMG goes equally above and below zero. After rectification the average reflects the activity.",
+     "slides": [
+      38
+     ],
+     "link": "#s9-rect"
+    },
+    {
+     "id": "s9-2",
+     "type": "mc",
+     "topic": "full-wave vs half-wave",
+     "q": "A sample of the EMG is −3 mV. What does it become after full-wave and after half-wave rectification?",
+     "options": [
+      {
+       "t": "Full-wave: +3 mV, half-wave: 0"
+      },
+      {
+       "t": "Full-wave: 0, half-wave: +3 mV",
+       "why": "You swapped the two. Full-wave keeps everything by flipping it up."
+      },
+      {
+       "t": "Full-wave: +3 mV, half-wave: +1.5 mV",
+       "why": "Half-wave does not mean half of the value. It means the negative half of the wave is removed."
+      },
+      {
+       "t": "Full-wave: −3 mV, half-wave: 0",
+       "why": "After rectification there are no negative values."
+      }
+     ],
+     "why": "Full-wave takes the absolute value. Half-wave removes negative values.",
+     "slides": [
+      38
+     ],
+     "link": "#s9-rect"
+    },
+    {
+     "id": "s9-3",
+     "type": "mc",
+     "topic": "linear envelope",
+     "q": "How do you get the linear envelope of an EMG?",
+     "options": [
+      {
+       "t": "Rectify it, then apply a low-pass filter"
+      },
+      {
+       "t": "Rectify it, then apply a high-pass filter",
+       "why": "A high-pass filter keeps the fast changes. You want the smooth outline."
+      },
+      {
+       "t": "Low-pass filter the raw signal without rectifying",
+       "why": "The raw signal averages to about zero, so you would get almost a flat line."
+      },
+      {
+       "t": "Integrate the raw signal over the whole recording",
+       "why": "That gives an area, not an outline that follows the activity."
+      }
+     ],
+     "why": "The slides define the linear envelope as the combination of rectification and low-pass filtering.",
+     "slides": [
+      39
+     ],
+     "link": "#s9-env"
+    },
+    {
+     "id": "s9-4",
+     "type": "mc",
+     "topic": "median frequency",
+     "q": "What is the median frequency of an EMG?",
+     "options": [
+      {
+       "t": "The frequency that splits the power spectrum in two equal parts"
+      },
+      {
+       "t": "The frequency at which the power spectrum is the highest",
+       "why": "That is the peak of the spectrum. The median is about equal areas."
+      },
+      {
+       "t": "The highest frequency that the electrodes can still record",
+       "why": "That would be the upper end of the band, not the middle of the power."
+      },
+      {
+       "t": "The number of times per second that a motor unit is firing",
+       "why": "That is the firing rate."
+      }
+     ],
+     "why": "Half of the power lies below it and half above. It is less sensitive to noise than the mean.",
+     "slides": [
+      42
+     ],
+     "link": "#s9-freq"
+    },
+    {
+     "id": "s9-5",
+     "type": "open",
+     "topic": "integration and thresholding",
+     "q": "What do EMG integration and EMG thresholding each tell you? Mention how the signal is prepared first.",
+     "model": "The signal is first full-wave rectified and smoothed. Integration gives the area under the curve over a time period, so it shows the total activity. Thresholding finds the activity that exceeds a fixed value, so it shows when the muscle is on or off.",
+     "points": [
+      "The signal is rectified (and smoothed) first",
+      "Integration: area under the curve over a period",
+      "Thresholding: activity above a set value",
+      "Thresholding tells when the muscle is on or off"
+     ],
+     "slides": [
+      40
+     ],
+     "link": "#s9-int"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Applications",
+   "questions": [
+    {
+     "id": "s10-1",
+     "type": "mc",
+     "topic": "conduction speed",
+     "q": "A nerve is stimulated at two points 0.30 m apart. The latencies are 4 ms and 10 ms. What is the conduction speed?",
+     "options": [
+      {
+       "t": "50 m/s"
+      },
+      {
+       "t": "30 m/s",
+       "why": "You divided by latency 2 alone (10 ms). Use the difference between the latencies."
+      },
+      {
+       "t": "75 m/s",
+       "why": "You divided by latency 1 alone (4 ms). Use the difference between the latencies."
+      },
+      {
+       "t": "0.05 m/s",
+       "why": "You forgot to change milliseconds to seconds."
+      }
+     ],
+     "why": "0.30 m / (0.010 s − 0.004 s) = 0.30 / 0.006 = 50 m/s.",
+     "slides": [
+      46
+     ],
+     "link": "#s10-speed"
+    },
+    {
+     "id": "s10-2",
+     "type": "mc",
+     "topic": "EMG signs of fatigue",
+     "q": "How does fatigue show in the EMG?",
+     "options": [
+      {
+       "t": "Amplitude rises, median frequency falls"
+      },
+      {
+       "t": "Amplitude falls, median frequency rises",
+       "why": "Both are the wrong way round."
+      },
+      {
+       "t": "Amplitude rises, median frequency rises",
+       "why": "The amplitude is right, but the spectrum moves to lower frequencies."
+      },
+      {
+       "t": "Amplitude falls, median frequency falls",
+       "why": "The frequency is right, but the amplitude increases."
+      }
+     ],
+     "why": "The slides name an increase in amplitude and a shift of the spectrum towards lower frequencies.",
+     "slides": [
+      48
+     ],
+     "link": "#s10-fat"
+    },
+    {
+     "id": "s10-3",
+     "type": "mc",
+     "topic": "evoked vs voluntary EMG",
+     "q": "What makes evoked EMG different from an ordinary EMG recording?",
+     "options": [
+      {
+       "t": "An external electrical stimulus causes the contraction"
+      },
+      {
+       "t": "The person contracts the muscle as strongly as possible",
+       "why": "That would still be a voluntary contraction."
+      },
+      {
+       "t": "The electrodes are placed on the head, not on the muscle",
+       "why": "The response is recorded at the muscle."
+      },
+      {
+       "t": "The signal is recorded from smooth muscle, not skeletal",
+       "why": "Evoked EMG is also recorded from skeletal muscle."
+      }
+     ],
+     "why": "A nerve is stimulated through the skin, so the contraction is involuntary.",
+     "slides": [
+      45
+     ],
+     "link": "#s10-evoked"
+    },
+    {
+     "id": "s10-4",
+     "type": "mc",
+     "topic": "hybrid BCI",
+     "q": "What does a hybrid brain–computer interface, as described in the lecture, combine?",
+     "options": [
+      {
+       "t": "EMG with EEG"
+      },
+      {
+       "t": "EMG with ECG",
+       "why": "ECG is the signal of the heart. Here it would be an artifact."
+      },
+      {
+       "t": "EMG with force plates",
+       "why": "This combination is used in gait analysis."
+      },
+      {
+       "t": "EMG with accelerometers",
+       "why": "This combination is used in gait analysis."
+      }
+     ],
+     "why": "Muscle signals and brain signals are combined, for example when an injury damages the path between brain and muscles.",
+     "slides": [
+      50
+     ],
+     "link": "#s10-dev"
+    },
+    {
+     "id": "s10-5",
+     "type": "open",
+     "topic": "myoelectric control",
+     "q": "Explain how EMG can control a prosthetic hand. Why does it also work when the muscle does not cause any movement?",
+     "model": "Sensors record the EMG of the remaining muscles. Software extracts features and recognizes the intended movement, and a controller drives the prosthetic hand. This is myoelectric control. It works with isometric activity: the muscle is electrically active although it does not produce movement.",
+     "points": [
+      "EMG is used as the control signal (myoelectric control)",
+      "Features are extracted or patterns recognized",
+      "A controller moves the prosthetic device",
+      "Isometric activity gives EMG without movement"
+     ],
+     "slides": [
+      50
+     ],
+     "link": "#s10-dev"
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "Final exam",
+   "questions": [
+    {
+     "id": "exam-1",
+     "type": "mc",
+     "topic": "surface EMG limits",
+     "section": "s1",
+     "q": "Which is a limitation of surface EMG?",
+     "options": [
+      {
+       "t": "It records only superficial muscles, as a group"
+      },
+      {
+       "t": "It must be inserted through the skin with a needle",
+       "why": "That is intramuscular EMG. Surface EMG is non-invasive."
+      },
+      {
+       "t": "It can record only during involuntary contractions",
+       "why": "It records both voluntary and involuntary contractions."
+      },
+      {
+       "t": "It can record only one motor unit at a time",
+       "why": "It records many units together. Single units need intramuscular EMG."
+      }
+     ],
+     "why": "The electrodes lie on the skin, so they pick up the combined activity of muscles close to the surface.",
+     "slides": [
+      15
+     ],
+     "link": "#s1-types"
+    },
+    {
+     "id": "exam-2",
+     "type": "mc",
+     "topic": "cause and effect in the chain",
+     "section": "s1",
+     "q": "A nerve to a healthy muscle is cut, so no command can arrive. What do you expect in the EMG when the person tries to contract the muscle?",
+     "options": [
+      {
+       "t": "No voluntary EMG, because no muscle action potentials are triggered"
+      },
+      {
+       "t": "A normal EMG, because the muscle itself is still completely healthy",
+       "why": "The muscle is healthy, but it waits for a command that never comes."
+      },
+      {
+       "t": "A larger EMG, because the muscle now works without any control",
+       "why": "Skeletal muscle needs the motor neuron to be activated."
+      },
+      {
+       "t": "A normal EMG, because electrodes record the command in the brain",
+       "why": "EMG electrodes record the muscle, not the brain."
+      }
+     ],
+     "why": "The muscle action potential needs the command from the motor neuron. Without it there is no voluntary contraction and no voluntary EMG.",
+     "slides": [
+      2
+     ],
+     "link": "#s1-chain"
+    },
+    {
+     "id": "exam-3",
+     "type": "mc",
+     "topic": "sarcolemma",
+     "section": "s2",
+     "q": "What is the sarcolemma?",
+     "options": [
+      {
+       "t": "The membrane of a muscle fiber"
+      },
+      {
+       "t": "The connective tissue around a fascicle",
+       "why": "That is the perimysium."
+      },
+      {
+       "t": "The cord that ties muscle to bone",
+       "why": "That is the tendon."
+      },
+      {
+       "t": "The unit between two Z discs",
+       "why": "That is the sarcomere."
+      }
+     ],
+     "why": "It surrounds the fiber, and the action potential travels along it.",
+     "slides": [
+      5
+     ],
+     "link": "#s2-wrappers"
+    },
+    {
+     "id": "exam-4",
+     "type": "mc",
+     "topic": "limits of a sarcomere",
+     "section": "s2",
+     "q": "Which structures mark the two ends of one sarcomere?",
+     "options": [
+      {
+       "t": "Z discs"
+      },
+      {
+       "t": "H zones",
+       "why": "The H zone lies in the center of the sarcomere."
+      },
+      {
+       "t": "Tendons",
+       "why": "Tendons are at the ends of the whole muscle."
+      },
+      {
+       "t": "Myosin heads",
+       "why": "The heads sit on the thick filaments, inside the sarcomere."
+      }
+     ],
+     "why": "A sarcomere runs from one Z disc to the next. The thin filaments are attached to them.",
+     "slides": [
+      5,
+      6
+     ],
+     "link": "#s2-sarcomere"
+    },
+    {
+     "id": "exam-5",
+     "type": "mc",
+     "topic": "stimulus below threshold",
+     "section": "s3",
+     "q": "A muscle fiber receives a stimulus slightly below threshold. What happens?",
+     "options": [
+      {
+       "t": "No action potential and no contraction"
+      },
+      {
+       "t": "A small action potential and a weak contraction",
+       "why": "There are no small action potentials. The response is all or none."
+      },
+      {
+       "t": "A full action potential that arrives later",
+       "why": "Without reaching the threshold there is no action potential at all."
+      },
+      {
+       "t": "A full action potential but no contraction",
+       "why": "The action potential does not start, so neither does anything after it."
+      }
+     ],
+     "why": "The threshold must be exceeded. Below it, the response is none.",
+     "slides": [
+      10,
+      11
+     ],
+     "link": "#s3-threshold"
+    },
+    {
+     "id": "exam-6",
+     "type": "mc",
+     "topic": "why the EMG is irregular",
+     "section": "s3",
+     "q": "Why does the EMG of a strong contraction look irregular?",
+     "options": [
+      {
+       "t": "Many MUAPs overlap and add up with their signs"
+      },
+      {
+       "t": "Each fiber changes the size of its action potential",
+       "why": "Action potentials are all or none, so their size stays the same."
+      },
+      {
+       "t": "The nerve action potentials are recorded on top of it",
+       "why": "The recorded signal comes from the muscle fibers."
+      },
+      {
+       "t": "The filaments slide at different speeds in the muscle",
+       "why": "Sliding is mechanical. The EMG records electricity."
+      }
+     ],
+     "why": "Many motor units fire at different times. Their positive and negative parts sometimes add and sometimes cancel.",
+     "slides": [
+      21
+     ],
+     "link": "#s3-sum"
+    },
+    {
+     "id": "exam-7",
+     "type": "mc",
+     "topic": "ending a contraction cycle",
+     "section": "s4",
+     "q": "A muscle fiber has plenty of ATP but no calcium is released. What happens?",
+     "options": [
+      {
+       "t": "No contraction, because the binding sites stay covered"
+      },
+      {
+       "t": "Normal contraction, because ATP gives enough energy",
+       "why": "Energy is not enough. Myosin also needs free binding sites."
+      },
+      {
+       "t": "A weaker contraction, because half of the sites are open",
+       "why": "Calcium is needed to expose the sites. Without it they are covered."
+      },
+      {
+       "t": "A permanent contraction, because myosin cannot let go",
+       "why": "ATP lets myosin let go, and here it could not even bind."
+      }
+     ],
+     "why": "Without calcium on troponin the sites on actin are not exposed, so myosin cannot bind.",
+     "slides": [
+      7,
+      9
+     ],
+     "link": "#s4-cover"
+    },
+    {
+     "id": "exam-8",
+     "type": "mc",
+     "topic": "cross-bridge",
+     "section": "s4",
+     "q": "What is a cross-bridge?",
+     "options": [
+      {
+       "t": "A myosin head attached to actin"
+      },
+      {
+       "t": "A nerve ending attached to a fiber",
+       "why": "That is the neuromuscular junction."
+      },
+      {
+       "t": "A calcium ion attached to troponin",
+       "why": "This exposes the binding sites, but it is not the bridge."
+      },
+      {
+       "t": "A tendon attached to the bone",
+       "why": "That is how the whole muscle is fixed."
+      }
+     ],
+     "why": "Cross-bridges form when myosin heads bind to the thin filament. They pull it inwards.",
+     "slides": [
+      7
+     ],
+     "link": "#s4-slide"
+    },
+    {
+     "id": "exam-9",
+     "type": "mc",
+     "topic": "fatigue resistance",
+     "section": "s5",
+     "q": "Which motor units are best suited for standing for a long time?",
+     "options": [
+      {
+       "t": "Slow-twitch units, because they resist fatigue"
+      },
+      {
+       "t": "Fast-twitch units, because they are larger",
+       "why": "They give more force but tire sooner. They suit high-intensity tasks."
+      },
+      {
+       "t": "Fast-twitch units, because they join first",
+       "why": "Slow-twitch units join first."
+      },
+      {
+       "t": "Slow-twitch units, because they are larger",
+       "why": "The choice is right but the reason is wrong: slow-twitch units are small."
+      }
+     ],
+     "why": "Standing is low-intensity and long. Small, slow-twitch units are recruited first and tire slowly.",
+     "slides": [
+      12
+     ],
+     "link": "#s5-recruit"
+    },
+    {
+     "id": "exam-10",
+     "type": "mc",
+     "topic": "two ways to control force",
+     "section": "s5",
+     "q": "Which two factors regulate muscle force?",
+     "options": [
+      {
+       "t": "The number of active motor units and their firing rate"
+      },
+      {
+       "t": "The number of active motor units and the filament length",
+       "why": "Filaments keep their length during a contraction."
+      },
+      {
+       "t": "The height of each action potential and the firing rate",
+       "why": "The height is all or none, so it cannot be used to control force."
+      },
+      {
+       "t": "The height of each action potential and the skin resistance",
+       "why": "The height is fixed, and skin resistance only affects the recording."
+      }
+     ],
+     "why": "More units (recruitment) or more frequent firing both increase the force.",
+     "slides": [
+      13
+     ],
+     "link": "#s5-rate"
+    },
+    {
+     "id": "exam-11",
+     "type": "mc",
+     "topic": "reason for electrode orientation",
+     "section": "s6",
+     "q": "What does the recording from two surface electrodes on a muscle represent?",
+     "options": [
+      {
+       "t": "The potential difference between the two electrodes"
+      },
+      {
+       "t": "The average resistance between the two electrodes",
+       "why": "Resistance matters for the quality, but it is not what is recorded."
+      },
+      {
+       "t": "The total force between the two electrodes",
+       "why": "EMG is a voltage. It does not measure force directly."
+      },
+      {
+       "t": "The time a pulse needs between the electrodes",
+       "why": "Time is used for conduction speed. The EMG itself is a voltage difference."
+      }
+     ],
+     "why": "The voltage at one electrode is subtracted from the other, which gives the bipolar recording.",
+     "slides": [
+      21,
+      24
+     ],
+     "link": "#s6-place"
+    },
+    {
+     "id": "exam-12",
+     "type": "mc",
+     "topic": "needle vs surface signal",
+     "section": "s6",
+     "q": "Compared with surface EMG, a needle electrode records signals with",
+     "options": [
+      {
+       "t": "larger amplitude and higher frequency"
+      },
+      {
+       "t": "larger amplitude and lower frequency",
+       "why": "The amplitude is right, but the frequency range is also higher (up to 2,000 Hz)."
+      },
+      {
+       "t": "smaller amplitude and higher frequency",
+       "why": "The frequency is right, but the amplitude is larger (up to 10 mV)."
+      },
+      {
+       "t": "smaller amplitude and lower frequency",
+       "why": "Both are the wrong way round."
+      }
+     ],
+     "why": "The needle is close to the fibers, so the signal is not weakened and smoothed by the tissue.",
+     "slides": [
+      19,
+      26
+     ],
+     "link": "#s6-types"
+    },
+    {
+     "id": "exam-13",
+     "type": "mc",
+     "topic": "bandwidth",
+     "section": "s7",
+     "q": "A filter lets through 20 to 450 Hz. What is its bandwidth?",
+     "options": [
+      {
+       "t": "430 Hz"
+      },
+      {
+       "t": "470 Hz",
+       "why": "You added the two frequencies. Subtract them."
+      },
+      {
+       "t": "450 Hz",
+       "why": "This is only the upper cut-off frequency."
+      },
+      {
+       "t": "20 Hz",
+       "why": "This is only the lower cut-off frequency."
+      }
+     ],
+     "why": "Bandwidth = upper minus lower cut-off frequency = 450 − 20.",
+     "slides": [
+      30,
+      31
+     ],
+     "link": "#s7-band"
+    },
+    {
+     "id": "exam-14",
+     "type": "mc",
+     "topic": "total sampling frequency",
+     "section": "s7",
+     "q": "You record 8 EMG channels at 2,000 Hz each. How many samples per second are stored in total?",
+     "options": [
+      {
+       "t": "16,000"
+      },
+      {
+       "t": "2,000",
+       "why": "This is the rate of one channel only."
+      },
+      {
+       "t": "250",
+       "why": "You divided by the number of channels. You must multiply."
+      },
+      {
+       "t": "4,000",
+       "why": "You multiplied by 2. That factor belongs to the rule fs ≥ 2 fmax."
+      }
+     ],
+     "why": "Total frequency = sampling frequency per channel × number of channels = 2,000 × 8.",
+     "slides": [
+      33
+     ],
+     "link": "#s7-sample"
+    },
+    {
+     "id": "exam-15",
+     "type": "mc",
+     "topic": "activity at the wrong time",
+     "section": "s8",
+     "q": "Your forearm muscle is relaxed, but its channel shows EMG bursts whenever the muscle next to it contracts. What should you try first?",
+     "options": [
+      {
+       "t": "Reduce the distance between the two electrodes"
+      },
+      {
+       "t": "Increase the distance between the two electrodes",
+       "why": "This makes the volume larger and the crosstalk worse."
+      },
+      {
+       "t": "Increase the gain of the amplifier",
+       "why": "The unwanted signal would be amplified too."
+      },
+      {
+       "t": "Remove the heartbeat with a QRS detector",
+       "why": "The bursts follow a neighboring muscle, not the heart."
+      }
+     ],
+     "why": "This is crosstalk. A small electrode distance monitors a smaller volume, so less of the neighbor gets in.",
+     "slides": [
+      35,
+      37
+     ],
+     "link": "#s8-table"
+    },
+    {
+     "id": "exam-16",
+     "type": "mc",
+     "topic": "noise at the electrode",
+     "section": "s8",
+     "q": "Which measure reduces noise from the electrode–skin contact?",
+     "options": [
+      {
+       "t": "Cleaning the skin and using gel"
+      },
+      {
+       "t": "Using a higher sampling rate",
+       "why": "More samples record the same noise in more detail."
+      },
+      {
+       "t": "Using longer electrode cables",
+       "why": "Longer cables move more and pick up more noise."
+      },
+      {
+       "t": "Rectifying the signal afterwards",
+       "why": "Rectification changes the sign of values. It does not remove noise."
+      }
+     ],
+     "why": "Both lower the resistance between electrode and skin and make the contact stable.",
+     "slides": [
+      24,
+      25,
+      35
+     ],
+     "link": "#s8-table"
+    },
+    {
+     "id": "exam-17",
+     "type": "mc",
+     "topic": "effect of averaging",
+     "section": "s9",
+     "q": "What does averaging the rectified EMG over a moving window do?",
+     "options": [
+      {
+       "t": "It smooths the signal by suppressing high frequencies"
+      },
+      {
+       "t": "It sharpens the signal by suppressing low frequencies",
+       "why": "That would be the effect of a high-pass filter."
+      },
+      {
+       "t": "It splits the signal into its sine wave components",
+       "why": "That is Fourier analysis."
+      },
+      {
+       "t": "It shows only whether the muscle is active or not",
+       "why": "That is thresholding."
+      }
+     ],
+     "why": "Fast changes average out inside the window. The slower outline of the activity stays.",
+     "slides": [
+      39
+     ],
+     "link": "#s9-env"
+    },
+    {
+     "id": "exam-18",
+     "type": "mc",
+     "topic": "power spectral density",
+     "section": "s9",
+     "q": "What does the power spectral density show?",
+     "options": [
+      {
+       "t": "How the power is distributed over the frequencies"
+      },
+      {
+       "t": "How the amplitude changes during the contraction",
+       "why": "That is the envelope, in the time domain."
+      },
+      {
+       "t": "How much total activity there was in a period",
+       "why": "That is EMG integration."
+      },
+      {
+       "t": "How many motor units are active at each moment",
+       "why": "A spectrum does not count motor units."
+      }
+     ],
+     "why": "Its x-axis is frequency. High values mean that the signal contains much power there.",
+     "slides": [
+      43
+     ],
+     "link": "#s9-freq"
+    },
+    {
+     "id": "exam-19",
+     "type": "mc",
+     "topic": "disorder of the muscle itself",
+     "section": "s10",
+     "q": "In which disorder is the muscle itself affected, not its nerve supply?",
+     "options": [
+      {
+       "t": "Muscular dystrophy"
+      },
+      {
+       "t": "Carpal tunnel syndrome",
+       "why": "This is a peripheral nerve disorder."
+      },
+      {
+       "t": "Amyotrophic lateral sclerosis",
+       "why": "This affects the motor neurons."
+      },
+      {
+       "t": "Radiculopathy",
+       "why": "This affects the nerve root at the spine."
+      }
+     ],
+     "why": "The slides list it as a muscle disorder. The muscle fibers themselves are damaged.",
+     "slides": [
+      47
+     ],
+     "link": "#s10-dis"
+    },
+    {
+     "id": "exam-20",
+     "type": "mc",
+     "topic": "gait analysis",
+     "section": "s10",
+     "q": "What does surface EMG add to a gait analysis that already uses force plates?",
+     "options": [
+      {
+       "t": "It shows which muscles are active, and when"
+      },
+      {
+       "t": "It shows how large the ground forces are",
+       "why": "The force plates already measure this."
+      },
+      {
+       "t": "It shows how fast the body accelerates",
+       "why": "Accelerometers measure this."
+      },
+      {
+       "t": "It shows how long each step is in meters",
+       "why": "EMG is a voltage and does not measure distance."
+      }
+     ],
+     "why": "Force plates measure the forces on the ground. EMG shows the muscle activity during the gait cycle.",
+     "slides": [
+      49
+     ],
+     "link": "#s10-gait"
+    },
+    {
+     "id": "exam-21",
+     "type": "open",
+     "topic": "recording geometry and the wave shape",
+     "section": "s3",
+     "q": "Two electrodes lie along a muscle fiber. Explain why a passing action potential gives a recorded wave with both a positive and a negative part.",
+     "model": "The recording is the difference between the two electrodes. The action potential travels along the fiber, so it passes one electrode first and the other one later. When it is under the first electrode the difference has one sign, and when it is under the second it has the opposite sign. In between the two are equal and the difference is zero.",
+     "points": [
+      "The potential difference between two electrodes is recorded",
+      "The action potential travels, so it reaches them at different times",
+      "The sign of the difference reverses when it moves from one to the other"
+     ],
+     "slides": [
+      15,
+      21
+     ],
+     "link": "#s3c"
+    },
+    {
+     "id": "exam-22",
+     "type": "open",
+     "topic": "sliding filament theory",
+     "section": "s4",
+     "q": "Explain the sliding filament theory. Include the roles of myosin, actin, calcium and ATP.",
+     "model": "Calcium binds to troponin and the binding sites on actin are exposed. Myosin heads, energized by ATP, bind to actin, form cross-bridges and pull it inwards. The filaments slide past each other without changing their own length, so the sarcomere shortens. A new ATP makes the heads release actin.",
+     "points": [
+      "Ca²⁺ binds to troponin and exposes the sites on actin",
+      "Myosin heads bind to actin (cross-bridges) and pull",
+      "The sarcomere shortens by sliding; the filaments keep their length",
+      "ATP gives the energy and makes the head let go"
+     ],
+     "slides": [
+      7
+     ],
+     "link": "#s4-slide"
+    },
+    {
+     "id": "exam-23",
+     "type": "open",
+     "topic": "comparing electrodes",
+     "section": "s6",
+     "q": "Compare surface, needle and fine-wire electrodes. When would you choose each one?",
+     "model": "Surface electrodes lie on the skin, are non-invasive and record superficial muscles as a group. Needle electrodes are inserted into the muscle, give short, localized recordings and can show individual motor units, but suit large movements poorly. Fine wires are brought in by a needle that is then removed, so they record from inside during dynamic movements.",
+     "points": [
+      "Surface: on the skin, non-invasive, superficial muscles",
+      "Needle: inside the muscle, local, individual motor units",
+      "Needle: less suitable for large movements",
+      "Fine-wire: stays inside after the needle is removed, suits movement"
+     ],
+     "slides": [
+      18,
+      19
+     ],
+     "link": "#s6-types"
+    },
+    {
+     "id": "exam-24",
+     "type": "open",
+     "topic": "powerline noise and CMRR",
+     "section": "s8",
+     "q": "Explain where 50 Hz noise in an EMG comes from and how a differential amplifier removes it. Use the term \"common mode\".",
+     "model": "The body conducts well and acts as an antenna for the electromagnetic field of the power lines. The noise reaches both electrodes with about the same amplitude: it is the common mode signal. The differential amplifier takes the difference between its two inputs, so the common part cancels and the EMG stays. The CMRR describes how well this works.",
+     "points": [
+      "The body acts as an antenna for powerline fields",
+      "The noise is about equal at both electrodes (common mode signal)",
+      "The amplifier subtracts the inputs, so the common part cancels",
+      "The EMG differs between the inputs and stays (or: CMRR measures the quality)"
+     ],
+     "slides": [
+      32,
+      35
+     ],
+     "link": "#s7-diff"
+    },
+    {
+     "id": "exam-25",
+     "type": "open",
+     "topic": "processing chain",
+     "section": "s9",
+     "q": "You want to know when a muscle switches on during a movement. Describe the processing steps from the raw EMG to the answer, and say why each is needed.",
+     "model": "First filter the raw EMG to remove noise outside its frequency band. Then rectify it, because the positive and negative parts would cancel in an average. Smooth it, for example with a low-pass filter (linear envelope) or a moving average, to get the outline. Finally apply a threshold: above it the muscle is on, below it off.",
+     "points": [
+      "Filter to remove noise",
+      "Rectify, because the raw signal averages to about zero",
+      "Smooth: linear envelope, moving average or RMS",
+      "Apply a threshold to decide on or off"
+     ],
+     "slides": [
+      38,
+      39,
+      40
+     ],
+     "link": "#s9-pipe"
+    },
+    {
+     "id": "exam-26",
+     "type": "open",
+     "topic": "assessing fatigue",
+     "section": "s10",
+     "q": "How can EMG show that a muscle is getting tired? Say what you would compute and how it changes.",
+     "model": "Record the EMG during a long contraction and compute its amplitude, for example the RMS, and its power spectrum with Fourier analysis. With fatigue the amplitude increases and the spectrum shifts towards lower frequencies. So the median (or mean) frequency falls over time.",
+     "points": [
+      "Compute an amplitude measure and the power spectrum",
+      "Amplitude increases with fatigue",
+      "The spectrum shifts to lower frequencies",
+      "The median (or mean) frequency falls"
+     ],
+     "slides": [
+      42,
+      48
+     ],
+     "link": "#s10-fat"
+    }
+   ]
+  }
+ ]
+}
