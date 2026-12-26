@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECG: study notes</title>
+<meta name="description" content="Study notes, animations and tests for the ECG lecture.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/core.js"></script>
+</head>
+<body>
+<a class="skip" href="#s1">Skip to the notes</a>
+<div class="layout">
+<nav class="side" aria-label="Sections">
+  <button class="toc-toggle" type="button" aria-expanded="false"><span class="now">Sections</span><span>Sections</span></button>
+  <div class="side-in">
+    <a class="home" href="../index.html">All signals</a>
+    <div class="toc">
+      <p class="toc-group">The heart</p>
+      <ol>
+        <li><a href="#s1"><span class="tick"></span><span class="name">1. The big picture</span><span class="pct"></span></a></li>
+        <li><a href="#s2"><span class="tick"></span><span class="name">2. The heart and its cycle</span><span class="pct"></span></a></li>
+        <li><a href="#s3"><span class="tick"></span><span class="name">3. The heart as a pump</span><span class="pct"></span></a></li>
+        <li><a href="#s4"><span class="tick"></span><span class="name">4. Pacemaker and conduction</span><span class="pct"></span></a></li>
+      </ol>
+      <p class="toc-group">Making the signal</p>
+      <ol>
+        <li><a href="#s5"><span class="tick"></span><span class="name">5. Action potentials</span><span class="pct"></span></a></li>
+        <li><a href="#s6"><span class="tick"></span><span class="name">6. P, QRS and T</span><span class="pct"></span></a></li>
+      </ol>
+      <p class="toc-group">Reading and recording it</p>
+      <ol>
+        <li><a href="#s7"><span class="tick"></span><span class="name">7. Reading the ECG</span><span class="pct"></span></a></li>
+        <li><a href="#s8"><span class="tick"></span><span class="name">8. Leads</span><span class="pct"></span></a></li>
+        <li><a href="#s9"><span class="tick"></span><span class="name">9. Equipment and noise</span><span class="pct"></span></a></li>
+      </ol>
+      <p class="toc-group">Using it</p>
+      <ol>
+        <li><a href="#s10"><span class="tick"></span><span class="name">10. Rhythms and uses</span><span class="pct"></span></a></li>
+      </ol>
+      <p class="toc-group">Before the exam</p>
+      <ol>
+        <li><a href="#s11"><span class="tick"></span><span class="name">11. One-page summary</span><span class="pct"></span></a></li>
+        <li><a href="#exam"><span class="tick"></span><span class="name">Final exam</span><span class="pct"></span></a></li>
+        <li><a href="#progress"><span></span><span class="name">My progress</span><span></span></a></li>
+      </ol>
+    </div>
+    <div class="side-tools"><button type="button" data-act="theme">Dark mode</button></div>
+  </div>
+</nav>
+
+<main>
+<header>
+  <h1>Electrocardiography (ECG)</h1>
+  <p class="lead">Notes for the ECG lecture, 86 slides. Read a section, play its figures, then take its test. The section gets its tick when the test is finished.</p>
+  <p>Three kinds of box appear in these notes:</p>
+  <div class="exam"><b>Say this in the exam</b><p>The wording to learn. It follows the slides.</p></div>
+  <div class="beyond"><b>Beyond the slides</b><p>Extra background that helps you understand. The tests never ask about it.</p></div>
+  <div class="watch"><b>Watch out</b><p>A place where a slide is wrong, unclear or contradicts another slide.</p></div>
+  <p>Colors always mean the same thing:
+    <span class="c c-o2">oxygen-rich blood</span>, <span class="c c-noo2">oxygen-poor blood</span>, <span class="c c-depol">depolarized muscle</span>, <span class="c c-repol">repolarizing muscle</span>, <span class="c c-nerve">conduction system</span>, <span class="c c-na">sodium</span>, <span class="c c-k">potassium</span>, <span class="c c-ca">calcium</span>, <span class="c c-signal">ECG signal</span>.</p>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="topic" id="s1">
+<h2>1. The big picture</h2>
+<p><dfn>Electrocardiography</dfn> comes from Greek: <i>electro</i> (electricity), <i>cardio</i> (heart), <i>graphy</i> (writing). The method is electrocardiography. The curve it draws is the <dfn>electrocardiogram</dfn>. Both are shortened to ECG. <span class="ref">slides 1, 39</span></p>
+<p>The heart is a pump made of muscle. Like every muscle, it needs an electrical pulse before it contracts. The ECG records that electricity from the skin.</p>
+
+<h3 id="s1-chain">The whole chain <span class="ref">slides 2, 27, 39</span></h3>
+<p>The lecture has three parts: the heart as a pump, its rhythmical excitation, and the electrocardiogram. This chain connects them.</p>
+<div class="fig" id="e-chain"><p class="fig-title">From the heart's own pacemaker to the ECG</p><p class="fig-note">Simplified and not to scale.</p></div>
+<p>Compare this with EMG. A skeletal muscle waits for an order from a nerve. The heart gives itself the order. Nerves only make it faster or slower.</p>
+
+<h3 id="s1-what">Why can the skin feel the heart's electricity? <span class="ref">slide 39</span></h3>
+<p>The body contains salt water, so it conducts electricity. When the pulse passes through the heart, current also spreads into the tissue around it. A small part of it reaches the skin. Two electrodes on opposite sides of the heart can measure it as a voltage.</p>
+<p>The heart's muscle is called the <dfn>myocardium</dfn> (<i>myo</i> = muscle, <i>cardium</i> = heart). The ECG detects how large the electric field in the myocardium is, and in which direction it points.</p>
+<p>Because direction matters, the place of the electrodes matters too. Think of photographs of a statue: each angle shows a different view of the same object.</p>
+<div class="exam"><b>Say this in the exam</b><p>When the cardiac impulse passes through the heart, electrical current spreads to the surrounding tissues, and a small portion reaches the surface of the body. Electrodes placed on the skin on opposite sides of the heart record these potentials. The recording is the electrocardiogram. It detects the magnitude and direction of the electric field in the myocardium, and different electrode positions record it from different angles. <span class="ref">slide 39</span></p></div>
+
+<h3 id="s1-tells">What the ECG tells you, and what it does not <span class="ref">slides 40, 41</span></h3>
+<div class="table"><table class="stack">
+<thead><tr><th>The ECG tells you about</th><th>The ECG does not directly tell you</th></tr></thead>
+<tbody>
+<tr><td data-l="Yes">Heart rate and heart rhythm</td><td data-l="No">How strongly the heart contracts</td></tr>
+<tr><td data-l="Yes">How the excitation starts and travels, and where it is disturbed</td><td data-l="No">How much blood it pumps</td></tr>
+<tr><td data-l="Yes">The orientation of the heart and the relative size of its chambers</td><td></td></tr>
+<tr><td data-l="Yes">Changes in electrolytes (salts in the blood) and the effect of some drugs</td><td></td></tr>
+</tbody></table></div>
+<p>The reason is simple: the ECG shows <b>electrical</b> events. Pumping is a <b>mechanical</b> event. For that you need blood pressure, cardiac output or heart sounds.</p>
+<div class="exam"><b>Say this in the exam</b><p>The ECG reflects the electrical events of cardiac stimulation: heart rate, rhythm, the generation and conduction of the excitation, the orientation of the heart, the relative size of its chambers, disturbances of these, electrolyte changes and drug effects. It does not provide direct information about the contraction and pumping capacity of the heart. <span class="ref">slides 40, 41</span></p></div>
+<div class="quiz" data-test="s1"></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="topic" id="s2">
+<h2>2. The heart and its cycle</h2>
+<h3 id="s2-chambers">Four chambers <span class="ref">slides 4, 5</span></h3>
+<p>The heart has a right and a left half. Each half has two rooms, called <dfn>chambers</dfn>:</p>
+<ul>
+  <li><dfn>Atrium</dfn> (plural atria; Latin for entrance hall): the small upper chamber. It receives blood.</li>
+  <li><dfn>Ventricle</dfn> (Latin for little belly): the big lower chamber. It pumps blood out.</li>
+</ul>
+<p>Right and left mean the <b>patient's</b> right and left. In a drawing the right half is therefore on your left. The tip at the bottom is the <dfn>apex</dfn>. The wall between the two halves is the <dfn>septum</dfn>.</p>
+
+<h3 id="s2-valves">Four valves <span class="ref">slides 6, 8, 9</span></h3>
+<p>A <dfn>valve</dfn> is a one-way door. It opens when the pressure behind it is higher, and closes when the pressure in front is higher. No electricity opens it; the blood does.</p>
+<div class="table"><table class="stack">
+<thead><tr><th>Valve</th><th>Between</th><th>Group</th></tr></thead>
+<tbody>
+<tr><th scope="row">Tricuspid</th><td data-l="Between">Right atrium and right ventricle</td><td data-l="Group">Atrioventricular (AV) valve</td></tr>
+<tr><th scope="row">Mitral</th><td data-l="Between">Left atrium and left ventricle</td><td data-l="Group">Atrioventricular (AV) valve</td></tr>
+<tr><th scope="row">Pulmonary</th><td data-l="Between">Right ventricle and pulmonary artery</td><td data-l="Group">Semilunar valve</td></tr>
+<tr><th scope="row">Aortic</th><td data-l="Between">Left ventricle and aorta</td><td data-l="Group">Semilunar valve</td></tr>
+</tbody></table></div>
+<p><i>Semilunar</i> means shaped like a half moon. AV valves are the entrance of the ventricles, semilunar valves are the exit.</p>
+
+<h3 id="s2-circ">Two loops of blood <span class="ref">slides 7, 18</span></h3>
+<p>The two halves are two pumps in a row. The right one sends blood to the lungs. The left one sends it to the rest of the body.</p>
+<div class="fig" id="e-flow"><p class="fig-title">One round trip of the blood</p><p class="fig-note">Simplified and not to scale: the vessels are straightened. RA, LA = right and left atrium. RV, LV = right and left ventricle. Real oxygen-poor blood is dark red, not blue. The upper vena cava brings blood from the head and arms, the lower one from the organs and legs.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>Pulmonary circulation: right ventricle → pulmonary artery → lungs → pulmonary veins → left atrium. Systemic circulation: left ventricle → aorta → organs → venae cavae → right atrium. <span class="ref">slide 7</span></p></div>
+<div class="beyond"><b>Beyond the slides: artery or vein?</b><p>An artery carries blood away from the heart, a vein carries it back. It has nothing to do with oxygen. That is why the pulmonary <i>artery</i> carries oxygen-poor blood.</p></div>
+
+<h3 id="s2-cycle">The cardiac cycle <span class="ref">slides 8, 9</span></h3>
+<p>The <dfn>cardiac cycle</dfn> is everything that happens during one heartbeat. Two words come back all the time:</p>
+<ul>
+  <li><dfn>Systole</dfn>: contraction. The chamber gets smaller and pushes blood out.</li>
+  <li><dfn>Diastole</dfn>: relaxation. The chamber fills.</li>
+</ul>
+<p>If nobody says which chamber, the ventricles are meant. <dfn>Isovolumic</dfn> means "same volume" (<i>iso</i> = same): all valves are shut, so no blood can move.</p>
+<div class="fig" id="e-cycle"><p class="fig-title">One heartbeat: valves, pressure, volume, ECG and sounds</p><p class="fig-note">Simplified. The curves are drawn through typical values from slides 9 and 11; they are not a measurement. The right side works in the same way with lower pressures.</p></div>
+<p>The slides divide the filling into two parts: <dfn>rapid inflow</dfn>, when most of the blood comes in, and <dfn>diastasis</dfn>, a quiet time with little flow before the atria contract. <span class="ref">slide 9</span></p>
+<p>The recording of heart sounds is called a <dfn>phonocardiogram</dfn>. The first sound comes when the AV valves close, at the start of systole. The second comes when the aortic valve closes, at its end. <span class="ref">slide 9</span></p>
+<div class="exam"><b>Say this in the exam</b><p>Atrial systole pushes the last blood into the ventricles. Ventricular systole begins with isovolumic contraction: the AV valves close and the pressure rises. When it is higher than in the arteries, the semilunar valves open and blood is ejected. In diastole the semilunar valves close, the pressure falls (isovolumic relaxation), the AV valves open and the ventricles fill passively. <span class="ref">slides 8, 9</span></p></div>
+
+<h3 id="s2-bp">Blood pressure <span class="ref">slides 9, 10</span></h3>
+<p>Look at the dashed curve of the aorta in the figure. It swings between about 80 and 120 mmHg. These are the two numbers of a blood pressure monitor: <dfn>systolic</dfn> pressure (SYS, the highest, 120) and <dfn>diastolic</dfn> pressure (DIA, the lowest, 80). The monitor on the slide also shows the pulse, 71 per minute.</p>
+<p>In the aorta the pressure never falls to zero, because the closed aortic valve holds the blood there. In the left ventricle it does fall to almost zero.</p>
+<div class="quiz" data-test="s2"></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="topic" id="s3">
+<h2>3. The heart as a pump</h2>
+<h3 id="s3-vol">How much blood per beat <span class="ref">slides 11–13</span></h3>
+<p>A ventricle never empties completely. So we need three volumes:</p>
+<div class="table"><table class="stack">
+<thead><tr><th>Name</th><th>What it is</th><th>Normal</th></tr></thead>
+<tbody>
+<tr><th scope="row">End-diastolic volume</th><td data-l="What">Blood in the full ventricle, at the end of filling</td><td data-l="Normal">110–120 ml</td></tr>
+<tr><th scope="row">Stroke volume (SV)</th><td data-l="What">Blood pumped out in one beat (stroke = beat)</td><td data-l="Normal">about 70 ml</td></tr>
+<tr><th scope="row">End-systolic volume</th><td data-l="What">Blood that stays behind after the beat</td><td data-l="Normal">40–50 ml</td></tr>
+</tbody></table></div>
+<p>The <dfn>ejection fraction</dfn> (EF) says which part of the full volume is pumped out. To eject means to throw out.</p>
+<div class="exam"><b>Say this in the exam</b><p>Ejection fraction = stroke volume / end-diastolic volume × 100%. It is normally about 60%. Example: 70 ml / 120 ml = 58%. <span class="ref">slides 11, 12</span></p></div>
+<div class="fig" id="e-ef"><p class="fig-title">Try it: volumes, ejection fraction and cardiac output</p><p class="fig-cap short" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Computed with the formulas of slides 11 and 15. The zones are those of slide 13.</p></div>
+<p>The ranges on the slide: above 70% high function, 55–70% normal, 40–55% low, below 40% possible heart failure. <span class="ref">slide 13</span></p>
+<div class="watch"><b>Watch out</b><p>"High function, above 70%" on slide 13 sounds like a very good heart. It is not always good. A ventricle with a thick wall and little room inside can also reach such a high value.</p></div>
+
+<h3 id="s3-co">How much blood per minute <span class="ref">slides 15, 17</span></h3>
+<div class="exam"><b>Say this in the exam</b><p>Cardiac output (CO) is the amount of blood pumped out of the heart per minute. CO (ml/min) = stroke volume (ml/beat) × heart rate (beats/min). At rest it is 4–6 liters per minute. <span class="ref">slides 15, 17</span></p></div>
+<p>Example: 70 ml × 70 beats = 4,900 ml, almost 5 liters per minute.</p>
+<p>So there are two ways to pump more. The heart rate depends on nerves and hormones. The stroke volume depends on the blood volume and on the resistance of the blood vessels. <span class="ref">slide 15</span></p>
+<p>During short, hard muscle work, 4 to 7 times more blood may be needed. In one day the heart pumps about 7,500 liters. In 75 years it pumps about 207 million liters and beats about 3 billion times. <span class="ref">slide 17</span></p>
+
+<h3 id="s3-work">Work and efficiency <span class="ref">slides 14, 16</span></h3>
+<p>Pushing blood against a pressure costs energy. The energy that one beat turns into work is the <dfn>stroke work output</dfn>. If you draw the pressure of the left ventricle against its volume, one beat makes a loop. The area inside the loop is the stroke work.</p>
+<div class="exam"><b>Say this in the exam</b><p>Minute work output = stroke work output × heart rate (W<sub>min</sub> = W<sub>pulse</sub> × BPM). Efficiency of the heart = stroke work output / oxygen consumption per beat × 100%. Its maximum is 20–25%; most of the chemical energy becomes heat. <span class="ref">slides 14, 16</span></p></div>
+<div class="watch"><b>Watch out</b><p>The formula on slide 16 divides work by "oxygen consumption". You cannot divide energy by an amount of gas and get a percentage. What is meant is the <b>energy</b> the heart gets from that oxygen. The text on the same slide says it correctly: work output divided by total chemical energy.</p></div>
+
+<h3 id="s3-star">The Frank-Starling mechanism <span class="ref">slides 18–21</span></h3>
+<p>What decides how much the heart pumps? Mostly the blood that comes back to it. The flow of blood from the veins into the heart is the <dfn>venous return</dfn>.</p>
+<p>Think of a rubber band. Pull it a little and it snaps back softly. Pull it further and it snaps back harder. Heart muscle does the same: more blood stretches the ventricle more, and it answers with a stronger beat. No nerve is needed.</p>
+<div class="fig" id="e-star"><p class="fig-title">Try it: fill the ventricle more or less</p><p class="fig-cap short" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">The normal curve is read from slide 20. The other two follow the shapes on slide 21, which gives no numbers. The slides call the horizontal axis LVEDP: left ventricular end-diastolic pressure.</p></div>
+<p><dfn>Inotropy</dfn> is the strength of the muscle itself. With more inotropy the heart pumps more at the same filling. In heart failure it pumps less at the same filling. <span class="ref">slide 21</span></p>
+<div class="exam"><b>Say this in the exam</b><p>Frank-Starling mechanism: the more the heart muscle is stretched during filling, the greater the force of contraction and the more blood is pumped into the aorta. Within physiological limits, the heart pumps all the blood that returns to it through the veins. <span class="ref">slide 19</span></p></div>
+
+<h3 id="s3-limits">Two limits: pressure and heart rate <span class="ref">slides 22, 23</span></h3>
+<div class="fig" id="e-press"><p class="fig-title">Does a high arterial pressure stop the heart from pumping?</p><p class="fig-cap short" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Curve read from slide 22.</p></div>
+<p>In the normal range, the pressure in the aorta hardly changes the output. The output is decided by how easily blood flows through the tissues, because this controls the venous return.</p>
+<div class="fig" id="e-pace"><p class="fig-title">What if the heart beats faster and faster?</p><p class="fig-cap short" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Curves read from slide 23. There the atria are driven by an artificial pacemaker, so only the rate changes.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>Increasing the arterial pressure does not decrease the cardiac output until the mean pressure rises above about 160 mmHg. With a faster heart rate the stroke volume falls. The cardiac output first rises, stays near its maximum at about 100–200 beats per minute, and then falls. <span class="ref">slides 22, 23</span></p></div>
+<div class="beyond"><b>Beyond the slides: why the output falls at very high rates</b><p>A fast heart shortens mainly the diastole. The ventricles have no time to fill, so each beat pumps very little.</p></div>
+<div class="quiz" data-test="s3"></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="topic" id="s4">
+<h2>4. Pacemaker and conduction</h2>
+<h3 id="s4-cells">Two kinds of heart cells <span class="ref">slide 25</span></h3>
+<div class="table"><table class="stack">
+<thead><tr><th></th><th>Muscle (contractile) cells</th><th>Conducting cells</th></tr></thead>
+<tbody>
+<tr><th scope="row">Share</th><td data-l="Muscle cells">99%</td><td data-l="Conducting cells">1%</td></tr>
+<tr><th scope="row">Job</th><td data-l="Muscle cells">Contract and push the blood</td><td data-l="Conducting cells">Make the pulse and carry it through the heart</td></tr>
+<tr><th scope="row">What they are like</th><td data-l="Muscle cells">Actin and myosin, as in skeletal muscle, but much smaller, with one nucleus, and tightly bound to each other</td><td data-l="Conducting cells">Like a tiny network of wires</td></tr>
+</tbody></table></div>
+<div class="watch"><b>Watch out</b><p>Slide 25 calls the muscle cells "linear". Under a microscope they are short and <b>branched</b>, and this is one way to tell them from skeletal muscle. And the "wires" are not nerves: they are special heart muscle cells, as slide 26 says for the sinus node ("special cardiac muscle").</p></div>
+<div class="beyond"><b>Beyond the slides: tightly bound</b><p>Heart muscle cells are connected by small open channels (gap junctions). The pulse passes directly from cell to cell. That is why no chemical like ACh is needed between them, and why the whole muscle acts as one.</p></div>
+
+<h3 id="s4-path">The way of the pulse <span class="ref">slides 24, 26, 27, 65</span></h3>
+<p>A <dfn>pacemaker</dfn> sets the pace. The natural one is the <dfn>sinoatrial node</dfn>, also called SA node or sinus node. It is an oval region of special heart muscle in the upper back wall of the right atrium.</p>
+<div class="fig" id="e-cond"><p class="fig-title">The conduction system, step by step</p><p class="fig-note">Simplified and not to scale. Valves and vessels are left out.</p></div>
+<p>Learn the list by heart:</p>
+<ol class="chain">
+  <li><span><b>SA node</b> fires.</span></li>
+  <li><span><b>Atrial muscle:</b> the excitation spreads and both atria contract.</span></li>
+  <li><span><b>AV node</b> (<i>atrioventricular</i>: between atrium and ventricle): a very short delay.</span></li>
+  <li><span><b>AV bundle</b>, also called bundle of His, and its two <b>bundle branches</b>.</span></li>
+  <li><span><b>Purkinje fibers:</b> they spread the excitation through the ventricular muscle.</span></li>
+</ol>
+<p>Two design ideas are worth understanding. The <b>delay</b> at the AV node lets the atria empty before the ventricles contract. The <b>fast</b> Purkinje fibers let the whole ventricle contract almost at once.</p>
+<div class="exam"><b>Say this in the exam</b><p>The SA node, the natural pacemaker in the upper back wall of the right atrium, fires. The excitation spreads through the atria to the AV node, where it is slowed down for a very short period. It then continues through the bundle of His and the bundle branches to the Purkinje fibers, which distribute it through the ventricular myocardium. <span class="ref">slides 26, 27, 65</span></p></div>
+<div class="quiz" data-test="s4"></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="topic" id="s5">
+<h2>5. Action potentials of the heart</h2>
+<p class="lead">This is the hardest section. The heart has two different action potentials. One makes the rhythm, the other makes the force. Learn them one at a time.</p>
+
+<h3 id="s5-ap">First, the basics <span class="ref">slides 28–30</span></h3>
+<p>Every cell has a voltage across its <dfn>membrane</dfn>, its thin wall. At rest the inside is negative compared with the outside, typically around −70 mV.</p>
+<ul>
+  <li><dfn>Action potential</dfn>: the rapid rise and fall of this voltage.</li>
+  <li><dfn>Depolarization</dfn>: the voltage moves to a more positive value.</li>
+  <li><dfn>Repolarization</dfn>: it returns to a negative value.</li>
+  <li><dfn>Threshold</dfn>: the voltage at which a full action potential starts. A weaker stimulus fails.</li>
+</ul>
+<p>Depolarization makes the neighboring places depolarize too. This is how the pulse travels.</p>
+<p>Three ions do the work, all of them positive: <span class="c c-na">sodium, Na⁺</span>, <span class="c c-k">potassium, K⁺</span> and <span class="c c-ca">calcium, Ca²⁺</span>. An <dfn>ion</dfn> is an atom with a charge. The rule to remember: <b>positive ions in makes the voltage rise, positive ions out makes it fall.</b> Na⁺ and Ca²⁺ flow in. K⁺ flows out.</p>
+<div class="watch"><b>Watch out</b>
+<p>Slide 29 is called "Heart action potential", but it shows a <b>nerve</b> pulse: it lasts about 2 ms, has a threshold of −55 mV and no flat part. A real pulse of the ventricle lasts about 0.3 seconds, more than a hundred times longer, and has a plateau (slides 34, 35).</p>
+<p>The −70 mV on slide 28 is a general value for animal cells. The heart's own values are −90 mV for ventricular muscle (slide 34) and about −60 mV as the lowest value of the sinus node (slide 31).</p></div>
+
+<h3 id="s5-sa">The pacemaker cell: it never rests <span class="ref">slides 31, 32</span></h3>
+<p>A cell of the sinus node cannot stay at its lowest voltage. Its membrane leaks. More positive ions come in than go out, so the voltage climbs slowly by itself until it reaches the threshold. Then the cell fires, falls back, and starts to climb again.</p>
+<p>Think of a dripping tap that fills a bucket. When the bucket is full, it tips over and empties. Then it fills again. Nobody has to touch it. The slow climb is called the <dfn>prepotential</dfn>.</p>
+<div class="fig" id="e-sa"><p class="fig-title">One cycle of a sinus node cell</p><p class="fig-note">Simplified: only a few ions are drawn. The curve goes through the values of slide 31.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>The sinus node depolarizes spontaneously. A slow influx of Na⁺ (prepotential) brings the membrane from about −60 mV to the threshold of −40 mV. A rapid influx of Ca²⁺ then causes the depolarization, and an outflow of K⁺ causes the repolarization. The cycle repeats without any nerve signal. <span class="ref">slides 31, 32</span></p></div>
+<div class="watch"><b>Watch out</b><p>Slide 31 says the slow rise is an "influx of Na⁺". Slide 32 says "more cations leak in than out through nonspecific channels" (a <i>cation</i> is a positive ion). Both are right: the channels let several positive ions pass, but most of what enters is Na⁺.</p></div>
+
+<h4 id="s5-nerve">Nerves change the rate <span class="ref">slide 33</span></h4>
+<p>Two sets of nerves reach the sinus node. You cannot control them by will. The <dfn>parasympathetic</dfn> nerves are active at rest and act as a brake. The <dfn>sympathetic</dfn> nerves are active under stress and exercise and act as an accelerator.</p>
+<div class="fig" id="e-nerve"><p class="fig-title">Try it: brake and accelerator</p><p class="fig-cap short" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simulated with the lowest voltages of slide 33.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>Parasympathetic stimulation causes hyperpolarization and a slower depolarization, so the heart rate decreases. Sympathetic stimulation causes a faster depolarization and a reduced repolarization, so the heart rate increases. <span class="ref">slide 33</span></p></div>
+
+<h3 id="s5-vent">The ventricular muscle cell: rest, then a plateau <span class="ref">slide 34</span></h3>
+<p>This cell is patient. It rests at −90 mV until a pulse arrives. Then it stays depolarized for a long time. The long flat part is the <dfn>plateau</dfn>. The phases are numbered 0 to 4.</p>
+<div class="fig" id="e-vent"><p class="fig-title">The five phases of a ventricular action potential</p><p class="fig-note">Simplified: only a few ions are drawn. The curve follows slide 34, and phase 0 is drawn a little wider than it is.</p></div>
+<div class="table"><table class="stack">
+<thead><tr><th>Phase</th><th>What happens</th><th>Ions</th></tr></thead>
+<tbody>
+<tr><th scope="row">0</th><td data-l="What">Rapid depolarization</td><td data-l="Ions"><span class="c c-na">Na⁺ in</span>, fast</td></tr>
+<tr><th scope="row">1</th><td data-l="What">Small drop to about 0 mV</td><td data-l="Ions"><span class="c c-k">K⁺ out</span>, for a short time</td></tr>
+<tr><th scope="row">2</th><td data-l="What">Plateau</td><td data-l="Ions"><span class="c c-ca">Ca²⁺ in</span> balances <span class="c c-k">K⁺ out</span></td></tr>
+<tr><th scope="row">3</th><td data-l="What">Repolarization</td><td data-l="Ions"><span class="c c-k">K⁺ out</span>, Ca²⁺ channels closed</td></tr>
+<tr><th scope="row">4</th><td data-l="What">Rest at −90 mV</td><td data-l="Ions">Na⁺ and Ca²⁺ channels closed, some K⁺ channels open</td></tr>
+</tbody></table></div>
+<div class="exam"><b>Say this in the exam</b><p>Phase 0: rapid Na⁺ influx through fast channels. Phase 1: brief K⁺ efflux. Phase 2 (plateau): Ca²⁺ influx through L-type channels is balanced by K⁺ efflux. Phase 3: the Ca²⁺ channels close, K⁺ efflux returns the membrane to −90 mV. Phase 4: stable resting potential. <span class="ref">slide 34</span></p></div>
+<div class="beyond"><b>Beyond the slides: what the plateau is good for</b><p>The Ca²⁺ that enters during the plateau starts the contraction. The word <i>influx</i> means flow in and <i>efflux</i> means flow out.</p></div>
+
+<h3 id="s5-compare">The two side by side <span class="ref">slide 36</span></h3>
+<div class="fig" id="e-two"><p class="fig-title">Sinus node and ventricle on the same axis</p><p class="fig-note">Same curves as in the two figures above. On slide 36 the peak of the sinus node is at 0 mV, on slide 31 at about +15 mV.</p></div>
+<div class="table"><table class="stack">
+<thead><tr><th></th><th>Sinus node cell</th><th>Ventricular muscle cell</th></tr></thead>
+<tbody>
+<tr><th scope="row">Lowest voltage</th><td data-l="Sinus node">About −60 mV, not stable</td><td data-l="Ventricle">About −90 mV, stable</td></tr>
+<tr><th scope="row">Who starts it</th><td data-l="Sinus node">The cell itself</td><td data-l="Ventricle">A pulse from the neighbors</td></tr>
+<tr><th scope="row">Depolarization by</th><td data-l="Sinus node">Ca²⁺ in</td><td data-l="Ventricle">Na⁺ in</td></tr>
+<tr><th scope="row">Shape</th><td data-l="Sinus node">Slow rise, round peak, no plateau</td><td data-l="Ventricle">Very steep rise, long plateau</td></tr>
+<tr><th scope="row">Job</th><td data-l="Sinus node">Rhythm</td><td data-l="Ventricle">Force</td></tr>
+</tbody></table></div>
+
+<h3 id="s5-ref">The refractory period <span class="ref">slide 35</span></h3>
+<p><dfn>Refractory</dfn> means that the cell does not respond. After a pulse, the cell needs time before it can fire again. Move the second stimulus and see.</p>
+<div class="fig" id="e-ref"><p class="fig-title">Try it: a second stimulus</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">The order of the periods and their place in the ECG follow slide 35. The times in ms are example values.</p></div>
+<div class="table"><table class="stack">
+<thead><tr><th>Period</th><th>Can a new pulse start?</th></tr></thead>
+<tbody>
+<tr><th scope="row">ARP, absolute</th><td data-l="New pulse?">No, never</td></tr>
+<tr><th scope="row">ERP, effective</th><td data-l="New pulse?">The ARP plus a short time in which a pulse still cannot spread</td></tr>
+<tr><th scope="row">RRP, relative</th><td data-l="New pulse?">Only with a stronger stimulus than normal. This is during the T wave.</td></tr>
+<tr><th scope="row">Supranormal</th><td data-l="New pulse?">Yes, even with a weaker stimulus. This is at the end of the T wave.</td></tr>
+</tbody></table></div>
+<p>The slide shows the four names and where they lie. What each one means is standard knowledge that you need to read the picture.</p>
+<div class="beyond"><b>Beyond the slides: why this protects you</b><p>The refractory period is about as long as the contraction. So a second pulse cannot come too early, and the ventricle always has time to relax and fill. A skeletal muscle can stay contracted for a long time. A heart must never do this.</p></div>
+<div class="quiz" data-test="s5"></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="topic" id="s6">
+<h2>6. From cells to P, QRS and T</h2>
+<p>Section 5 measured <i>across the membrane</i> of one cell, inside against outside. An ECG electrode lies on the skin, far outside. It sees only differences between parts of the heart.</p>
+
+<h3 id="s6-wave">One strip of muscle, two electrodes <span class="ref">slide 37</span></h3>
+<p>The inside of a resting cell is negative, so its outside is positive. When the cell depolarizes, this flips: the outside becomes negative. Now put two electrodes on the strip and watch.</p>
+<div class="fig" id="e-wave"><p class="fig-title">A wave passes under two electrodes</p><p class="fig-note">Simplified. The voltage is computed from the drawn charges under the two electrodes.</p></div>
+<p>Three rules follow. They explain every ECG:</p>
+<ul>
+  <li>Depolarization that moves <b>toward the + electrode</b> gives a wave <b>up</b>. If it moves away, the wave goes down.</li>
+  <li>If all of the muscle is in the same state, all resting or all depolarized, the line is <b>flat</b>.</li>
+  <li>A flat line does not mean that nothing happens. It means that there is <b>no difference</b>.</li>
+</ul>
+<div class="exam"><b>Say this in the exam</b><p>A voltage is recorded only while the muscle is partly depolarized or partly repolarized. When a depolarization wave moves toward the positive electrode, the deflection is positive. When the muscle is completely depolarized or completely repolarized, no potential is recorded. <span class="ref">slide 37</span></p></div>
+
+<h3 id="s6-pqrst">The whole heart <span class="ref">slides 8, 42–44</span></h3>
+<p>Now replace the strip by the heart. The atria are small, so they make a small wave. The ventricles are big, so they make a big one. The letters P, Q, R, S, T have no meaning of their own; they are just neighbors in the alphabet.</p>
+<div class="fig" id="e-pqrst"><p class="fig-title">The heart and its ECG at the same time</p><p class="fig-note">Simplified and not to scale. The colors show the electrical state of the muscle, not the blood. The ECG is simulated.</p></div>
+<div class="table"><table class="stack">
+<thead><tr><th>Part</th><th>Electrical event</th></tr></thead>
+<tbody>
+<tr><th scope="row">P wave</th><td data-l="Event">The atria depolarize, started by the SA node</td></tr>
+<tr><th scope="row">After P</th><td data-l="Event">The pulse is delayed at the AV node</td></tr>
+<tr><th scope="row">QRS complex</th><td data-l="Event">The ventricles depolarize. The atria repolarize at the same time, hidden in the QRS.</td></tr>
+<tr><th scope="row">ST segment</th><td data-l="Event">The ventricles are completely depolarized</td></tr>
+<tr><th scope="row">T wave</th><td data-l="Event">The ventricles repolarize</td></tr>
+</tbody></table></div>
+<div class="exam"><b>Say this in the exam</b><p>P wave: atrial depolarization, initiated by the SA node. QRS complex: ventricular depolarization; atrial repolarization occurs at the same time. T wave: ventricular repolarization. <span class="ref">slides 8, 43, 44</span></p></div>
+<div class="watch"><b>Watch out</b><p>Slide 43 says that ventricular depolarization "begins at the apex". More exactly, it begins in the <b>septum</b>, the wall between the ventricles, runs down to the apex and then up the outer walls. The arrows in the picture on the same slide show this. In the exam, "septum and apex first, then up the walls" fits both.</p></div>
+
+<h3 id="s6-t">Why is the T wave not upside down? <span class="ref">slides 37, 44</span></h3>
+<p>In the strip on slide 37, repolarization gives a wave <b>down</b>. In the normal ECG the T wave points <b>up</b>. This looks like a contradiction, but it is not.</p>
+<p>In the strip, the cells that depolarized first also recover first. In the ventricles it is the other way around: the parts that depolarized <b>last</b> recover <b>first</b>. Slide 44 shows it: repolarization begins at the apex. Two things are reversed, the charge and the direction. Minus times minus is plus. Play step 5 of the strip again.</p>
+
+<h3 id="s6-mech">Electricity first, then movement <span class="ref">slides 8, 9, 28</span></h3>
+<p>The waves are electrical. The contraction follows a moment later:</p>
+<ul>
+  <li>After the P wave, the atria contract.</li>
+  <li>At the QRS, the ventricles start to contract. The first heart sound follows.</li>
+  <li>At the end of the T wave, the ventricles relax. The second heart sound comes.</li>
+</ul>
+<p>Go back to the <a href="#s2-cycle">cardiac cycle figure</a> and check it with the ECG line there.</p>
+<div class="quiz" data-test="s6"></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="topic" id="s7">
+<h2>7. Reading the ECG</h2>
+<h3 id="s7-parts">Waves, segments and intervals <span class="ref">slides 42, 45, 75</span></h3>
+<p>Three words that people mix up:</p>
+<ul>
+  <li><dfn>Wave</dfn>: a part that leaves the line, such as P or T. The QRS is called a <dfn>complex</dfn> because it has several waves.</li>
+  <li><dfn>Segment</dfn>: a flat part <b>between</b> two waves. No wave is included.</li>
+  <li><dfn>Interval</dfn>: a time that <b>includes</b> at least one wave.</li>
+</ul>
+<div class="fig" id="e-read"><p class="fig-title">Pick a part and see where it starts and ends</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simulated ECG with the normal values of slide 45.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>Normal values: R to S about 1 mV, P wave 0.1–0.3 mV, T wave 0.2–0.3 mV, PR interval 0.16 s, QT interval 0.35 s. <span class="ref">slide 45</span></p></div>
+<div class="watch"><b>Watch out</b><p>These are typical values, not strict limits. The normal ECG printed on slide 75 has a QT of 402 ms, not 350 ms, and its machine still writes "Normal ECG". The QT interval gets longer when the heart beats slowly. That is why the printout also gives a corrected value (QTc 421 ms).</p></div>
+
+<h3 id="s7-paper">The paper is a ruler <span class="ref">slides 45, 75, 78</span></h3>
+<p>ECG paper has small squares of 1 mm and large squares of 5 mm. Sideways is time, upwards is voltage.</p>
+<div class="table"><table class="stack">
+<thead><tr><th></th><th>Time (sideways)</th><th>Voltage (upwards)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Small square, 1 mm</th><td data-l="Time">0.04 s</td><td data-l="Voltage">0.1 mV</td></tr>
+<tr><th scope="row">Large square, 5 mm</th><td data-l="Time">0.20 s</td><td data-l="Voltage">0.5 mV</td></tr>
+</tbody></table></div>
+<p>This is the same as saying that the paper moves at <b>25 mm per second</b> and that <b>10 mm mean 1 mV</b>. Check it: 1 s / 0.04 s = 25 small squares. Both numbers are printed at the bottom of the ECG on slide 75.</p>
+
+<h3 id="s7-rate">Heart rate <span class="ref">slides 46, 75</span></h3>
+<p>The R peak is the easiest point to find. The time from one R to the next is the <dfn>RR interval</dfn>: the length of one full beat.</p>
+<div class="fig" id="e-rr"><p class="fig-title">Try it: heart rate and RR interval</p><p class="fig-cap short" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simulated ECG on standard paper.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>Heart rate in beats per minute = 60 / RR interval in seconds. <span class="ref">slide 46</span></p></div>
+<p><b>Worked example.</b> The ECG on slide 75 has RR = 904 ms = 0.904 s. So 60 / 0.904 = 66 beats per minute, exactly what the machine prints.</p>
+<p><b>Your turn.</b> Two R peaks are 4 large squares apart. What is the heart rate?</p>
+<details><summary>Show the solution</summary><p>4 × 0.20 s = 0.80 s. 60 / 0.80 = <b>75 beats per minute</b>.</p></details>
+
+<h3 id="s7-band">Frequencies and sampling <span class="ref">slide 47</span></h3>
+<p>Every signal can be seen as a sum of slow and fast sine waves. The <dfn>bandwidth</dfn> is the range of frequencies that matter. The <dfn>power spectral density</dfn> shows how much power sits at each frequency.</p>
+<p>The P and T waves are wide and slow: low frequencies. The QRS is narrow and steep: it needs the high ones.</p>
+<p>A computer stores the signal as a list of measurements. How many it takes per second is the <dfn>sampling frequency</dfn>. It must be at least twice the highest frequency in the signal.</p>
+<div class="fig" id="e-samp"><p class="fig-title">Try it: how many samples does an ECG need?</p><p class="fig-cap short" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">The spectrum is computed from the simulated ECG with Welch's method. A real ECG also contains noise, so its spectrum does not fall as smoothly.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>The bandwidth of the ECG is 0.05–100 Hz, where almost all of its energy is contained. Its conversion to digital therefore requires a sampling frequency of at least 200 Hz. <span class="ref">slide 47</span></p></div>
+<div class="quiz" data-test="s7"></div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="topic" id="s8">
+<h2>8. Leads</h2>
+<h3 id="s8-lead">Electrode or lead? <span class="ref">slides 39, 62</span></h3>
+<p>This is the most common mistake, so start here. An <dfn>electrode</dfn> is a thing: a conductive pad on the skin. A <dfn>lead</dfn> is a view: a curve that is calculated from several electrodes. With 10 electrodes you get 12 leads.</p>
+<p>Four electrodes go on the limbs: RA (right arm), LA (left arm), LL (left leg) and RL (right leg). The first three are used for the leads.</p>
+
+<h3 id="s8-bip">Bipolar limb leads: I, II, III <span class="ref">slides 48–51</span></h3>
+<p><dfn>Bipolar</dfn> means "with two poles": one limb is the + pole and one limb is the − pole. The lead is the difference between them.</p>
+<div class="table"><table class="stack">
+<thead><tr><th>Lead</th><th>Formula</th><th>Looks from − to +</th></tr></thead>
+<tbody>
+<tr><th scope="row">I</th><td data-l="Formula">V<sub>LA</sub> − V<sub>RA</sub></td><td data-l="Direction">Right arm to left arm</td></tr>
+<tr><th scope="row">II</th><td data-l="Formula">V<sub>LL</sub> − V<sub>RA</sub></td><td data-l="Direction">Right arm to left leg</td></tr>
+<tr><th scope="row">III</th><td data-l="Formula">V<sub>LL</sub> − V<sub>LA</sub></td><td data-l="Direction">Left arm to left leg</td></tr>
+</tbody></table></div>
+<p>To remember the signs: the left leg is always +, the right arm is always −, and the left arm is + in lead I and − in lead III.</p>
+<p>The three leads form <dfn>Einthoven's triangle</dfn> around the heart. Imagine the heart's electric field as one arrow in the middle. Each lead sees only the shadow of this arrow on its own side of the triangle.</p>
+<div class="fig" id="e-eint"><p class="fig-title">Einthoven's triangle: one arrow, three views</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">The arrow stands for the moment of the R peak and has length 1. The thick arrows on the sides are its shadows, and the numbers are their lengths. The ECGs are simulated.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>Einthoven's law: if the ECGs are recorded simultaneously with the three limb leads, the sum of the potentials in leads I and III equals the potential in lead II: V<sub>I</sub> + V<sub>III</sub> = V<sub>II</sub>. <span class="ref">slide 49</span></p></div>
+<p><b>Worked example.</b> V<sub>RA</sub> = −0.2 mV, V<sub>LA</sub> = +0.3 mV, V<sub>LL</sub> = +1.0 mV. <span class="ref">slide 50</span></p>
+<ul>
+  <li>V<sub>I</sub> = 0.3 − (−0.2) = <b>+0.5 mV</b></li>
+  <li>V<sub>II</sub> = 1.0 − (−0.2) = <b>+1.2 mV</b></li>
+  <li>V<sub>III</sub> = 1.0 − 0.3 = <b>+0.7 mV</b></li>
+  <li>Check: 0.5 + 0.7 = 1.2 ✓</li>
+</ul>
+<p>In a normal ECG, all three leads have a positive P, R and T. In the recording on slide 51, lead II is the largest.</p>
+
+<h3 id="s8-chest">Chest leads: V1 to V6 <span class="ref">slides 52–55</span></h3>
+<p>Limb leads see the heart from far away. For a close look, one electrode is placed on the front of the chest, at one of six fixed points. These are the <dfn>chest</dfn> or <dfn>precordial</dfn> leads (<i>prae</i> = in front of, <i>cor</i> = heart).</p>
+<p>The chest electrode is the + pole. But what is the − pole? It should be neutral. The trick is to connect RA, LA and LL through three equal resistors of 5 kΩ. The common point is the average of the three limbs. It is the <dfn>Wilson central terminal</dfn>, also called the <dfn>indifferent electrode</dfn>.</p>
+<div class="exam"><b>Say this in the exam</b><p>In the chest leads the positive electrode lies on the anterior chest over the heart. The negative one is the Wilson central terminal, formed by connecting a 5 kΩ resistance to each limb electrode. It represents the average of the limb potentials: V<sub>Wilson</sub> = 1/3 × (V<sub>RA</sub> + V<sub>LA</sub> + V<sub>LL</sub>). Each chest lead records mainly the cardiac muscle immediately beneath the electrode. <span class="ref">slide 53</span></p></div>
+<div class="fig" id="e-chest"><p class="fig-title">Six places on the chest, six curves</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Positions after slide 54, simplified. The curves are simulated with the wave sizes of slide 55. The large left ventricle dominates all of them.</p></div>
+<p>What to remember: from V1 to V6 the QRS turns from mostly <b>down</b> to mostly <b>up</b>. <span class="ref">slide 55</span></p>
+
+<h3 id="s8-aug">Augmented unipolar limb leads: aVR, aVL, aVF <span class="ref">slides 56–61</span></h3>
+<p>You can use the Wilson terminal for the limbs too: one limb against the average of all three. This is a <dfn>unipolar</dfn> lead, because only one real pole explores. But the signal is small, since the limb is also part of the average it is compared with.</p>
+<p>Goldberger's idea: <b>take that limb out of the average</b>. Compare it only with the mean of the other two. The shape stays the same, but the curve is 50% larger. The "a" means <dfn>augmented</dfn>, made larger. The last letter tells you the + limb: <b>R</b>ight arm, <b>L</b>eft arm, <b>F</b>oot (left leg).</p>
+<div class="exam"><b>Say this in the exam</b><p>Goldberger disconnected the central terminal from the limb of the exploring electrode, so only two limbs are pooled instead of three. This augments the deflections by 50%. aVR = 3/2 (V<sub>RA</sub> − V<sub>W</sub>), aVL = 3/2 (V<sub>LA</sub> − V<sub>W</sub>), aVF = 3/2 (V<sub>LL</sub> − V<sub>W</sub>). <span class="ref">slides 56, 60</span></p></div>
+<div class="fig" id="e-limb"><p class="fig-title">Try it: three voltages, six leads</p><div class="fig-ctl"></div><p class="fig-note">Computed with the formulas of slides 49, 53 and 60. It starts with the numbers of slide 50.</p></div>
+<div class="beyond"><b>Beyond the slides: where the 3/2 comes from</b><p>aVR is the right arm minus the mean of the other two: V<sub>RA</sub> − (V<sub>LA</sub> + V<sub>LL</sub>)/2. The sum of all three is 3 V<sub>W</sub>, so V<sub>LA</sub> + V<sub>LL</sub> = 3 V<sub>W</sub> − V<sub>RA</sub>. Put this in and you get 3/2 (V<sub>RA</sub> − V<sub>W</sub>).</p></div>
+<p>aVR is normally upside down, because the heart's field points away from the right arm. aVL and aVF point up. <span class="ref">slides 59, 61</span></p>
+<div class="watch"><b>Watch out</b>
+<p>Slides 57 and 58 are titled "Difference between bipolar and augmented unipolar limb leads". But the drawing on slide 57 is not bipolar. It shows an electrode on the chest against <b>all three</b> limbs, which is a Wilson lead. Slide 58 shows Goldberger's change: the right arm against only the <b>two</b> other limbs. A bipolar lead uses one limb against one limb (slide 48).</p>
+<p>The title of slide 61 says "Normal EEG". It should be ECG.</p></div>
+
+<h3 id="s8-12">The 12-lead ECG <span class="ref">slides 62, 63</span></h3>
+<div class="table"><table class="stack">
+<thead><tr><th>Group</th><th>Leads</th><th>+ pole</th><th>− pole</th></tr></thead>
+<tbody>
+<tr><th scope="row">Bipolar limb</th><td data-l="Leads">I, II, III</td><td data-l="+ pole">One limb</td><td data-l="− pole">Another limb</td></tr>
+<tr><th scope="row">Augmented limb</th><td data-l="Leads">aVR, aVL, aVF</td><td data-l="+ pole">One limb</td><td data-l="− pole">Mean of the other two limbs</td></tr>
+<tr><th scope="row">Chest</th><td data-l="Leads">V1–V6</td><td data-l="+ pole">Chest electrode</td><td data-l="− pole">Mean of all three limbs (Wilson)</td></tr>
+</tbody></table></div>
+<div class="exam"><b>Say this in the exam</b><p>An electrode is a conductive pad attached to the skin. A lead is a graphical description of the electrical activity of the heart, created by analyzing several electrodes. The standard 12-lead ECG has 12 leads (6 limb leads and 6 chest leads) and requires 10 electrodes. <span class="ref">slide 62</span></p></div>
+<p>Count the electrodes: 6 on the chest and 4 on the limbs. The fourth limb electrode, on the right leg (RL), is not part of any lead. It belongs to the machine; see section 9. <span class="ref">slides 62, 74</span></p>
+<div class="quiz" data-test="s8"></div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section class="topic" id="s9">
+<h2>9. Equipment and noise</h2>
+<h3 id="s9-machine">Inside the ECG machine <span class="ref">slides 72–74</span></h3>
+<p>The slides show two kinds of reusable electrodes: clamps for the arms and legs, and suction cups for the chest. The signal then goes through the blocks below. Slide 74 marks the main ones in blue. <span class="ref">slides 72, 74</span></p>
+<div class="fig" id="e-machine"><p class="fig-title">Block diagram of a typical ECG machine</p><p class="fig-note">Redrawn from slide 74. Solid boxes: the way of the signal. Dashed boxes: helpers. The slide only names the blocks; what each one does is added here, so learn the order and the main idea.</p></div>
+<div class="table"><table class="stack">
+<thead><tr><th>Block</th><th>Its job in one line</th></tr></thead>
+<tbody>
+<tr><th scope="row">Protection circuit</th><td data-l="Job">Protects the machine from high voltages</td></tr>
+<tr><th scope="row">Lead selector</th><td data-l="Job">Chooses the lead</td></tr>
+<tr><th scope="row">Preamplifier</th><td data-l="Job">First amplification of the difference</td></tr>
+<tr><th scope="row">Auto calibration</th><td data-l="Job">Gives a known test pulse, so that 10 mm is really 1 mV</td></tr>
+<tr><th scope="row">Isolated circuit</th><td data-l="Job">Separates the patient from the power line</td></tr>
+<tr><th scope="row">Drive amplifier</th><td data-l="Job">Gives enough power for the recorder</td></tr>
+<tr><th scope="row">Recorder</th><td data-l="Job">Writes the curve</td></tr>
+</tbody></table></div>
+<div class="exam"><b>Say this in the exam</b><p>Electrodes → amplifier protection circuit → lead selector → preamplifier (with auto calibration) → isolated circuit → drive amplifier → recorder. The isolation separates the patient side from the power supply. <span class="ref">slide 74</span></p></div>
+
+<h3 id="s9-results">The printed result <span class="ref">slides 75–78</span></h3>
+<p>The paper is thermal paper: it turns dark where it is heated, so no ink is needed. The example on slide 75 is a normal ECG. Try to read it with section 7:</p>
+<div class="table"><table class="stack">
+<tbody>
+<tr><th scope="row">Rate and rhythm</th><td>66 beats per minute, normal sinus rhythm</td></tr>
+<tr><th scope="row">QRS, PR, QT</th><td>80 ms, 158 ms, 402 ms</td></tr>
+<tr><th scope="row">RR</th><td>904 ms</td></tr>
+<tr><th scope="row">Scale</th><td>25 mm/s and 10 mm/mV</td></tr>
+<tr><th scope="row">Filters</th><td>0.04–40 Hz band, and 50 Hz for the power line</td></tr>
+</tbody></table></div>
+<div class="watch"><b>Watch out</b><p>Slides 76 and 77 are also titled "ECG results", but they are not. Their Greek text is the report of an <b>echocardiogram</b>, an ultrasound of the heart with a Doppler study. It gives sizes in millimeters and describes how the muscle and the valves work. This is a good example of slide 41: for size and pumping you need another method than the ECG.</p></div>
+
+<h3 id="s9-noise">Noise and its filters <span class="ref">slides 79–82</span></h3>
+<p>The ECG is only about 1 mV, so other voltages disturb it easily. The slides show three sources. A <dfn>filter</dfn> removes a range of frequencies: a <dfn>high-pass</dfn> lets the high ones pass, a <dfn>low-pass</dfn> the low ones, and a <dfn>notch</dfn> cuts out one single frequency.</p>
+<div class="table"><table class="stack">
+<thead><tr><th>Noise</th><th>What it looks like</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><th scope="row">Power line (AC interference)</th><td data-l="Looks like">A thick, regular band on the whole curve, 50 Hz</td><td data-l="Fix">50 Hz notch filter (slide 81)</td></tr>
+<tr><th scope="row">Baseline wander, motion artifact</th><td data-l="Looks like">The whole curve drifts slowly up and down</td><td data-l="Fix">High-pass filter (slide 80)</td></tr>
+<tr><th scope="row">Muscle activity (EMG)</th><td data-l="Looks like">Irregular, fast fuzz</td><td data-l="Fix">The patient lies still and relaxed; a low-pass filter helps a little</td></tr>
+</tbody></table></div>
+<div class="fig" id="e-noise"><p class="fig-title">Try it: add a noise, then remove it</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simulated ECG and noise. The filters are real: the lower curve is computed from the upper one.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>Main noise sources of the ECG: AC (power line) interference, baseline wandering and electromyographic contamination. Baseline and motion artifacts are removed with a high-pass filter, power line interference with a 50 Hz notch filter. <span class="ref">slides 79–81</span></p></div>
+<div class="watch"><b>Watch out</b><p>The slides show no fix for the muscle noise. It is the difficult one, because EMG and ECG share the same frequencies. The advice in the table is general knowledge, not from the slides, and the tests do not ask about it.</p></div>
+<p>Do you see the mirror image? In the EMG lecture, the ECG was noise. Here, the EMG is noise. Noise is simply the signal you do not want.</p>
+<div class="quiz" data-test="s9"></div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="topic" id="s10">
+<h2>10. Rhythm problems and uses</h2>
+<h3 id="s10-def">What an arrhythmia is <span class="ref">slides 64–66</span></h3>
+<p><dfn>Normal sinus rhythm</dfn> is the rhythm of a healthy heart. It starts in the sinus node and takes the normal way. An <dfn>arrhythmia</dfn> (<i>a-</i> = without) is any change from this normal sequence of electrical impulses.</p>
+<div class="exam"><b>Say this in the exam</b><p>The term arrhythmia refers to any change from the normal sequence of electrical impulses. The impulses may happen too fast, too slowly or erratically, so the heart beats too fast, too slowly or erratically. <span class="ref">slide 65</span></p></div>
+<p>The causes on the slide, each with its place in the chain of section 4:</p>
+<div class="table"><table class="stack">
+<thead><tr><th>Cause</th><th>In plain words</th></tr></thead>
+<tbody>
+<tr><th scope="row">Abnormal rhythm of the pacemaker</th><td data-l="Means">The sinus node fires too fast, too slowly or irregularly</td></tr>
+<tr><th scope="row">Malfunction of the pacemaker</th><td data-l="Means">The sinus node itself does not work properly</td></tr>
+<tr><th scope="row">Block of the transmission</th><td data-l="Means">The pulse gets stuck somewhere on its way</td></tr>
+<tr><th scope="row">Pathological pathways</th><td data-l="Means">The pulse takes a wrong way through the heart</td></tr>
+<tr><th scope="row">Automatic production of stimuli</th><td data-l="Means">Another place in the heart starts pulses of its own</td></tr>
+</tbody></table></div>
+<div class="watch"><b>Watch out</b><p>The first two causes on slide 66 sound almost the same. Textbooks usually give the second one as "<b>shift</b> of the pacemaker from the sinus node to another place in the heart". In the exam, use the wording of the slide.</p></div>
+
+<h3 id="s10-sinus">Reading rhythms <span class="ref">slides 64, 67, 69</span></h3>
+<p>The names are easy if you know the Greek: <i>tachy</i> = fast, <i>brady</i> = slow, <i>cardia</i> = heart. "Sinus" says that the pulse still starts in the sinus node. "Ventricular" says that it starts in the ventricles.</p>
+<div class="fig" id="e-rhythm"><p class="fig-title">Eight rhythms: the ECG above, the pulse below</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simulated and simplified. For study only, not for diagnosis.</p></div>
+<div class="beyond"><b>Beyond the slides: the usual limits</b><p>For an adult at rest, 60 to 100 beats per minute is called normal. Faster is tachycardia, slower is bradycardia. Sinus arrhythmia is often harmless: the rate rises a little when you breathe in.</p></div>
+
+<h3 id="s10-pace">Artificial pacemaker <span class="ref">slide 68</span></h3>
+<p>If the natural pacemaker fails, a small device can take over. The <dfn>pulse generator</dfn> lies under the skin below the collarbone. Wires, called <dfn>leads</dfn>, run through a vein into the heart and bring it the pulses.</p>
+<div class="watch"><b>Watch out</b><p>The word "lead" has two meanings in this lecture. In section 8 it is a view of the heart, not a wire. On slide 68 it <b>is</b> a wire.</p></div>
+
+<h3 id="s10-lethal">Lethal arrhythmias and the shock <span class="ref">slides 69–71</span></h3>
+<p><dfn>Sudden cardiac arrest</dfn> (SCA) is an unexpected loss of heart function because of an arrhythmia. The heart no longer pumps oxygen to the brain and body. The person does not respond and does not breathe normally. Without treatment, death follows within minutes.</p>
+<div class="table"><table class="stack">
+<thead><tr><th>Shockable</th><th>Not shockable</th></tr></thead>
+<tbody>
+<tr><td data-l="Shockable">Ventricular fibrillation (Greek abbreviation on the slide: ΚΜ)</td><td data-l="Not shockable">Asystole: no electrical activity</td></tr>
+<tr><td data-l="Shockable">Pulseless ventricular tachycardia (ΑΚΤ)</td><td data-l="Not shockable">Pulseless electrical activity (PEA)</td></tr>
+</tbody></table></div>
+<p>A <dfn>defibrillator</dfn> gives the heart a strong electrical shock. <i>De-</i> means away: it takes the fibrillation away.</p>
+<div class="exam"><b>Say this in the exam</b><p>Sudden cardiac arrest is an unexpected loss of heart function due to an underlying arrhythmia. Ventricular fibrillation and pulseless ventricular tachycardia are shockable rhythms. Asystole and pulseless electrical activity are non-shockable. <span class="ref">slide 69</span></p></div>
+<p>The <dfn>chain of survival</dfn> has four links: <span class="ref">slide 70</span></p>
+<ol class="chain">
+  <li><span><b>Early recognition and call for help</b>, to prevent cardiac arrest.</span></li>
+  <li><span><b>Early CPR</b> (chest compressions and breaths), to buy time.</span></li>
+  <li><span><b>Early defibrillation</b>, to restart the heart.</span></li>
+  <li><span><b>Post-resuscitation care</b>, to restore quality of life.</span></li>
+</ol>
+<div class="watch"><b>Watch out</b><p>Slide 70 says that defibrillation is "to restart the heart". This sounds as if a shock could start a heart that stands still. Slide 69 says the opposite: asystole is <b>not</b> shockable. The shock <b>stops</b> the chaotic activity for a moment, so that the sinus node can take over again. If there is no activity, there is nothing to stop.</p></div>
+
+<h3 id="s10-uses">Where else the ECG is used <span class="ref">slides 83–86</span></h3>
+<div class="table"><table class="stack">
+<thead><tr><th>Method</th><th>What it is</th><th>When it helps</th></tr></thead>
+<tbody>
+<tr><th scope="row">Holter monitor</th><td data-l="What">A small recorder on the belt with a few electrodes on the chest</td><td data-l="When">Problems that come and go in daily life</td></tr>
+<tr><th scope="row">Exercise ECG (stress test)</th><td data-l="What">ECG on a treadmill, with blood pressure cuff and oxygen sensor</td><td data-l="When">Problems that appear only when the heart works hard</td></tr>
+<tr><th scope="row">Fetal ECG</th><td data-l="What">Leads on the mother's thorax and abdomen</td><td data-l="When">Checking the baby's heart before birth</td></tr>
+<tr><th scope="row">Implantable loop recorder</th><td data-l="What">A tiny recorder under the skin (for example 45 × 7 × 4 mm) that sends its data wirelessly</td><td data-l="When">Rare problems that need a very long recording</td></tr>
+</tbody></table></div>
+<p>The slides show these methods as pictures. The last column explains their use.</p>
+<div class="fig" id="e-fetal"><p class="fig-title">Fetal ECG: why two groups of leads?</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Beyond the slides: slide 85 shows only the places of the leads. Simulated signals. Real methods use adaptive filters, because the mother's ECG looks a little different on the abdomen.</p></div>
+<div class="quiz" data-test="s10"></div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section class="topic" id="s11">
+<h2>11. ECG on one page</h2>
+<p class="no-print fig-ctl" style="padding:0"><button type="button" id="print-sum">Print this page</button> <button type="button" id="read-sum">Mark as read</button></p>
+<h3>Six questions</h3>
+<div class="table"><table class="stack">
+<tbody>
+<tr><th scope="row">What produces it?</th><td>The action potentials of the heart muscle. SA node → atria → AV node (delay) → bundle of His → bundle branches → Purkinje fibers → ventricles. The current spreads to the skin.</td></tr>
+<tr><th scope="row">What does it look like?</th><td>P (atria depolarize), QRS (ventricles depolarize), T (ventricles repolarize), repeated with every beat. About 1 mV, 0.05–100 Hz.</td></tr>
+<tr><th scope="row">How is it recorded?</th><td>10 electrodes, 12 leads: I, II, III, aVR, aVL, aVF, V1–V6. Protection → lead selector → preamplifier → isolation → drive amplifier → recorder. Sampling ≥ 200 Hz.</td></tr>
+<tr><th scope="row">What corrupts it, and the fix?</th><td>Power line (50 Hz notch). Baseline wander and motion (high-pass). Muscle activity, EMG (fast fuzz).</td></tr>
+<tr><th scope="row">How is it processed?</th><td>Filter, find the R peaks, heart rate = 60 / RR, measure PR, QRS and QT, compare the leads.</td></tr>
+<tr><th scope="row">What is it used for?</th><td>Rate, rhythm, arrhythmias, shockable or not, Holter, exercise ECG, fetal ECG, loop recorder. It does not show how well the heart pumps.</td></tr>
+</tbody></table></div>
+<h3>Key numbers</h3>
+<div class="table"><table class="stack">
+<tbody>
+<tr><th scope="row">Pump</th><td>Full 110–120 ml, stroke volume 70 ml, left 40–50 ml. EF = SV / full ≈ 60%. CO = SV × rate = 4–6 l/min. Efficiency 20–25%</td></tr>
+<tr><th scope="row">Pressure</th><td>120/80 mmHg. The output falls above a mean of about 160 mmHg</td></tr>
+<tr><th scope="row">Cells</th><td>Sinus node: −60 mV, threshold −40 mV. Ventricle: rest −90 mV, about 0.3 s with a plateau</td></tr>
+<tr><th scope="row">ECG</th><td>R to S 1 mV, P 0.1–0.3 mV, T 0.2–0.3 mV, PR 0.16 s, QT 0.35 s</td></tr>
+<tr><th scope="row">Paper</th><td>1 mm = 0.04 s = 0.1 mV. 5 mm = 0.2 s = 0.5 mV. 25 mm/s, 10 mm/mV</td></tr>
+<tr><th scope="row">Leads</th><td>I = LA − RA, II = LL − RA, III = LL − LA, I + III = II. W = mean of RA, LA, LL (5 kΩ). aVR = 3/2 (RA − W)</td></tr>
+</tbody></table></div>
+<h3>Pairs people confuse</h3>
+<div class="table"><table class="stack">
+<tbody>
+<tr><th scope="row">Electrode / lead</th><td>Pad on the skin / view calculated from several pads</td></tr>
+<tr><th scope="row">Systole / diastole</th><td>Contract and empty / relax and fill</td></tr>
+<tr><th scope="row">Stroke volume / cardiac output</th><td>Per beat / per minute</td></tr>
+<tr><th scope="row">Sinus node / ventricle</th><td>Fires by itself, Ca²⁺ upstroke / waits, Na⁺ upstroke, plateau</td></tr>
+<tr><th scope="row">Segment / interval</th><td>Flat part between waves / includes a wave</td></tr>
+<tr><th scope="row">Wilson / Goldberger</th><td>Mean of three limbs / mean of the two other limbs, 50% larger</td></tr>
+<tr><th scope="row">Asystole / PEA</th><td>No electricity / electricity but no pulse. Neither is shockable</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="topic no-print" id="exam">
+<h2>Final exam</h2>
+<p>20 multiple choice and 6 open questions from all ten sections. All of them are new. Do it without looking back. Each question is worth one point.</p>
+<div class="quiz" data-test="exam" style="border:0;margin-top:1.5rem;padding-top:0"></div>
+</section>
+
+<section class="topic no-print" id="progress">
+<h2>My progress</h2>
+<p>Your answers are saved in this browser only.</p>
+<div id="overview"></div>
+</section>
+</main>
+</div>
+
+<script src="../assets/js/dsp.js"></script>
+<script src="../assets/js/anim.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script src="heart.js"></script>
+<script src="electric.js"></script>
+<script src="recording.js"></script>
+<script>
+  (function () {
+    let scores = {};
+    const paint = () => Bio.paintToc({ ...scores, s11: { done: Bio.store.get("bio.ecg.read11", false) } });
+    const btn = document.getElementById("read-sum");
+    const label = () => { const on = Bio.store.get("bio.ecg.read11", false); btn.setAttribute("aria-pressed", on); btn.textContent = on ? "✓ Read" : "Mark as read"; paint(); };
+    btn.addEventListener("click", () => { Bio.store.set("bio.ecg.read11", !Bio.store.get("bio.ecg.read11", false)); label(); });
+    label();
+    Bio.quiz("../data/ecg-questions.json", (s) => { scores = s; paint(); });
+    document.getElementById("print-sum").addEventListener("click", () => {
+      document.body.classList.add("print-summary"); window.print(); document.body.classList.remove("print-summary");
+    });
+  })();
+</script>
+</body>
+</html>

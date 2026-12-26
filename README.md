@@ -1,6 +1,6 @@
 # Biosignals study site
 
-Study notes with animations and tests, one page per signal. EMG is ready.
+Study notes with animations and tests, one page per signal. EMG and ECG are ready.
 Plain HTML, CSS and JavaScript: nothing to install or build.
 
 ## Run it on your computer
@@ -43,12 +43,14 @@ repository name works.
 | `index.html` | Home page, one row per signal |
 | `emg/index.html` | The EMG notes |
 | `emg/generation.js`, `recording.js`, `processing.js` | The EMG figures: sections 1–5, 6–8, 9–10 |
-| `data/emg-questions.json` | All EMG questions |
+| `ecg/index.html` | The ECG notes |
+| `ecg/heart.js`, `electric.js`, `recording.js` | The ECG figures: sections 1–4, 5–7, 8–10 |
+| `data/emg-questions.json`, `data/ecg-questions.json` | All questions |
 | `assets/css/site.css` | Design. Colors are at the top, for light and dark |
 | `assets/js/core.js` | Theme, table of contents, saving |
 | `assets/js/anim.js` | Figures: Play, Pause, Step, Restart, sliders, drawing |
 | `assets/js/quiz.js` | Tests, scores, review list |
-| `assets/js/dsp.js` | Signal math: filters, spectrum, simulated EMG |
+| `assets/js/dsp.js` | Signal math: filters, spectrum, simulated EMG and ECG |
 | `tests/check.js` | Content checks: `node tests/check.js` |
 | `source/` | The lecture slides. Not in git |
 
@@ -77,17 +79,17 @@ Run `node tests/check.js` afterwards.
 
 ## Add the next signal
 
-Example: ECG.
+Example: EEG.
 
 1. Put the slides in `source/`.
-2. Copy `emg/index.html` to `ecg/index.html`. Replace the text, keep the structure: `s1` to `s11`, `exam`,
-   `progress`, and the same links in the table of contents. At the bottom, change `bio.emg.read11` to
-   `bio.ecg.read11` and the question file to `../data/ecg-questions.json`.
-3. Write the figures in `ecg/*.js`. `Bio.stepper` makes a figure with steps, `Bio.figure` one with sliders or
-   buttons. The EMG files are examples. A figure needs `<div class="fig" id="...">` with a title and a note on the page.
-4. Create `data/ecg-questions.json` with `"signal": "ecg"`. This keeps its scores apart from EMG.
-5. In the home page `index.html`, turn the ECG row into a link like the EMG row.
-6. `tests/check.js` names the EMG files and slide count near the top. Copy it and change them.
+2. Copy `ecg/index.html` to `eeg/index.html`. Replace the text, keep the structure: `s1` to `s11`, `exam`,
+   `progress`, and the same links in the table of contents. At the bottom, change `bio.ecg.read11` to
+   `bio.eeg.read11` and the question file to `../data/eeg-questions.json`.
+3. Write the figures in `eeg/*.js`. `Bio.stepper` makes a figure with steps, `Bio.figure` one with sliders or
+   buttons. The EMG and ECG files are examples. A figure needs `<div class="fig" id="...">` with a title and a note on the page.
+4. Create `data/eeg-questions.json` with `"signal": "eeg"`. This keeps its scores apart from the others.
+5. In the home page `index.html`, turn the EEG row into a link like the ECG row.
+6. In `tests/check.js`, add a line to `SIGNALS`: folder, number of slides, and the slides without content.
 
 Give a new concept one color in `site.css`, in both light and dark, and always add a text label.
 

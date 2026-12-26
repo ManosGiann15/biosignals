@@ -1,0 +1,2113 @@
+{
+ "signal": "ecg",
+ "name": "ECG",
+ "passMark": 0.85,
+ "tests": [
+  {
+   "id": "s1",
+   "title": "The big picture",
+   "questions": [
+    {
+     "id": "s1-1",
+     "type": "mc",
+     "topic": "what the ECG records",
+     "q": "What does an ECG record?",
+     "options": [
+      {
+       "t": "The electrical activity of the heart, from the skin"
+      },
+      {
+       "t": "The force with which the heart muscle contracts",
+       "why": "Force is mechanical. The ECG shows only the electrical events."
+      },
+      {
+       "t": "The sound the heart valves make when they close",
+       "why": "That recording is a phonocardiogram."
+      },
+      {
+       "t": "The flow of blood through the heart's chambers",
+       "why": "The ECG measures voltages, not blood flow."
+      }
+     ],
+     "why": "Current from the heart spreads through the body, and electrodes on the skin record the small voltages.",
+     "slides": [
+      39
+     ],
+     "link": "#s1-what"
+    },
+    {
+     "id": "s1-2",
+     "type": "mc",
+     "topic": "who starts the heartbeat",
+     "q": "What starts a normal heartbeat?",
+     "options": [
+      {
+       "t": "The sinus node, by itself"
+      },
+      {
+       "t": "A motor neuron from the spine",
+       "why": "That is how skeletal muscle works. The heart starts its own pulse."
+      },
+      {
+       "t": "The ventricles, when full",
+       "why": "Filling changes the force of the beat, but it does not start it."
+      },
+      {
+       "t": "The electrodes on the skin",
+       "why": "Electrodes only listen. They do not start anything."
+      }
+     ],
+     "why": "The sinus node is the heart's natural pacemaker. Nerves only change its rate.",
+     "slides": [
+      26,
+      27
+     ],
+     "link": "#s1-chain"
+    },
+    {
+     "id": "s1-3",
+     "type": "mc",
+     "topic": "limits of the ECG",
+     "q": "Which question can an ECG alone not answer directly?",
+     "options": [
+      {
+       "t": "How much blood does the heart pump?"
+      },
+      {
+       "t": "Is the heart rhythm regular or not?",
+       "why": "The rhythm is visible directly: compare the distances between the R peaks."
+      },
+      {
+       "t": "How fast is the heart beating now?",
+       "why": "Heart rate comes straight from the RR interval."
+      },
+      {
+       "t": "Is the excitation conducted normally?",
+       "why": "The conduction of the excitation is exactly what the ECG shows."
+      }
+     ],
+     "why": "Pumping is mechanical. It is judged from blood pressure, cardiac output or heart sounds.",
+     "slides": [
+      41
+     ],
+     "link": "#s1-tells"
+    },
+    {
+     "id": "s1-4",
+     "type": "mc",
+     "topic": "electrode positions",
+     "q": "Why are electrodes placed on different parts of the body?",
+     "options": [
+      {
+       "t": "To see the heart's activity from different angles"
+      },
+      {
+       "t": "To make sure that one of them has good contact",
+       "why": "Good contact is needed everywhere. Extra positions are not spare parts."
+      },
+      {
+       "t": "To record each heart chamber fully on its own",
+       "why": "Every electrode sees the whole heart, only from another side."
+      },
+      {
+       "t": "To spread the current evenly over the whole body",
+       "why": "The electrodes record. They do not send current into the body."
+      }
+     ],
+     "why": "The slide compares it with photographs: each angle shows a different view of the same object.",
+     "slides": [
+      39
+     ],
+     "link": "#s1-what"
+    },
+    {
+     "id": "s1-5",
+     "type": "open",
+     "topic": "ECG definition",
+     "q": "Explain in a few lines how the heart's electricity gets onto the ECG paper.",
+     "model": "When the cardiac impulse passes through the heart, electrical current also spreads into the tissues around it. A small portion reaches the surface of the body. Electrodes on the skin on opposite sides of the heart record the potentials. The recording is the electrocardiogram.",
+     "points": [
+      "The impulse passes through the heart",
+      "Current spreads into the surrounding tissue and a small part reaches the skin",
+      "Electrodes on the skin record the potentials",
+      "The recording is the ECG"
+     ],
+     "slides": [
+      39
+     ],
+     "link": "#s1-what"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The heart and its cycle",
+   "questions": [
+    {
+     "id": "s2-1",
+     "type": "mc",
+     "topic": "heart valves",
+     "q": "Which valve lies between the left atrium and the left ventricle?",
+     "options": [
+      {
+       "t": "The mitral valve"
+      },
+      {
+       "t": "The tricuspid valve",
+       "why": "It is the AV valve of the right side."
+      },
+      {
+       "t": "The aortic valve",
+       "why": "It is the exit of the left ventricle, toward the aorta."
+      },
+      {
+       "t": "The pulmonary valve",
+       "why": "It is the exit of the right ventricle, toward the lungs."
+      }
+     ],
+     "why": "Mitral is left, tricuspid is right. Both are atrioventricular valves.",
+     "slides": [
+      6
+     ],
+     "link": "#s2-valves"
+    },
+    {
+     "id": "s2-2",
+     "type": "mc",
+     "topic": "two circulations",
+     "q": "Where does the right ventricle send the blood?",
+     "options": [
+      {
+       "t": "To the lungs, through the pulmonary artery"
+      },
+      {
+       "t": "To the lungs, through the pulmonary veins",
+       "why": "The pulmonary veins bring blood back from the lungs to the left atrium."
+      },
+      {
+       "t": "To the organs, through the aorta",
+       "why": "The aorta belongs to the left ventricle."
+      },
+      {
+       "t": "To the left atrium, through the septum",
+       "why": "The septum is a closed wall. The way to the left side goes through the lungs."
+      }
+     ],
+     "why": "The right half serves the pulmonary circulation. The left half serves the systemic circulation.",
+     "slides": [
+      7
+     ],
+     "link": "#s2-circ"
+    },
+    {
+     "id": "s2-3",
+     "type": "mc",
+     "topic": "isovolumic contraction",
+     "q": "The ventricle contracts, but its volume does not change. Why?",
+     "options": [
+      {
+       "t": "All of its valves are closed"
+      },
+      {
+       "t": "The aortic valve is already open",
+       "why": "Then blood would leave and the volume would fall."
+      },
+      {
+       "t": "The atrium keeps on filling it",
+       "why": "The AV valve is closed, so nothing can flow in."
+      },
+      {
+       "t": "Its muscle is still relaxed",
+       "why": "It contracts. That is why the pressure jumps."
+      }
+     ],
+     "why": "In isovolumic contraction the AV valves have closed and the semilunar valves have not opened yet.",
+     "slides": [
+      8,
+      9
+     ],
+     "link": "#s2-cycle"
+    },
+    {
+     "id": "s2-4",
+     "type": "mc",
+     "topic": "ventricular filling",
+     "q": "When do the ventricles fill with most of their blood?",
+     "options": [
+      {
+       "t": "In early diastole, passively"
+      },
+      {
+       "t": "During atrial systole, actively",
+       "why": "The atria add only the last part. Most of the blood is already there."
+      },
+      {
+       "t": "During isovolumic relaxation",
+       "why": "All valves are closed then, so the volume cannot change."
+      },
+      {
+       "t": "In the ejection phase of systole",
+       "why": "In this phase the ventricle empties."
+      }
+     ],
+     "why": "When the AV valves open, blood flows in by itself. The volume curve rises fastest there.",
+     "slides": [
+      8,
+      9
+     ],
+     "link": "#s2-cycle"
+    },
+    {
+     "id": "s2-5",
+     "type": "open",
+     "topic": "cardiac cycle",
+     "q": "Describe the phases of one cardiac cycle and say what the valves do.",
+     "model": "The atria contract and push the last blood through the open AV valves into the ventricles. The ventricles begin to contract, the AV valves close, and the pressure rises at constant volume (isovolumic contraction). The semilunar valves open and blood is ejected. The ventricles relax, the semilunar valves close, and the pressure falls (isovolumic relaxation). The AV valves open and the ventricles fill.",
+     "points": [
+      "Atrial systole with open AV valves",
+      "Isovolumic contraction: AV valves close, pressure rises",
+      "Ejection: semilunar valves open",
+      "Isovolumic relaxation: semilunar valves close",
+      "Filling: AV valves open"
+     ],
+     "slides": [
+      8,
+      9
+     ],
+     "link": "#s2-cycle"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The heart as a pump",
+   "questions": [
+    {
+     "id": "s3-1",
+     "type": "mc",
+     "topic": "ejection fraction",
+     "q": "A full ventricle holds 100 ml. After the beat, 40 ml are left. What is the ejection fraction?",
+     "options": [
+      {
+       "t": "60%"
+      },
+      {
+       "t": "40%",
+       "why": "This is the part that stays behind. The ejection fraction is the part that leaves."
+      },
+      {
+       "t": "100%",
+       "why": "Then the ventricle would be empty. It never empties completely."
+      },
+      {
+       "t": "67%",
+       "why": "This is 40 divided by 60. Divide the stroke volume by the full volume."
+      }
+     ],
+     "why": "Stroke volume = 100 − 40 = 60 ml. 60 / 100 = 60%, which is normal.",
+     "slides": [
+      11
+     ],
+     "link": "#s3-vol"
+    },
+    {
+     "id": "s3-2",
+     "type": "mc",
+     "topic": "cardiac output",
+     "q": "How is cardiac output calculated?",
+     "options": [
+      {
+       "t": "Stroke volume × heart rate"
+      },
+      {
+       "t": "Stroke volume / heart rate",
+       "why": "Dividing would mean that a faster heart pumps less with the same beats."
+      },
+      {
+       "t": "End-diastolic volume × heart rate",
+       "why": "Only the blood that is ejected counts, not all the blood in the ventricle."
+      },
+      {
+       "t": "Ejection fraction × heart rate",
+       "why": "This has no volume in it, so it cannot give ml per minute."
+      }
+     ],
+     "why": "Milliliters per beat times beats per minute gives milliliters per minute.",
+     "slides": [
+      15
+     ],
+     "link": "#s3-co"
+    },
+    {
+     "id": "s3-3",
+     "type": "mc",
+     "topic": "Frank-Starling mechanism",
+     "q": "More blood than usual returns to the heart. What happens at the next beat?",
+     "options": [
+      {
+       "t": "The stretched muscle contracts more strongly"
+      },
+      {
+       "t": "The stretched muscle contracts more weakly",
+       "why": "Within physiological limits it is the opposite: more stretch, more force."
+      },
+      {
+       "t": "The extra blood waits in the ventricle",
+       "why": "Within physiological limits, the heart pumps all the blood that returns to it."
+      },
+      {
+       "t": "The valves close to keep the blood out",
+       "why": "Valves react to pressure. They do not limit the filling."
+      }
+     ],
+     "why": "This is the Frank-Starling mechanism. The heart adapts by itself to the inflowing blood.",
+     "slides": [
+      19,
+      20
+     ],
+     "link": "#s3-star"
+    },
+    {
+     "id": "s3-4",
+     "type": "mc",
+     "topic": "output and arterial pressure",
+     "q": "The mean arterial pressure rises from 90 to 120 mmHg. What does the cardiac output do?",
+     "options": [
+      {
+       "t": "It stays almost the same"
+      },
+      {
+       "t": "It falls by about one third",
+       "why": "The output starts to fall only above a mean pressure of about 160 mmHg."
+      },
+      {
+       "t": "It rises by about one third",
+       "why": "A higher pressure to pump against does not raise the output."
+      },
+      {
+       "t": "It falls almost to zero",
+       "why": "This happens only near 250 mmHg on the slide's curve."
+      }
+     ],
+     "why": "In the normal range, the output is decided by the venous return, not by the arterial pressure.",
+     "slides": [
+      22
+     ],
+     "link": "#s3-limits"
+    },
+    {
+     "id": "s3-5",
+     "type": "open",
+     "topic": "Frank-Starling mechanism",
+     "q": "Explain the Frank-Starling mechanism and why it is useful.",
+     "model": "The more the heart muscle is stretched during filling, the greater the force of its contraction and the more blood it pumps into the aorta. It is an intrinsic ability of the heart. So, within physiological limits, the heart pumps all the blood that returns to it through the veins.",
+     "points": [
+      "More filling stretches the muscle more",
+      "More stretch gives a stronger contraction and a larger stroke volume",
+      "It is intrinsic: the heart does it by itself",
+      "The heart pumps all the blood that returns (within limits)"
+     ],
+     "slides": [
+      18,
+      19
+     ],
+     "link": "#s3-star"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Pacemaker and conduction",
+   "questions": [
+    {
+     "id": "s4-1",
+     "type": "mc",
+     "topic": "two cell types",
+     "q": "Which statement about heart cells is correct?",
+     "options": [
+      {
+       "t": "About 1% conduct and 99% contract"
+      },
+      {
+       "t": "About 99% conduct and 1% contract",
+       "why": "It is the other way around: the heart is mostly muscle for pumping."
+      },
+      {
+       "t": "About half conduct and half contract",
+       "why": "The conduction system is only a tiny network."
+      },
+      {
+       "t": "All of them conduct and none contract",
+       "why": "Then the heart could not pump."
+      }
+     ],
+     "why": "Muscle cells make the force. A small number of conducting cells make and carry the pulse.",
+     "slides": [
+      25
+     ],
+     "link": "#s4-cells"
+    },
+    {
+     "id": "s4-2",
+     "type": "mc",
+     "topic": "place of the SA node",
+     "q": "Where is the natural pacemaker of the heart?",
+     "options": [
+      {
+       "t": "In the upper back wall of the right atrium"
+      },
+      {
+       "t": "In the upper back wall of the left atrium",
+       "why": "The side is wrong. The excitation reaches the left atrium later."
+      },
+      {
+       "t": "In the wall between the two ventricles",
+       "why": "The bundle of His and its branches run there."
+      },
+      {
+       "t": "At the apex, the lower tip of the heart",
+       "why": "The pulse arrives there late, through the bundle branches."
+      }
+     ],
+     "why": "The sinoatrial node is an oval region of special cardiac muscle in the right atrium.",
+     "slides": [
+      26
+     ],
+     "link": "#s4-path"
+    },
+    {
+     "id": "s4-3",
+     "type": "mc",
+     "topic": "order of conduction",
+     "q": "Which order is correct?",
+     "options": [
+      {
+       "t": "SA node, AV node, bundle of His, Purkinje fibers"
+      },
+      {
+       "t": "AV node, SA node, bundle of His, Purkinje fibers",
+       "why": "The SA node is the pacemaker, so it comes first."
+      },
+      {
+       "t": "SA node, bundle of His, AV node, Purkinje fibers",
+       "why": "The pulse must pass the AV node before it can enter the bundle."
+      },
+      {
+       "t": "SA node, AV node, Purkinje fibers, bundle of His",
+       "why": "The bundle feeds the Purkinje fibers, so it comes before them."
+      }
+     ],
+     "why": "From the atrium, through the AV node, down the septum, and then out into the ventricular muscle.",
+     "slides": [
+      27
+     ],
+     "link": "#s4-path"
+    },
+    {
+     "id": "s4-4",
+     "type": "mc",
+     "topic": "AV node delay",
+     "q": "What happens to the pulse at the AV node?",
+     "options": [
+      {
+       "t": "It is slowed down for a short time"
+      },
+      {
+       "t": "It is made faster than anywhere else",
+       "why": "It is the opposite: the AV node is the slow part of the way."
+      },
+      {
+       "t": "It is stopped until a nerve allows it",
+       "why": "No nerve signal is needed. The pulse continues by itself."
+      },
+      {
+       "t": "It is sent back to the right atrium",
+       "why": "In a normal heart it goes on to the bundle of His."
+      }
+     ],
+     "why": "Because of this delay, the atria finish before the ventricles start.",
+     "slides": [
+      43,
+      65
+     ],
+     "link": "#s4-path"
+    },
+    {
+     "id": "s4-5",
+     "type": "open",
+     "topic": "conduction system",
+     "q": "Describe the way of the electrical impulse through the heart, from start to end.",
+     "model": "The SA node in the right atrium fires. The excitation spreads through the muscle of the atria. It reaches the AV node, where it is delayed for a short time. It then runs down the bundle of His (AV bundle) and the bundle branches. The Purkinje fibers distribute it through the ventricular myocardium.",
+     "points": [
+      "The SA node fires",
+      "The excitation spreads through the atria",
+      "AV node, with a short delay",
+      "Bundle of His and bundle branches",
+      "Purkinje fibers spread it through the ventricles"
+     ],
+     "slides": [
+      27,
+      65
+     ],
+     "link": "#s4-path"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Action potentials",
+   "questions": [
+    {
+     "id": "s5-1",
+     "type": "mc",
+     "topic": "sinus node cell",
+     "q": "What is special about a sinus node cell?",
+     "options": [
+      {
+       "t": "Its voltage climbs to the threshold by itself"
+      },
+      {
+       "t": "Its voltage stays stable until a nerve fires",
+       "why": "This cell has no stable rest. It starts itself."
+      },
+      {
+       "t": "Its lowest voltage is about −90 mV",
+       "why": "That is the ventricular muscle cell. The sinus node reaches about −60 mV."
+      },
+      {
+       "t": "It keeps a long plateau after every peak",
+       "why": "The plateau belongs to the ventricular muscle cell."
+      }
+     ],
+     "why": "The slow influx of positive ions, the prepotential, brings it to the threshold again and again.",
+     "slides": [
+      31,
+      32
+     ],
+     "link": "#s5-sa"
+    },
+    {
+     "id": "s5-2",
+     "type": "mc",
+     "topic": "sinus node ions",
+     "q": "Which ion causes the fast depolarization of the sinus node cell?",
+     "options": [
+      {
+       "t": "Calcium, flowing in"
+      },
+      {
+       "t": "Potassium, flowing out",
+       "why": "This makes the voltage fall. It is the repolarization."
+      },
+      {
+       "t": "Sodium, through fast channels",
+       "why": "This is phase 0 of the ventricular cell."
+      },
+      {
+       "t": "Calcium, flowing out",
+       "why": "A positive ion that leaves would make the inside more negative."
+      }
+     ],
+     "why": "At the threshold of −40 mV, Ca²⁺ channels open and Ca²⁺ rushes in.",
+     "slides": [
+      31,
+      32
+     ],
+     "link": "#s5-sa"
+    },
+    {
+     "id": "s5-3",
+     "type": "mc",
+     "topic": "ventricular plateau",
+     "q": "Why does the ventricular action potential have a plateau?",
+     "options": [
+      {
+       "t": "Ca²⁺ flowing in balances K⁺ flowing out"
+      },
+      {
+       "t": "Na⁺ flowing in balances K⁺ flowing out",
+       "why": "The fast Na⁺ channels are already closed. The ion of the plateau is Ca²⁺."
+      },
+      {
+       "t": "All ion channels are closed at that time",
+       "why": "Then nothing would flow. In fact two flows cancel each other."
+      },
+      {
+       "t": "K⁺ flowing in balances Ca²⁺ flowing out",
+       "why": "The directions are reversed: Ca²⁺ goes in and K⁺ goes out."
+      }
+     ],
+     "why": "Two flows of positive charge in opposite directions cancel, so the voltage stays almost flat (phase 2).",
+     "slides": [
+      34
+     ],
+     "link": "#s5-vent"
+    },
+    {
+     "id": "s5-4",
+     "type": "mc",
+     "topic": "nerves and heart rate",
+     "q": "What does parasympathetic stimulation do to the sinus node?",
+     "options": [
+      {
+       "t": "It slows the depolarization, so the rate falls"
+      },
+      {
+       "t": "It speeds up the depolarization, so the rate rises",
+       "why": "This is the effect of the sympathetic nerves."
+      },
+      {
+       "t": "It blocks the depolarization, so the heart stops",
+       "why": "The rate gets slower, but the rhythm goes on."
+      },
+      {
+       "t": "It raises the lowest voltage, so the rate rises",
+       "why": "It lowers it (hyperpolarization). The way to the threshold gets longer."
+      }
+     ],
+     "why": "The cell starts from a lower voltage and climbs more slowly, so each cycle takes longer.",
+     "slides": [
+      33
+     ],
+     "link": "#s5-nerve"
+    },
+    {
+     "id": "s5-5",
+     "type": "open",
+     "topic": "phases of the ventricular action potential",
+     "q": "List the phases of the ventricular action potential and the main ion flow in each.",
+     "model": "Phase 0: rapid depolarization, Na⁺ flows in. Phase 1: a small drop, K⁺ flows out for a short time. Phase 2: plateau, Ca²⁺ in is balanced by K⁺ out. Phase 3: repolarization, K⁺ flows out while the Ca²⁺ channels are closed. Phase 4: stable rest at about −90 mV.",
+     "points": [
+      "Phase 0: Na⁺ in, fast",
+      "Phase 1: K⁺ out, briefly",
+      "Phase 2: plateau, Ca²⁺ in balances K⁺ out",
+      "Phase 3: K⁺ out, repolarization",
+      "Phase 4: rest at about −90 mV"
+     ],
+     "slides": [
+      34
+     ],
+     "link": "#s5-vent"
+    },
+    {
+     "id": "s5-6",
+     "type": "open",
+     "topic": "pacemaker cell or muscle cell",
+     "q": "Compare the action potentials of a sinus node cell and a ventricular muscle cell. Give at least three differences.",
+     "model": "The sinus node cell has no stable rest: it climbs by itself from about −60 mV to the threshold. The ventricular cell rests at about −90 mV and waits for a pulse. The fast depolarization comes from Ca²⁺ in the sinus node and from Na⁺ in the ventricle. Only the ventricular cell has a long plateau.",
+     "points": [
+      "Sinus node starts by itself; ventricle waits for a pulse",
+      "Lowest voltage about −60 mV against −90 mV",
+      "Depolarization by Ca²⁺ against Na⁺",
+      "Only the ventricle has a plateau"
+     ],
+     "slides": [
+      31,
+      34,
+      36
+     ],
+     "link": "#s5-compare"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "P, QRS and T",
+   "questions": [
+    {
+     "id": "s6-1",
+     "type": "mc",
+     "topic": "meaning of the P wave",
+     "q": "What does the P wave show?",
+     "options": [
+      {
+       "t": "The depolarization of the atria"
+      },
+      {
+       "t": "The repolarization of the atria",
+       "why": "This happens during the QRS and is hidden by it."
+      },
+      {
+       "t": "The contraction of the atria",
+       "why": "The ECG shows the electrical event. The contraction follows it."
+      },
+      {
+       "t": "The depolarization of the ventricles",
+       "why": "This is the QRS complex."
+      }
+     ],
+     "why": "The SA node starts the pulse, the atria depolarize, and this gives the P wave.",
+     "slides": [
+      8,
+      43
+     ],
+     "link": "#s6-pqrst"
+    },
+    {
+     "id": "s6-2",
+     "type": "mc",
+     "topic": "atrial repolarization",
+     "q": "Why do you not see the repolarization of the atria in the ECG?",
+     "options": [
+      {
+       "t": "It is hidden in the much larger QRS"
+      },
+      {
+       "t": "It happens at the same time as P",
+       "why": "The atria must first depolarize (P) before they can repolarize."
+      },
+      {
+       "t": "The atria never repolarize at all",
+       "why": "Every cell must repolarize before the next beat."
+      },
+      {
+       "t": "The electrodes are too far away",
+       "why": "The same electrodes do see the P wave of the atria."
+      }
+     ],
+     "why": "The atria repolarize while the big ventricles depolarize.",
+     "slides": [
+      43
+     ],
+     "link": "#s6-pqrst"
+    },
+    {
+     "id": "s6-3",
+     "type": "mc",
+     "topic": "deflection and direction",
+     "q": "A depolarization wave moves toward the positive electrode. What does the ECG show?",
+     "options": [
+      {
+       "t": "A deflection upwards"
+      },
+      {
+       "t": "A deflection downwards",
+       "why": "This happens when the depolarization moves away from it."
+      },
+      {
+       "t": "A flat line at zero",
+       "why": "The line is flat only if all of the muscle is in the same state."
+      },
+      {
+       "t": "A deflection up, then down",
+       "why": "One wave of depolarization toward the electrode gives one upward wave."
+      }
+     ],
+     "why": "The + electrode still lies on resting, positive tissue while the other one is on negative tissue.",
+     "slides": [
+      37
+     ],
+     "link": "#s6-wave"
+    },
+    {
+     "id": "s6-4",
+     "type": "mc",
+     "topic": "ST segment",
+     "q": "The line is flat during the ST segment. What are the ventricles doing electrically?",
+     "options": [
+      {
+       "t": "They are completely depolarized"
+      },
+      {
+       "t": "They are completely at rest",
+       "why": "This is after the T wave. Between S and T they are depolarized."
+      },
+      {
+       "t": "They are starting to depolarize",
+       "why": "This is the start of the QRS complex."
+      },
+      {
+       "t": "They have stopped conducting",
+       "why": "Nothing has stopped. There is only no difference between the parts."
+      }
+     ],
+     "why": "If all parts have the same state, there is no voltage between them, so the line is flat.",
+     "slides": [
+      37,
+      44
+     ],
+     "link": "#s6-wave"
+    },
+    {
+     "id": "s6-5",
+     "type": "open",
+     "topic": "ECG waves",
+     "q": "What do the P wave, the QRS complex and the T wave mean? Where is the repolarization of the atria?",
+     "model": "The P wave is the depolarization of the atria, started by the SA node. The QRS complex is the depolarization of the ventricles. The T wave is the repolarization of the ventricles. The atria repolarize during the QRS, so the larger QRS hides it.",
+     "points": [
+      "P: atrial depolarization",
+      "QRS: ventricular depolarization",
+      "T: ventricular repolarization",
+      "Atrial repolarization happens during the QRS and is hidden"
+     ],
+     "slides": [
+      8,
+      43,
+      44
+     ],
+     "link": "#s6-pqrst"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Reading the ECG",
+   "questions": [
+    {
+     "id": "s7-1",
+     "type": "mc",
+     "topic": "heart rate from RR",
+     "q": "The RR interval is 1.2 s. What is the heart rate?",
+     "options": [
+      {
+       "t": "50 beats per minute"
+      },
+      {
+       "t": "72 beats per minute",
+       "why": "This is 60 × 1.2. You must divide by the RR interval."
+      },
+      {
+       "t": "120 beats per minute",
+       "why": "This would need an RR interval of 0.5 s."
+      },
+      {
+       "t": "83 beats per minute",
+       "why": "This is 100 / 1.2. One minute has 60 seconds."
+      }
+     ],
+     "why": "60 / 1.2 = 50.",
+     "slides": [
+      46
+     ],
+     "link": "#s7-rate"
+    },
+    {
+     "id": "s7-2",
+     "type": "mc",
+     "topic": "ECG paper",
+     "q": "What does one large square (5 mm) mean on standard ECG paper?",
+     "options": [
+      {
+       "t": "0.20 s sideways and 0.5 mV upwards"
+      },
+      {
+       "t": "0.04 s sideways and 0.1 mV upwards",
+       "why": "This is a small square of 1 mm."
+      },
+      {
+       "t": "0.20 s sideways and 1.0 mV upwards",
+       "why": "1 mV is 10 mm high, that is two large squares."
+      },
+      {
+       "t": "1.00 s sideways and 0.5 mV upwards",
+       "why": "One second is 25 mm, that is five large squares."
+      }
+     ],
+     "why": "Five small squares: 5 × 0.04 s = 0.20 s and 5 × 0.1 mV = 0.5 mV.",
+     "slides": [
+      78
+     ],
+     "link": "#s7-paper"
+    },
+    {
+     "id": "s7-3",
+     "type": "mc",
+     "topic": "PR interval",
+     "q": "What does the PR interval measure?",
+     "options": [
+      {
+       "t": "From the start of P to the start of QRS"
+      },
+      {
+       "t": "From the end of P to the start of QRS",
+       "why": "This is the PR segment: only the flat part."
+      },
+      {
+       "t": "From the peak of P to the peak of R",
+       "why": "Intervals are measured from the start of a wave, not from its peak."
+      },
+      {
+       "t": "From the start of QRS to the end of T",
+       "why": "This is the QT interval."
+      }
+     ],
+     "why": "It includes the P wave and the delay at the AV node. Normal: 0.16 s.",
+     "slides": [
+      42,
+      45
+     ],
+     "link": "#s7-parts"
+    },
+    {
+     "id": "s7-4",
+     "type": "mc",
+     "topic": "sampling the ECG",
+     "q": "Why must an ECG be sampled at 200 Hz or more?",
+     "options": [
+      {
+       "t": "Its band reaches 100 Hz, and you need twice that"
+      },
+      {
+       "t": "Its band reaches 200 Hz, and you need the same",
+       "why": "The band ends at 100 Hz. The rule asks for twice the highest frequency."
+      },
+      {
+       "t": "The power line has 50 Hz, and you need 4 times that",
+       "why": "The rule depends on the signal's own highest frequency."
+      },
+      {
+       "t": "The heart can beat 200 times in one minute",
+       "why": "The heart rate is a few Hz at most. The QRS has much higher frequencies."
+      }
+     ],
+     "why": "The sampling frequency must be at least 2 × f max = 2 × 100 Hz.",
+     "slides": [
+      47
+     ],
+     "link": "#s7-band"
+    },
+    {
+     "id": "s7-5",
+     "type": "open",
+     "topic": "reading the paper",
+     "q": "Explain how you find the heart rate from an ECG on paper. Use an example with 5 large squares between two R peaks.",
+     "model": "Find two R peaks that follow each other and measure the distance: the RR interval. One large square is 0.20 s, so 5 large squares are 1.0 s. Heart rate = 60 / RR = 60 / 1.0 = 60 beats per minute.",
+     "points": [
+      "Measure the RR interval between two R peaks",
+      "One large square = 0.20 s, so RR = 1.0 s",
+      "Heart rate = 60 / RR",
+      "Result: 60 beats per minute"
+     ],
+     "slides": [
+      46,
+      78
+     ],
+     "link": "#s7-rate"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "Leads",
+   "questions": [
+    {
+     "id": "s8-1",
+     "type": "mc",
+     "topic": "electrode or lead",
+     "q": "What is the difference between an electrode and a lead?",
+     "options": [
+      {
+       "t": "An electrode is a pad; a lead is a calculated view"
+      },
+      {
+       "t": "An electrode is a wire; a lead is the pad on its end",
+       "why": "Both of these would be hardware. A lead is a curve, a view of the heart."
+      },
+      {
+       "t": "An electrode is for the chest; a lead is for the limbs",
+       "why": "Both groups have electrodes, and both have leads."
+      },
+      {
+       "t": "There is none; both words mean the same",
+       "why": "If so, 12 leads would need 12 electrodes. They need only 10."
+      }
+     ],
+     "why": "A lead is created by analyzing several electrodes.",
+     "slides": [
+      62
+     ],
+     "link": "#s8-lead"
+    },
+    {
+     "id": "s8-2",
+     "type": "mc",
+     "topic": "lead II",
+     "q": "How is lead II calculated?",
+     "options": [
+      {
+       "t": "Left leg minus right arm"
+      },
+      {
+       "t": "Left arm minus right arm",
+       "why": "This is lead I."
+      },
+      {
+       "t": "Left leg minus left arm",
+       "why": "This is lead III."
+      },
+      {
+       "t": "Right arm minus left leg",
+       "why": "The poles are swapped. The curve would be upside down."
+      }
+     ],
+     "why": "The left leg is always the + pole and the right arm always the − pole.",
+     "slides": [
+      49,
+      50
+     ],
+     "link": "#s8-bip"
+    },
+    {
+     "id": "s8-3",
+     "type": "mc",
+     "topic": "Einthoven's law",
+     "q": "Lead I shows +0.4 mV and lead III shows +0.5 mV at the same moment. What does lead II show?",
+     "options": [
+      {
+       "t": "+0.9 mV"
+      },
+      {
+       "t": "+0.1 mV",
+       "why": "This is the difference III − I. The law uses the sum."
+      },
+      {
+       "t": "−0.9 mV",
+       "why": "The size is right, but the sign is wrong."
+      },
+      {
+       "t": "+0.45 mV",
+       "why": "This is the mean. The law uses the sum."
+      }
+     ],
+     "why": "Einthoven's law: I + III = II, so 0.4 + 0.5 = 0.9 mV.",
+     "slides": [
+      49
+     ],
+     "link": "#s8-bip"
+    },
+    {
+     "id": "s8-4",
+     "type": "mc",
+     "topic": "Wilson central terminal",
+     "q": "What is the Wilson central terminal?",
+     "options": [
+      {
+       "t": "The average of the three limb potentials"
+      },
+      {
+       "t": "The electrode on the right leg",
+       "why": "The right leg is not part of the average."
+      },
+      {
+       "t": "The average of the six chest electrodes",
+       "why": "Each chest electrode is a + pole. The limbs form the − pole."
+      },
+      {
+       "t": "The largest of the three limb potentials",
+       "why": "It uses equal resistors, so all three count equally."
+      }
+     ],
+     "why": "RA, LA and LL are connected through equal 5 kΩ resistors. The common point is their mean.",
+     "slides": [
+      53
+     ],
+     "link": "#s8-chest"
+    },
+    {
+     "id": "s8-5",
+     "type": "open",
+     "topic": "three groups of leads",
+     "q": "Name the three groups of leads in the 12-lead ECG. For each, say what the + pole and the − pole are.",
+     "model": "Bipolar limb leads (I, II, III): one limb against another limb. Augmented unipolar limb leads (aVR, aVL, aVF): one limb against the mean of the other two limbs. Chest leads (V1–V6): an electrode on the chest against the Wilson central terminal, the mean of all three limbs.",
+     "points": [
+      "Bipolar limb leads I, II, III: limb against limb",
+      "Augmented leads aVR, aVL, aVF: limb against the mean of the other two",
+      "Chest leads V1–V6: chest electrode against the Wilson terminal",
+      "Wilson terminal = mean of RA, LA and LL"
+     ],
+     "slides": [
+      49,
+      53,
+      56,
+      62
+     ],
+     "link": "#s8-12"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "Equipment and noise",
+   "questions": [
+    {
+     "id": "s9-1",
+     "type": "mc",
+     "topic": "power line noise",
+     "q": "A thick, regular 50 Hz band covers the whole ECG. Which filter helps most?",
+     "options": [
+      {
+       "t": "A notch filter at 50 Hz"
+      },
+      {
+       "t": "A high-pass filter at 0.5 Hz",
+       "why": "It removes slow drift. 50 Hz is far above it and passes."
+      },
+      {
+       "t": "A high-pass filter at 50 Hz",
+       "why": "It would remove most of the ECG and keep part of the noise."
+      },
+      {
+       "t": "A low-pass filter at 100 Hz",
+       "why": "50 Hz is below 100 Hz, so the noise passes."
+      }
+     ],
+     "why": "A notch removes one single frequency and leaves the rest of the ECG almost unchanged.",
+     "slides": [
+      81
+     ],
+     "link": "#s9-noise"
+    },
+    {
+     "id": "s9-2",
+     "type": "mc",
+     "topic": "baseline wander",
+     "q": "The whole ECG drifts slowly up and down. What is it, and what removes it?",
+     "options": [
+      {
+       "t": "Baseline wander; a high-pass filter"
+      },
+      {
+       "t": "Baseline wander; a low-pass filter",
+       "why": "A low-pass keeps the slow parts, so the drift would stay."
+      },
+      {
+       "t": "Power line noise; a notch filter",
+       "why": "Power line noise is a fast, regular 50 Hz band, not a slow drift."
+      },
+      {
+       "t": "Muscle noise; a high-pass filter",
+       "why": "Muscle noise is a fast, irregular fuzz."
+      }
+     ],
+     "why": "The drift is very slow. A high-pass lets only the faster parts pass.",
+     "slides": [
+      79,
+      80
+     ],
+     "link": "#s9-noise"
+    },
+    {
+     "id": "s9-3",
+     "type": "mc",
+     "topic": "isolated circuit",
+     "q": "On the block diagram, what does the isolated circuit separate?",
+     "options": [
+      {
+       "t": "The patient side from the power supply side"
+      },
+      {
+       "t": "The P wave from the QRS complex of a beat",
+       "why": "Blocks do not cut the ECG into waves. All of the signal passes."
+      },
+      {
+       "t": "The chest leads from the six limb leads",
+       "why": "Choosing leads is the job of the lead selector."
+      },
+      {
+       "t": "The recorder from the paper it writes on",
+       "why": "The recorder is the last block, and it needs the paper."
+      }
+     ],
+     "why": "On the block diagram, a dashed line divides the patient side from the power supply side.",
+     "slides": [
+      74
+     ],
+     "link": "#s9-machine"
+    },
+    {
+     "id": "s9-4",
+     "type": "mc",
+     "topic": "order of the blocks",
+     "q": "Which order is correct for the ECG machine?",
+     "options": [
+      {
+       "t": "Lead selector, preamplifier, isolation, recorder"
+      },
+      {
+       "t": "Preamplifier, lead selector, isolation, recorder",
+       "why": "The lead is chosen first. Then its signal is amplified."
+      },
+      {
+       "t": "Lead selector, isolation, recorder, preamplifier",
+       "why": "The recorder is the last block."
+      },
+      {
+       "t": "Isolation, recorder, lead selector, preamplifier",
+       "why": "The signal comes from the electrodes and must first be selected."
+      }
+     ],
+     "why": "Electrodes, protection, lead selector, preamplifier, isolated circuit, drive amplifier, recorder.",
+     "slides": [
+      74
+     ],
+     "link": "#s9-machine"
+    },
+    {
+     "id": "s9-5",
+     "type": "open",
+     "topic": "noise sources",
+     "q": "Name three noise sources of the ECG and describe what each looks like. For two of them, name the filter.",
+     "model": "Power line (AC) interference is a regular 50 Hz band on the curve; a 50 Hz notch filter removes it. Baseline wander is a slow drift of the whole curve, for example from movement; a high-pass filter removes it. Electromyographic contamination is a fast, irregular fuzz from muscle activity.",
+     "points": [
+      "Power line: regular 50 Hz band",
+      "Baseline wander: slow drift",
+      "Muscle activity (EMG): fast, irregular fuzz",
+      "Notch for 50 Hz, high-pass for the drift"
+     ],
+     "slides": [
+      79,
+      80,
+      81
+     ],
+     "link": "#s9-noise"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Rhythms and uses",
+   "questions": [
+    {
+     "id": "s10-1",
+     "type": "mc",
+     "topic": "meaning of arrhythmia",
+     "q": "What does the term arrhythmia mean?",
+     "options": [
+      {
+       "t": "Any change from the normal sequence of impulses"
+      },
+      {
+       "t": "Any heartbeat that is faster than the normal one",
+       "why": "Too fast is only one kind. It can also be too slow or erratic."
+      },
+      {
+       "t": "Any stop of the electrical activity of the heart",
+       "why": "This is asystole, one special case."
+      },
+      {
+       "t": "Any weak contraction of the heart muscle",
+       "why": "An arrhythmia is about electrical impulses, not about force."
+      }
+     ],
+     "why": "The impulses may happen too fast, too slowly or erratically.",
+     "slides": [
+      65
+     ],
+     "link": "#s10-def"
+    },
+    {
+     "id": "s10-2",
+     "type": "mc",
+     "topic": "sinus bradycardia",
+     "q": "An ECG shows normal P, QRS and T waves, but the R peaks are far apart. What is it?",
+     "options": [
+      {
+       "t": "Sinus bradycardia"
+      },
+      {
+       "t": "Sinus tachycardia",
+       "why": "Here the R peaks would be close together."
+      },
+      {
+       "t": "Ventricular fibrillation",
+       "why": "There would be no P, QRS or T at all."
+      },
+      {
+       "t": "Asystole",
+       "why": "There would be only a flat line."
+      }
+     ],
+     "why": "Every beat starts in the sinus node (normal waves), but too slowly (brady = slow).",
+     "slides": [
+      67
+     ],
+     "link": "#s10-sinus"
+    },
+    {
+     "id": "s10-3",
+     "type": "mc",
+     "topic": "shockable rhythms",
+     "q": "Which two rhythms are shockable?",
+     "options": [
+      {
+       "t": "Ventricular fibrillation and pulseless VT"
+      },
+      {
+       "t": "Asystole and pulseless electrical activity",
+       "why": "These are the two that are not shockable."
+      },
+      {
+       "t": "Ventricular fibrillation and asystole",
+       "why": "Fibrillation is, but asystole has no activity that a shock could stop."
+      },
+      {
+       "t": "Pulseless VT and sinus bradycardia",
+       "why": "Pulseless VT is, but sinus bradycardia is only a slow normal rhythm."
+      }
+     ],
+     "why": "In both, there is fast, disordered activity in the ventricles that a shock can stop. (VT = ventricular tachycardia.)",
+     "slides": [
+      69
+     ],
+     "link": "#s10-lethal"
+    },
+    {
+     "id": "s10-4",
+     "type": "mc",
+     "topic": "Holter monitor",
+     "q": "A patient feels the heart race only a few times during a normal day. Which method fits?",
+     "options": [
+      {
+       "t": "A Holter monitor"
+      },
+      {
+       "t": "A fetal ECG",
+       "why": "It records the heart of an unborn baby."
+      },
+      {
+       "t": "A defibrillator",
+       "why": "It treats a lethal rhythm. It is not a method for long recordings."
+      },
+      {
+       "t": "A 12-lead ECG on paper",
+       "why": "It lasts only seconds, so it will probably miss the event."
+      }
+     ],
+     "why": "The Holter monitor is a small recorder that the patient wears during daily life.",
+     "slides": [
+      83
+     ],
+     "link": "#s10-uses"
+    },
+    {
+     "id": "s10-5",
+     "type": "open",
+     "topic": "shockable or not",
+     "q": "Name the four lethal rhythms, say which are shockable, and explain why a shock does not help in asystole.",
+     "model": "Shockable: ventricular fibrillation and pulseless ventricular tachycardia. Not shockable: asystole and pulseless electrical activity. A shock stops chaotic electrical activity, so that the normal pacemaker can take over. In asystole there is no electrical activity, so there is nothing to stop.",
+     "points": [
+      "Ventricular fibrillation: shockable",
+      "Pulseless ventricular tachycardia: shockable",
+      "Asystole and PEA: not shockable",
+      "A shock stops chaotic activity; asystole has none"
+     ],
+     "slides": [
+      69
+     ],
+     "link": "#s10-lethal"
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "Final exam",
+   "questions": [
+    {
+     "id": "exam-1",
+     "type": "mc",
+     "topic": "ECG and pumping",
+     "q": "A patient has a normal-looking ECG. What can you be sure about?",
+     "options": [
+      {
+       "t": "The heart's electrical activity looks normal"
+      },
+      {
+       "t": "The heart is pumping enough blood",
+       "why": "The ECG gives no direct information about pumping."
+      },
+      {
+       "t": "The blood pressure is in the normal range",
+       "why": "Pressure must be measured with another method."
+      },
+      {
+       "t": "The heart valves open and close well",
+       "why": "Valves are mechanical. The ECG does not show them."
+      }
+     ],
+     "why": "The ECG reflects electrical events only.",
+     "slides": [
+      40,
+      41
+     ],
+     "link": "#s1-tells",
+     "section": "s1"
+    },
+    {
+     "id": "exam-2",
+     "type": "mc",
+     "topic": "ECG and electrolytes",
+     "q": "Besides rate and rhythm, what else can change the shape of the ECG?",
+     "options": [
+      {
+       "t": "Changes in electrolyte levels and some drugs"
+      },
+      {
+       "t": "The amount of blood in each beat, directly",
+       "why": "The ECG gives no direct information about pumping."
+      },
+      {
+       "t": "The force of each contraction, directly",
+       "why": "The ECG gives no direct information about contraction."
+      },
+      {
+       "t": "Nothing else; the shape is always the same",
+       "why": "The ECG also reflects disturbances, electrolytes and drugs."
+      }
+     ],
+     "why": "The slide lists changes in electrolyte concentrations and the effect of certain drugs.",
+     "slides": [
+      40
+     ],
+     "link": "#s1-tells",
+     "section": "s1"
+    },
+    {
+     "id": "exam-3",
+     "type": "mc",
+     "topic": "way of the blood",
+     "q": "Blood has just left the lungs. Where does it arrive first?",
+     "options": [
+      {
+       "t": "In the left atrium"
+      },
+      {
+       "t": "In the right atrium",
+       "why": "It receives the blood from the body, not from the lungs."
+      },
+      {
+       "t": "In the left ventricle",
+       "why": "It comes next, after the mitral valve."
+      },
+      {
+       "t": "In the aorta",
+       "why": "It comes after the left ventricle."
+      }
+     ],
+     "why": "Lungs → pulmonary veins → left atrium → mitral valve → left ventricle.",
+     "slides": [
+      7
+     ],
+     "link": "#s2-circ",
+     "section": "s2"
+    },
+    {
+     "id": "exam-4",
+     "type": "mc",
+     "topic": "opening of the aortic valve",
+     "q": "When does the aortic valve open?",
+     "options": [
+      {
+       "t": "When the ventricle's pressure exceeds the aorta's"
+      },
+      {
+       "t": "When the P wave reaches the left ventricle",
+       "why": "Valves are not opened by electricity, and P belongs to the atria."
+      },
+      {
+       "t": "When the ventricle is completely relaxed again",
+       "why": "Then the pressure is low and the valve is closed."
+      },
+      {
+       "t": "When the atria push the last blood forward",
+       "why": "At that time the AV valves are open and the aortic valve is closed."
+      }
+     ],
+     "why": "A valve is a one-way door. It opens when the pressure behind it is higher.",
+     "slides": [
+      9
+     ],
+     "link": "#s2-cycle",
+     "section": "s2"
+    },
+    {
+     "id": "exam-5",
+     "type": "mc",
+     "topic": "change in cardiac output",
+     "q": "Stroke volume is 80 ml and the heart rate rises from 60 to 90 beats per minute. What is the new cardiac output?",
+     "options": [
+      {
+       "t": "7.2 liters per minute"
+      },
+      {
+       "t": "4.8 liters per minute",
+       "why": "This is the value before the change: 80 × 60."
+      },
+      {
+       "t": "1.1 liters per minute",
+       "why": "Multiply, do not divide."
+      },
+      {
+       "t": "8.1 liters per minute",
+       "why": "This is 90 × 90. The stroke volume is 80 ml."
+      }
+     ],
+     "why": "80 ml × 90 per minute = 7,200 ml = 7.2 liters per minute.",
+     "slides": [
+      15
+     ],
+     "link": "#s3-co",
+     "section": "s3"
+    },
+    {
+     "id": "exam-6",
+     "type": "mc",
+     "topic": "low ejection fraction",
+     "q": "An ejection fraction of 35% is measured. What does this suggest?",
+     "options": [
+      {
+       "t": "Possible heart failure"
+      },
+      {
+       "t": "A normal heart",
+       "why": "Normal is 55 to 70% on the slide."
+      },
+      {
+       "t": "A very strong heart",
+       "why": "A strong heart pumps out a larger part, not a smaller one."
+      },
+      {
+       "t": "A slow heart rate",
+       "why": "The ejection fraction is about volume per beat, not about rate."
+      }
+     ],
+     "why": "Below 40%, the slide speaks of possible heart failure.",
+     "slides": [
+      13
+     ],
+     "link": "#s3-vol",
+     "section": "s3"
+    },
+    {
+     "id": "exam-7",
+     "type": "mc",
+     "topic": "why a delay is useful",
+     "q": "What would happen without the delay at the AV node?",
+     "options": [
+      {
+       "t": "Atria and ventricles would contract almost together"
+      },
+      {
+       "t": "The SA node would stop firing after one beat",
+       "why": "The SA node fires by itself. It does not depend on the AV node."
+      },
+      {
+       "t": "The pulse would never reach the ventricles",
+       "why": "This is a block. Without a delay the pulse would come too early."
+      },
+      {
+       "t": "Only the right side of the heart would contract",
+       "why": "The bundle branches still lead to both ventricles."
+      }
+     ],
+     "why": "The delay gives the atria time to push their blood into the ventricles.",
+     "slides": [
+      43,
+      65
+     ],
+     "link": "#s4-path",
+     "section": "s4"
+    },
+    {
+     "id": "exam-8",
+     "type": "mc",
+     "topic": "role of the Purkinje fibers",
+     "q": "What do the Purkinje fibers do?",
+     "options": [
+      {
+       "t": "They spread the pulse through the ventricles"
+      },
+      {
+       "t": "They start the pulse in the right atrium",
+       "why": "This is the job of the SA node."
+      },
+      {
+       "t": "They delay the pulse before the ventricles",
+       "why": "This is the job of the AV node."
+      },
+      {
+       "t": "They bring the pulse from the brain",
+       "why": "The pulse starts in the heart itself."
+      }
+     ],
+     "why": "They are the last part of the conduction system.",
+     "slides": [
+      27
+     ],
+     "link": "#s4-path",
+     "section": "s4"
+    },
+    {
+     "id": "exam-9",
+     "type": "mc",
+     "topic": "stable or not",
+     "q": "Which description fits a ventricular muscle cell at rest?",
+     "options": [
+      {
+       "t": "Stable at about −90 mV"
+      },
+      {
+       "t": "Rising slowly from −60 mV",
+       "why": "This is the sinus node cell."
+      },
+      {
+       "t": "Stable at about +20 mV",
+       "why": "This is near the peak, not at rest."
+      },
+      {
+       "t": "Falling slowly from −40 mV",
+       "why": "−40 mV is the threshold of the sinus node cell."
+      }
+     ],
+     "why": "In phase 4 only some K⁺ channels are open, and the voltage stays at about −90 mV.",
+     "slides": [
+      34
+     ],
+     "link": "#s5-vent",
+     "section": "s5"
+    },
+    {
+     "id": "exam-10",
+     "type": "mc",
+     "topic": "absolute refractory period",
+     "q": "A second, very strong stimulus arrives during the plateau of a ventricular cell. What happens?",
+     "options": [
+      {
+       "t": "Nothing; the cell cannot respond"
+      },
+      {
+       "t": "A new, larger action potential",
+       "why": "Action potentials do not get larger, and the cell cannot fire yet."
+      },
+      {
+       "t": "A new, normal action potential",
+       "why": "This needs the end of the refractory period."
+      },
+      {
+       "t": "The cell returns to rest at once",
+       "why": "The stimulus does not end the plateau."
+      }
+     ],
+     "why": "The plateau lies in the absolute refractory period.",
+     "slides": [
+      35
+     ],
+     "link": "#s5-ref",
+     "section": "s5"
+    },
+    {
+     "id": "exam-11",
+     "type": "mc",
+     "topic": "positive T wave",
+     "q": "Why does the T wave point up, although it is a repolarization?",
+     "options": [
+      {
+       "t": "Repolarization runs the opposite way to depolarization"
+      },
+      {
+       "t": "Repolarization is the same event as depolarization",
+       "why": "They are opposite events. This is why the reversed direction matters."
+      },
+      {
+       "t": "The atria add their depolarization at the same time",
+       "why": "The atria depolarize in the P wave, long before T."
+      },
+      {
+       "t": "The machine turns the sign of the T wave around",
+       "why": "The machine treats the whole curve in the same way."
+      }
+     ],
+     "why": "The parts that depolarize last recover first. Opposite charge and opposite direction give the same sign.",
+     "slides": [
+      37,
+      44
+     ],
+     "link": "#s6-t",
+     "section": "s6"
+    },
+    {
+     "id": "exam-12",
+     "type": "mc",
+     "topic": "largest wave",
+     "q": "Why is the QRS complex much larger than the P wave?",
+     "options": [
+      {
+       "t": "The ventricles have much more muscle"
+      },
+      {
+       "t": "The ventricles hold much more blood",
+       "why": "The ECG shows the electricity of muscle, not the amount of blood."
+      },
+      {
+       "t": "The atria do not depolarize fully",
+       "why": "They do. They are only small."
+      },
+      {
+       "t": "The ventricles depolarize twice",
+       "why": "They depolarize once per beat."
+      }
+     ],
+     "why": "More muscle that depolarizes gives a larger voltage at the skin.",
+     "slides": [
+      43
+     ],
+     "link": "#s6-pqrst",
+     "section": "s6"
+    },
+    {
+     "id": "exam-13",
+     "type": "mc",
+     "topic": "reading amplitude",
+     "q": "An R wave is 15 mm high on standard paper. What is its voltage?",
+     "options": [
+      {
+       "t": "1.5 mV"
+      },
+      {
+       "t": "15 mV",
+       "why": "10 mm are 1 mV, not 10 mV."
+      },
+      {
+       "t": "0.6 mV",
+       "why": "This is 15 × 0.04. The 0.04 belongs to time, in seconds."
+      },
+      {
+       "t": "3.0 mV",
+       "why": "This would need 30 mm."
+      }
+     ],
+     "why": "10 mm = 1 mV, so 15 mm = 1.5 mV.",
+     "slides": [
+      45,
+      78
+     ],
+     "link": "#s7-paper",
+     "section": "s7"
+    },
+    {
+     "id": "exam-14",
+     "type": "mc",
+     "topic": "QT interval",
+     "q": "Which interval covers both the depolarization and the repolarization of the ventricles?",
+     "options": [
+      {
+       "t": "The QT interval"
+      },
+      {
+       "t": "The PR interval",
+       "why": "It covers the atria and the delay at the AV node."
+      },
+      {
+       "t": "The RR interval",
+       "why": "It is the time of one full beat."
+      },
+      {
+       "t": "The ST segment",
+       "why": "It lies between depolarization and repolarization."
+      }
+     ],
+     "why": "It goes from the start of QRS to the end of T. Normal: 0.35 s.",
+     "slides": [
+      42,
+      45
+     ],
+     "link": "#s7-parts",
+     "section": "s7"
+    },
+    {
+     "id": "exam-15",
+     "type": "mc",
+     "topic": "aVF",
+     "q": "What is the positive pole of lead aVF?",
+     "options": [
+      {
+       "t": "The left leg"
+      },
+      {
+       "t": "The left arm",
+       "why": "This is aVL."
+      },
+      {
+       "t": "The right arm",
+       "why": "This is aVR."
+      },
+      {
+       "t": "The front of the chest",
+       "why": "This is the case for V1 to V6."
+      }
+     ],
+     "why": "F stands for foot: the left leg against the mean of the two arms.",
+     "slides": [
+      59,
+      60
+     ],
+     "link": "#s8-aug",
+     "section": "s8"
+    },
+    {
+     "id": "exam-16",
+     "type": "mc",
+     "topic": "number of electrodes",
+     "q": "How many electrodes and leads does a standard 12-lead ECG have?",
+     "options": [
+      {
+       "t": "10 electrodes and 12 leads"
+      },
+      {
+       "t": "12 electrodes and 12 leads",
+       "why": "Several leads share the same electrodes, so fewer are enough."
+      },
+      {
+       "t": "12 electrodes and 10 leads",
+       "why": "The numbers are swapped."
+      },
+      {
+       "t": "6 electrodes and 12 leads",
+       "why": "The chest alone needs 6. Four more go on the limbs."
+      }
+     ],
+     "why": "Six electrodes on the chest and four on the limbs.",
+     "slides": [
+      62
+     ],
+     "link": "#s8-12",
+     "section": "s8"
+    },
+    {
+     "id": "exam-17",
+     "type": "mc",
+     "topic": "recognizing muscle noise",
+     "q": "The patient is tense and shivers. What do you expect to see on the ECG?",
+     "options": [
+      {
+       "t": "Fast, irregular fuzz on the curve"
+      },
+      {
+       "t": "A slow, smooth drift of the curve",
+       "why": "This is baseline wander."
+      },
+      {
+       "t": "A regular band of exactly 50 Hz",
+       "why": "This is power line interference."
+      },
+      {
+       "t": "A flat line without any waves",
+       "why": "The heart still beats, so its waves remain."
+      }
+     ],
+     "why": "Tense muscles produce EMG, which contaminates the ECG.",
+     "slides": [
+      79
+     ],
+     "link": "#s9-noise",
+     "section": "s9"
+    },
+    {
+     "id": "exam-18",
+     "type": "mc",
+     "topic": "effect of a high-pass filter",
+     "q": "After one filter, the slow drift of an ECG is gone, but a regular 50 Hz band is still there. Which filter was used?",
+     "options": [
+      {
+       "t": "A high-pass filter with a low cutoff"
+      },
+      {
+       "t": "A notch filter at 50 Hz",
+       "why": "It would remove the 50 Hz band and leave the drift."
+      },
+      {
+       "t": "A low-pass filter with a low cutoff",
+       "why": "It would keep the slow drift and remove the fast parts."
+      },
+      {
+       "t": "No filter; the drift ends by itself",
+       "why": "Drift comes from outside the heart and does not stop when you need it."
+      }
+     ],
+     "why": "A high-pass removes only the very slow parts. The 50 Hz band needs a notch filter in addition.",
+     "slides": [
+      80,
+      81
+     ],
+     "link": "#s9-noise",
+     "section": "s9"
+    },
+    {
+     "id": "exam-19",
+     "type": "mc",
+     "topic": "pulseless electrical activity",
+     "q": "The monitor shows an almost normal ECG, but the patient has no pulse. What is this?",
+     "options": [
+      {
+       "t": "Pulseless electrical activity"
+      },
+      {
+       "t": "Normal sinus rhythm",
+       "why": "In a normal rhythm, every QRS is followed by a pulse."
+      },
+      {
+       "t": "Ventricular fibrillation",
+       "why": "The ECG would be chaotic, without QRS complexes."
+      },
+      {
+       "t": "Asystole",
+       "why": "The ECG would be a flat line."
+      }
+     ],
+     "why": "There is electricity, but no pumping. It is a non-shockable rhythm.",
+     "slides": [
+      69
+     ],
+     "link": "#s10-lethal",
+     "section": "s10"
+    },
+    {
+     "id": "exam-20",
+     "type": "mc",
+     "topic": "chain of survival",
+     "q": "What is the purpose of early CPR in the chain of survival?",
+     "options": [
+      {
+       "t": "To buy time"
+      },
+      {
+       "t": "To restart the heart",
+       "why": "The slide gives this purpose to early defibrillation."
+      },
+      {
+       "t": "To prevent the arrest",
+       "why": "This belongs to early recognition and the call for help."
+      },
+      {
+       "t": "To restore quality of life",
+       "why": "This belongs to post-resuscitation care."
+      }
+     ],
+     "why": "CPR moves some blood by hand until the heart can work again.",
+     "slides": [
+      70
+     ],
+     "link": "#s10-lethal",
+     "section": "s10"
+    },
+    {
+     "id": "exam-21",
+     "type": "open",
+     "topic": "ejection fraction and cardiac output",
+     "q": "A ventricle holds 120 ml when full and 50 ml after the beat. The heart rate is 70 per minute. Calculate stroke volume, ejection fraction and cardiac output, and say if they are normal.",
+     "model": "Stroke volume = 120 − 50 = 70 ml. Ejection fraction = 70 / 120 = 58%, which is normal (55–70%). Cardiac output = 70 ml × 70 per minute = 4,900 ml per minute, about 4.9 liters per minute, which is normal at rest (4–6 liters).",
+     "points": [
+      "Stroke volume = 70 ml",
+      "Ejection fraction = 58%",
+      "Cardiac output = 4.9 liters per minute",
+      "All are normal"
+     ],
+     "slides": [
+      11,
+      13,
+      15,
+      17
+     ],
+     "link": "#s3-vol",
+     "section": "s3"
+    },
+    {
+     "id": "exam-22",
+     "type": "open",
+     "topic": "how the heart makes its rhythm",
+     "q": "Explain how a sinus node cell produces a rhythm without any nerve, and how nerves can still change the heart rate.",
+     "model": "The membrane of the cell is leaky. Positive ions, mostly Na⁺, flow in slowly, so the voltage rises from about −60 mV to the threshold of −40 mV. Ca²⁺ then flows in and K⁺ flows out, and the cycle starts again. Sympathetic nerves make the slow rise faster, so the rate goes up. Parasympathetic nerves lower the voltage and make the rise slower, so the rate goes down.",
+     "points": [
+      "Slow Na⁺ inflow raises the voltage to the threshold",
+      "Ca²⁺ in, then K⁺ out, and the cycle repeats",
+      "Sympathetic: faster rise, higher rate",
+      "Parasympathetic: slower rise, lower rate"
+     ],
+     "slides": [
+      31,
+      32,
+      33
+     ],
+     "link": "#s5-sa",
+     "section": "s5"
+    },
+    {
+     "id": "exam-23",
+     "type": "open",
+     "topic": "electrical and mechanical events",
+     "q": "Connect the waves of the ECG with what the heart does mechanically during one beat.",
+     "model": "The P wave is the depolarization of the atria; then the atria contract and fill the ventricles completely. The QRS complex is the depolarization of the ventricles; then they contract, the AV valves close and blood is ejected. The T wave is the repolarization of the ventricles; then they relax and fill again. The electrical event always comes first.",
+     "points": [
+      "P wave, then the atria contract",
+      "QRS, then the ventricles contract and eject",
+      "T wave, then the ventricles relax and fill",
+      "The electrical event comes before the mechanical one"
+     ],
+     "slides": [
+      8,
+      9
+     ],
+     "link": "#s6-mech",
+     "section": "s6"
+    },
+    {
+     "id": "exam-24",
+     "type": "open",
+     "topic": "sampling and scale of the ECG",
+     "q": "Give the bandwidth of the ECG and the minimum sampling frequency, and explain the connection between them. Which part of the ECG suffers first if you sample too slowly?",
+     "model": "The bandwidth is 0.05–100 Hz. The sampling frequency must be at least twice the highest frequency, so at least 200 Hz. If it is lower, the QRS complex suffers first, because it is narrow and steep and contains the highest frequencies.",
+     "points": [
+      "Bandwidth 0.05–100 Hz",
+      "Rule: at least twice the highest frequency",
+      "Minimum 200 Hz",
+      "The QRS suffers first because it is the fastest part"
+     ],
+     "slides": [
+      47
+     ],
+     "link": "#s7-band",
+     "section": "s7"
+    },
+    {
+     "id": "exam-25",
+     "type": "open",
+     "topic": "Einthoven, Wilson and Goldberger",
+     "q": "At one moment: right arm −0.1 mV, left arm +0.2 mV, left leg +0.8 mV. Calculate leads I, II and III, the Wilson terminal and aVF.",
+     "model": "I = 0.2 − (−0.1) = +0.3 mV. II = 0.8 − (−0.1) = +0.9 mV. III = 0.8 − 0.2 = +0.6 mV. Check: 0.3 + 0.6 = 0.9. Wilson = (−0.1 + 0.2 + 0.8) / 3 = +0.3 mV. aVF = 3/2 × (0.8 − 0.3) = +0.75 mV.",
+     "points": [
+      "I = +0.3 mV",
+      "II = +0.9 mV and III = +0.6 mV",
+      "Wilson = +0.3 mV",
+      "aVF = +0.75 mV"
+     ],
+     "slides": [
+      49,
+      50,
+      53,
+      60
+     ],
+     "link": "#s8-aug",
+     "section": "s8"
+    },
+    {
+     "id": "exam-26",
+     "type": "open",
+     "topic": "causes of arrhythmias",
+     "q": "What is an arrhythmia? Give three possible causes in the conduction system.",
+     "model": "An arrhythmia is any change from the normal sequence of electrical impulses, so that the heart beats too fast, too slowly or erratically. Possible causes are an abnormal rhythm or malfunction of the pacemaker, a block of the transmission at some point, pathological conduction pathways, and stimuli produced automatically at another point of the heart.",
+     "points": [
+      "Any change from the normal sequence of impulses",
+      "First cause named correctly",
+      "Second cause named correctly",
+      "Third cause named correctly"
+     ],
+     "slides": [
+      65,
+      66
+     ],
+     "link": "#s10-def",
+     "section": "s10"
+    }
+   ]
+  }
+ ]
+}

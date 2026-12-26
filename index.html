@@ -16,7 +16,8 @@
   <ul class="signals">
     <li><a class="card" href="emg/index.html"><h2>EMG</h2><p>Electricity of the muscles. 10 sections with tests, a one-page summary and a final exam.<br><span class="go">Open the EMG notes</span></p>
       <svg viewBox="0 0 220 56" role="img" aria-label="EMG: irregular bursts"><path d="" fill="none" stroke="var(--c-signal)" stroke-width="1.6" stroke-linejoin="round" id="emg-line"/></svg></a></li>
-    <li><div class="card later"><h2>ECG</h2><p>Electricity of the heart. Coming later.</p></div></li>
+    <li><a class="card" href="ecg/index.html"><h2>ECG</h2><p>Electricity of the heart. 10 sections with tests, a one-page summary and a final exam.<br><span class="go">Open the ECG notes</span></p>
+      <svg viewBox="0 0 220 56" role="img" aria-label="ECG: regular heartbeats"><path d="" fill="none" stroke="var(--c-signal)" stroke-width="1.6" stroke-linejoin="round" id="ecg-line"/></svg></a></li>
     <li><div class="card later"><h2>EEG</h2><p>Electricity of the brain. Coming later.</p></div></li>
     <li><div class="card later"><h2>fMRI</h2><p>Blood oxygen changes in the active brain. Coming later.</p></div></li>
   </ul>
@@ -24,6 +25,8 @@
 </main>
 <script src="assets/js/dsp.js"></script>
 <script>
+  /* three simulated heartbeats */
+  document.getElementById("ecg-line").setAttribute("d", "M" + DSP.ecg(400, 2.2, [0.35, 1.1, 1.85]).map((v, i) => (i * 0.25).toFixed(1) + " " + (45 - v * 46).toFixed(1)).join("L"));
   /* two simulated EMG bursts */
   (function () {
     const f = 1000, up = (t, a, b) => Math.max(0, Math.min(1, (t - a) / 0.1, (b - t) / 0.1));

@@ -35,8 +35,12 @@
   --c-tropo: #5b6b76;   /* tropomyosin */
   --c-nerve: #8a6a00;   /* nerve, motor neuron, motor unit */
   --c-muscle: #a5584c;  /* muscle tissue */
-  --c-signal: #00756f;  /* recorded EMG signal */
+  --c-signal: #00756f;  /* the recorded signal */
   --c-noise: #6a7480;   /* noise */
+  --c-o2: #c01f45;      /* oxygen-rich blood */
+  --c-noo2: #2f5fb3;    /* oxygen-poor blood */
+  --c-depol: #a86a00;   /* heart muscle that is depolarized */
+  --c-repol: #5a54b8;   /* heart muscle that is repolarizing */
   --mu1: #a08226;       /* motor units, small to large: one hue, light to dark */
   --mu2: #8a6a00;
   --mu3: #513e00;
@@ -73,6 +77,10 @@
   --c-muscle: #d99183;
   --c-signal: #3fc9bf;
   --c-noise: #a0abb5;
+  --c-o2: #ff7d96;
+  --c-noo2: #86aef5;
+  --c-depol: #f0b13c;
+  --c-repol: #aaa5ff;
   --mu1: #8a742c;
   --mu2: #c9a73a;
   --mu3: #ffe58f;
@@ -192,6 +200,7 @@ tbody th { font-weight: 700; }
 .c-na { color: var(--c-na); } .c-k { color: var(--c-k); } .c-ca { color: var(--c-ca); }
 .c-ach { color: var(--c-ach); } .c-actin { color: var(--c-actin); } .c-myosin { color: var(--c-myosin); }
 .c-nerve { color: var(--c-nerve); } .c-muscle { color: var(--c-muscle); } .c-signal { color: var(--c-signal); }
+.c-o2 { color: var(--c-o2); } .c-noo2 { color: var(--c-noo2); } .c-depol { color: var(--c-depol); } .c-repol { color: var(--c-repol); }
 .exam .c { color: inherit; }
 
 /* figures and animations */

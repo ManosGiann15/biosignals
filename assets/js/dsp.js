@@ -190,6 +190,66 @@
     return y;
   };
 
+  /* ---- heart model ---- */
+  /* smooth curve through [x, y] points that never overshoots them */
+  D.curve = function (pts) {
+    const n = pts.length, d = [], m = [];
+    for (let i = 0; i < n - 1; i++) d.push((pts[i + 1][1] - pts[i][1]) / (pts[i + 1][0] - pts[i][0]));
+    for (let i = 0; i < n; i++) m.push(i === 0 ? d[0] : i === n - 1 ? d[n - 2] : d[i - 1] * d[i] <= 0 ? 0 : (2 * d[i - 1] * d[i]) / (d[i - 1] + d[i]));
+    return (x) => {
+      if (x <= pts[0][0]) return pts[0][1];
+      if (x >= pts[n - 1][0]) return pts[n - 1][1];
+      let i = 0; while (x > pts[i + 1][0]) i++;
+      const h = pts[i + 1][0] - pts[i][0], t = (x - pts[i][0]) / h, a = t * t * (3 - 2 * t);
+      return pts[i][1] * (1 - a) + pts[i + 1][1] * a + h * (t * (1 - t) * (1 - t) * m[i] - t * t * (1 - t) * m[i + 1]);
+    };
+  };
+
+  /* One heartbeat as five bell-shaped waves. Times in s from the R peak, height in mV
+     (typical lead II), direction in degrees in the frontal plane. Together they give
+     PR = 0.16 s, QT = 0.35 s and R to S = 1 mV, the normal values of the lecture. */
+  D.WAVES = {
+    P: { t: -0.145, sd: 0.02, a: 0.15, dir: 55 },
+    Q: { t: -0.026, sd: 0.0045, a: -0.09, dir: 40 },
+    R: { t: 0, sd: 0.0095, a: 0.86, dir: 60 },
+    S: { t: 0.026, sd: 0.0065, a: -0.17, dir: 75 },
+    T: { t: 0.225, sd: 0.036, a: 0.25, dir: 50 },
+  };
+  /* o.gain scales single waves, o.rr shortens the T wave's delay in fast rhythms */
+  D.ecgBeat = function (t, o = {}) {
+    const k = o.rr ? Math.min(1.15, Math.sqrt(o.rr / 0.8)) : 1;
+    let v = 0;
+    for (const w in D.WAVES) {
+      const W = D.WAVES[w], g = o.gain && o.gain[w] != null ? o.gain[w] : 1, late = w === "T" ? k : 1;
+      v += g * W.a * Math.exp(-0.5 * ((t - W.t * late) / (W.sd * late)) ** 2);
+    }
+    return v;
+  };
+  /* beats: times of the R peaks in s */
+  D.ecg = function (fs, dur, beats, o = {}) {
+    const y = new Array(Math.round(fs * dur)).fill(0);
+    beats.forEach((b, j) => {
+      const rr = o.rr || (beats[j + 1] ?? b + (b - (beats[j - 1] ?? b - 0.8))) - b;
+      for (let i = Math.max(0, Math.floor((b - 0.3) * fs)); i < Math.min(y.length, (b + 0.5) * fs); i++) y[i] += D.ecgBeat(i / fs - b, { ...o, rr });
+    });
+    return y;
+  };
+  /* The six limb leads. In the frontal plane a lead reads the part of the heart's
+     arrow (size e, angle deg) that points along it; lead I is 0 degrees, down is 90. */
+  D.LEAD = { I: 0, II: 60, III: 120, aVR: -150, aVL: -30, aVF: 90 };
+  D.leadValue = (lead, e, deg) => (lead[0] === "a" ? Math.sqrt(3) / 2 : 1) * e * Math.cos(((deg - D.LEAD[lead]) * Math.PI) / 180);
+  /* the same leads from the three limb voltages */
+  D.limbLeads = function (ra, la, ll) {
+    const w = (ra + la + ll) / 3;
+    return { I: la - ra, II: ll - ra, III: ll - la, W: w, aVR: 1.5 * (ra - w), aVL: 1.5 * (la - w), aVF: 1.5 * (ll - w) };
+  };
+  /* narrow band-stop filter at f0, run both ways */
+  D.notch = function (x, f0, fs, q = 12) {
+    const w = (2 * Math.PI * f0) / fs, al = Math.sin(w) / (2 * q), n = 1 / (1 + al), c = -2 * Math.cos(w) * n;
+    const b = [n, c, n], a = [c, (1 - al) * n];
+    return biquad(biquad(x, b, a).reverse(), b, a).reverse();
+  };
+
   g.DSP = D;
   if (typeof module !== "undefined") module.exports = D;
 })(typeof window !== "undefined" ? window : globalThis);
