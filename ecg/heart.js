@@ -36,6 +36,8 @@
     if (o.sept > 0) region("muscle", () => ctx.rect(46, 52, 19, 50 * o.sept), c("c-depol"));
     if (o.vent > 0) region("muscle", () => ctx.rect(0, 110 - 60 * o.vent, 110, 70), c("c-depol"));
     if (o.reV > 0) region("muscle", () => ctx.rect(0, 110 - 60 * o.reV, 110, 70), c("c-repol"));
+    /* o.sweep: [parts, path of the region, color, alpha] */
+    for (const [parts, clip, col, a] of o.sweep || []) if (a > 0) P.alpha(a, () => parts.forEach((k) => region(k, () => clip(ctx), col)));
     /* cavities, smaller while their walls contract */
     for (const k of ["ra", "la", "rv", "lv"]) {
       const q = 1 - 0.24 * (sq[k[1] === "a" ? "a" : "v"] || 0), [mx, my] = [MID[k][0], k[1] === "a" ? 51 : 60];

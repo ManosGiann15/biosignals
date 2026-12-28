@@ -138,37 +138,153 @@
   });
   if (refr) Bio.slider(refr, { key: "t", label: "Second stimulus arrives at", min: 0, max: 475, step: 5, value: 160, fmt: (v) => v + " ms" });
 
-  /* ---------- 6. a wave passes two electrodes ---------- */
+  /* ---------- 6. direction: the arrow from − to + drawn as a car ----------
+     front of the car = +, back = −; the eye is the + electrode */
+  const LIGHT = "#ffd23e", TAIL = "#e23b3b";
+  /* f: unit vector the car faces; (x, y): middle of the road under the car */
+  function car(P, x, y, f, k = 1, alpha = 1) {
+    if (alpha <= 0) return;
+    const { c } = P, up = f[0] < 0 ? [-f[1], f[0]] : [f[1], -f[0]], at = (u, v) => [x + (f[0] * u + up[0] * v) * k, y + (f[1] * u + up[1] * v) * k], poly = (pts) => pts.map((q) => at(...q));
+    const body = poly([[-32, 6], [-32, 20], [-18, 22], [-11, 35], [9, 35], [18, 22], [32, 19], [32, 6]]);
+    P.alpha(alpha, () => {
+      P.alpha(0.55, () => P.path(poly([[33, 15], [66, 30], [66, 0]]), null, 0, true, LIGHT));
+      P.path(body, c("bg"), 7, true); P.path(body, c("ink"), 3, true, c("ink"));
+      P.path(poly([[-12, 23], [-8, 32], [7, 32], [12, 23]]), null, 0, true, c("bg"));
+      for (const u of [-18, 18]) P.dot(...at(u, 6), 7 * k, c("ink"), c("bg"), 2);
+      P.dot(...at(32, 15), 5 * k, LIGHT, c("ink"), 1.5); P.dot(...at(-32, 15), 5 * k, TAIL, c("ink"), 1.5);
+      for (const [u, s] of [[28, "+"], [-28, "−"]]) P.text(s, ...at(u, 23 + 9 / k), { align: "center", base: "middle", bold: true, size: k < 0.8 ? 18 : 22 });
+    });
+  }
+  /* the + electrode as an eye that looks in direction g */
+  function eye(P, x, y, g) { const { c } = P; P.ell(x, y, 17, 11, "#fff", c("ink"), 2.5); P.dot(x + g[0] * 8, y + g[1] * 4, 5.5, "#1b1b1b"); }
+  /* what the eye sees: v = 1 headlights, -1 tail lights, 0 no car */
+  function sees(P, x, y, w, v) {
+    const { c } = P, m = x + w / 2, t = { align: "center", size: 14, halo: false };
+    P.rect(x, y, w, 106, c("bg"), c("ink-2"), 8, 1.5); P.text("Your eye sees", m, y + 18, t);
+    if (v) { P.path([[m - 16, y + 42], [m - 11, y + 29], [m + 11, y + 29], [m + 16, y + 42]], c("ink"), 3, true, c("bg")); P.rect(m - 25, y + 41, 50, 18, c("ink"), null, 5); for (const d of [-1, 1]) { P.rect(m + d * 17 - 5, y + 58, 10, 6, c("ink")); P.dot(m + d * 16, y + 50, 6, v > 0 ? LIGHT : TAIL, c("bg"), 1.5); } }
+    P.text(v > 0 ? "headlights" : v < 0 ? "tail lights" : "no car", m, y + 81, t); P.text(v > 0 ? "UP" : v < 0 ? "DOWN" : "FLAT", m, y + 99, { ...t, bold: true, size: 16 });
+  }
+  const fade = (u) => clamp(Math.min(u, 1 - u) / 0.08); /* the car appears and leaves at the ends */
+  /* the strip as a road; dep(u): depolarized at u (0..1) */
+  function road(P, x, y, w, dep, o = {}) {
+    const { c } = P, h = o.h || 30, n = 2 * Math.floor(w / 44);
+    P.rect(x, y, w, h, c("panel"));
+    for (let i = 0; i < 160; i++) if (dep((i + 0.5) / 160)) P.rect(x + (i / 160) * w, y, w / 160 + 0.6, h, c("c-depol"));
+    P.rect(x, y, w, h, null, c("ink"), 3, 2);
+    for (let i = 0; i < n; i++) { const u = (i + 0.5) / n, d = dep(u); P.text(d ? "−" : "+", x + u * w, y + h / 2 + 0.5, { align: "center", base: "middle", bold: true, size: 18, halo: false, color: d ? c("bg") : c("ink") }); }
+    for (const q of [x, x + w]) P.rect(q - 15, y + h + 2, 30, 9, c("c-signal"), null, 3);
+    eye(P, x + w + 24, y - 16, [-1, 0]);
+  }
+
   /* outside charge: negative where the strip is depolarized; a, b = fronts (0..1) */
-  const near = (x, a, b, back) => { const w = 0.07, g = (u) => 1 / (1 + Math.exp(-u / w)); return back ? g(a - x) * g(b - x) : g(a - x) * (1 - g(b - x)); };
-  const EL = [0.2, 0.8];
-  const wv = (a, b, back) => near(EL[0], a, b, back) - near(EL[1], a, b, back);
-  const FR = [[(p) => lerp(-0.4, 0.5, p), () => -0.6], [(p) => lerp(0.5, 1.5, p), () => -0.6], [() => 1.5, (p) => lerp(-0.6, 0.5, p)], [() => 1.5, (p) => lerp(0.5, 1.5, p)], [() => 1.5, (p) => lerp(1.6, -0.6, p)]];
+  const near = (x, a, b) => { const g = (u) => 1 / (1 + Math.exp(-u / 0.06)); return g(a - x) * (1 - g(b - x)); };
+  const wv = (a, b) => near(0.14, a, b) - near(0.86, a, b);
+  const FR = [[() => -0.5, () => -0.5], [(p) => lerp(-0.5, 0.5, p), () => -0.5], [(p) => lerp(0.5, 1.5, p), () => -0.5], [() => 1.5, (p) => lerp(-0.5, 0.5, p)], [() => 1.5, (p) => lerp(0.5, 1.5, p)]];
   Bio.stepper("e-wave", {
-    height: 370,
+    height: 408,
     steps: [
-      { t: "depolarization on its way", ms: 2000, c: "Depolarized muscle is negative on the outside. The + electrode still lies on positive muscle, so the voltage is positive: the curve goes up." },
-      { t: "all depolarized", ms: 1800, c: "The outside is negative everywhere. There is no difference between the electrodes, so the curve is back at zero." },
-      { t: "repolarization, same direction", ms: 2000, c: "The left side recovers first and is positive again. Now the + electrode is on the negative part, so the curve goes down." },
-      { t: "all repolarized", ms: 1800, c: "Everything is positive outside again. No difference, no voltage. One strip gives one wave up and one wave down." },
-      { t: "in the real ventricles: the way back", ms: 2600, c: "In the ventricles, the cells that depolarized last recover first, so repolarization runs backwards. The wave points up again. This is why the T wave is normally positive." },
+      { t: "at rest", ms: 900, c: "All of the muscle is + on the outside. There is no − part, so there is no arrow and no car. The line is flat." },
+      { t: "depolarization drives forward (picture A)", ms: 2600, c: "The wave leaves − behind it, and + is still in front. So the car faces the way it moves. It comes toward your eye and you see the headlights: the curve goes up." },
+      { t: "all depolarized (picture B)", ms: 2200, c: "The car drives off the road. Then the outside is − everywhere. No difference, no car: the line is flat again." },
+      { t: "repolarization drives in reverse (picture C)", ms: 2600, c: "Now the wave leaves + behind it, and − is still in front. So the car faces backwards. It also comes toward your eye, but you see the tail lights: the curve goes down." },
+      { t: "all at rest again (picture D)", ms: 2200, c: "The car drives off. Then the outside is + everywhere: no car, flat line. One strip gave one wave up and one wave down." },
     ],
     draw(P, k, p) {
-      const { c, W } = P, a = FR[k][0](p), b = FR[k][1](p), back = k === 4, x0 = 20, w = W - 40, y = 104, h = 52, n = P.small ? 13 : 22;
-      const X = (u) => x0 + u * w, dep = (u) => (back ? u < a && u < b : u < a && u > b);
-      P.rect(x0, y, w, h, c("panel"), c("ink"), 14, 2);
-      for (let i = 0; i < 120; i++) { const u = (i + 0.5) / 120; if (dep(u)) P.rect(X(i / 120) + (i === 0 ? 3 : 0), y + 3, w / 120 + 0.6 - (i === 119 ? 3 : 0), h - 6, c("c-depol")); }
-      for (let i = 0; i < n; i++) { const u = (i + 0.5) / n, d = dep(u); P.text(d ? "−" : "+", X(u), y - 7, { align: "center", bold: true, size: 17, color: d ? c("c-depol") : c("ink-2") }); }
-      const front = k < 2 ? a : b, moving = front > 0.03 && front < 0.97 && p < 1 || (k === 0 || k === 2); if (moving) { const d = back ? -1 : 1; P.arrow(X(front) - d * 24, y + h / 2, X(front) + d * 24, y + h / 2, c("ink"), 4, 12); }
-      EL.forEach((e, i) => { P.rect(X(e) - 17, y - 42, 34, 16, c("c-signal"), null, 3); P.path([[X(e), y - 42], [X(e), 30], [X(e) + (i ? -1 : 1) * (w * 0.3 - 26), 30]], c("c-signal"), 2.2); P.text(i ? "+" : "−", X(e) + (i ? 26 : -26), y - 29, { align: "center", bold: true, size: 20 }); });
-      const V = wv(a, b, back); P.rect(W / 2 - 34, 12, 68, 36, c("bg"), c("ink"), 8, 2); P.text(V > 0.06 ? "+" : V < -0.06 ? "−" : "0", W / 2, 31, { align: "center", base: "middle", bold: true, size: 22, halo: false });
-      P.text(k < 2 ? "colored: depolarized, negative outside" : k === 3 || (back && p === 1) ? "no color: all at rest again" : "colored: still depolarized", W / 2, y + h + 20, { align: "center", size: 14, color: c("ink-2") });
-      /* the recording: steps 1 to 4 on the left, step 5 shown in place of the second wave */
-      const bx = { x: 20, y: 212, w: w, h: 110 }, Y = (v) => bx.y + bx.h / 2 - v * 46, cols = 4, seq = back ? [0, 1, 4] : [0, 1, 2, 3], width = (i) => (back && i === 2 ? 2 : 1);
-      P.line(bx.x, Y(0), bx.x + bx.w, Y(0), c("line"), 1.5); P.text("Recorded voltage", 20, 206, { bold: true });
-      let acc = 0; const pts = []; for (let i = 0; i < seq.length; i++) { const m = seq[i]; if (m > k) break; const z = m === k ? p : 1; for (let q = 0; q <= 1.0001; q += 0.02) { if (q > z + 1e-6) break; pts.push([bx.x + ((acc + q * width(i)) / cols) * bx.w, Y(wv(FR[m][0](q), FR[m][1](q), m === 4))]); } acc += width(i); }
-      P.path(pts, c("c-signal"), 3); const e = pts.at(-1); if (e) P.dot(e[0], e[1], 5.5, c("c-signal"), c("bg"), 2);
-      P.text("depolarization", bx.x + bx.w * 0.25, 346, { align: "center", size: 14, bold: k < 2 }); if (k > 1) P.text(P.small ? "repolarization" : back ? "repolarization, backwards" : "repolarization, same direction", bx.x + bx.w * 0.75, 346, { align: "center", size: 14, bold: true });
+      const { c, W } = P, a = FR[k][0](p), b = FR[k][1](p), sm = P.small, x = 24, w = W - 24 - 60, y = 158, rep = k > 2, u = rep ? b : a, on = k ? fade(u) : 0, V = wv(a, b);
+      road(P, x, y, w, (q) => q < a && q > b); car(P, x + u * w, y - 1, [rep ? -1 : 1, 0], 1, on);
+      if (on > 0) P.alpha(on, () => { const m = clamp(x + u * w, 74, W - 198); P.arrow(m - 34, y - 52, m + 34, y - 52, c("ink"), 3, 11); P.text(rep ? "drives in reverse" : "drives forward", m, y - 62, { align: "center", bold: true }); });
+      sees(P, W - 130, 4, 118, on > 0.5 ? (rep ? -1 : 1) : 0);
+      P.text("+ outside: at rest", 12, 20, { size: 14 }); P.text("− outside: depolarized", 12, 40, { size: 14, bold: true, color: c("c-depol") });
+      P.text("− electrode", 8, y + 60, { bold: true }); P.text(sm ? "+ electrode" : "+ electrode: your eye", W - 8, y + 60, { align: "right", bold: true });
+      const g = { x: 24, w: W - 48, y: 246, h: 120 }, Y = (v) => g.y + g.h / 2 - v * 50, r = []; P.line(g.x, Y(0), g.x + g.w, Y(0), c("line"), 1.5); P.text("ECG", g.x, g.y + 12, { bold: true, color: c("c-signal") });
+      for (let m = 0; m <= k; m++) for (let q = 0; q <= 50; q++) if (m < k || q / 50 <= p) r.push([g.x + ((m + q / 50) / 5) * g.w, Y(wv(FR[m][0](q / 50), FR[m][1](q / 50)))]);
+      P.path(r, c("c-signal"), 3.5); if (r.length) P.dot(...r.at(-1), 6.5, c("c-signal"), c("bg"), 2);
+      if (k > 0) P.text("depolarization", g.x + g.w * 0.4, 390, { align: "center", size: 14, bold: k < 3 }); if (k > 2) P.text("repolarization", g.x + g.w * 0.8, 390, { align: "center", size: 14, bold: true });
+    },
+  });
+
+  /* ---------- 6. the same car in the heart ---------- */
+  const DX = [0.473, 0.881], bump = (t, m, s) => Math.exp(-0.5 * ((t - m) / s) ** 2), beat = (t) => 0.2 * bump(t, -0.145, 0.021) + bump(t, 0, 0.011) + 0.33 * bump(t, 0.225, 0.034);
+  const TM = [[-0.25, -0.145], [-0.145, -0.035], [-0.035, 0], [0, 0.12], [0.12, 0.225], [0.225, 0.36]];
+  /* the part of the heart behind a straight front that lies s units along the axis */
+  const behind = (s) => (ctx) => { const X = DX[0] * s, Y = DX[1] * s, n = [-DX[1] * 300, DX[0] * 300], z = [DX[0] * 300, DX[1] * 300]; ctx.moveTo(X + n[0], Y + n[1]); ctx.lineTo(X - n[0], Y - n[1]); ctx.lineTo(X - n[0] - z[0], Y - n[1] - z[1]); ctx.lineTo(X + n[0] - z[0], Y + n[1] - z[1]); };
+  Bio.stepper("e-car", {
+    height: (W) => (W < 620 ? 530 : 325),
+    steps: [
+      { t: "P wave", ms: 2400, c: "The atria depolarize, so the car drives forward, toward your eye. Headlights: up. The atria are small, so the car and the wave are small." },
+      { t: "flat line after P", ms: 1800, c: "The car drives off. Then the atria are completely depolarized: no car, flat line." },
+      { t: "QRS complex", ms: 2600, c: "The ventricles depolarize. A big car drives forward, toward your eye. Headlights: a big wave up. The atria recover at the same time, but the big wave hides it." },
+      { t: "ST segment", ms: 2000, c: "The car drives off. Then the ventricles are completely depolarized: no car, flat line." },
+      { t: "T wave", ms: 2800, c: "The ventricles repolarize, beginning at the apex, the tip of the heart. The car drives in reverse, away from your eye. You still see the headlights: up again." },
+      { t: "back to rest", ms: 1800, c: "The car drives off. Then all of the muscle is at rest: no car, flat line, until the next P wave." },
+    ],
+    draw(P, k, p) {
+      const { c, W } = P, small = W < 620, z = k === 3 ? (p < 0.5 ? p * 0.5 : lerp(0.25, 1, (p - 0.5) * 2)) : p, t = lerp(TM[k][0], TM[k][1], z), s = small ? 1.85 : 2.1, x = small ? 12 : 26, y = small ? -4 : 0;
+      const uP = (t + 0.2) / 0.11, uQ = (t + 0.028) / 0.056, uT = (t - 0.135) / 0.18, sP = lerp(26, 94, uP), sQ = lerp(50, 130, uQ), sT = lerp(130, 50, uT), dep = c("c-depol");
+      const at = Bio.heart(P, x, y, s, { noVessels: true, noValves: true, sweep: [[["raW", "laW"], behind(sP), dep, 1 - part(uQ, 0.2, 1)], [["muscle"], behind(uT > 0 ? sT : sQ), dep, 1]] });
+      const pos = (C, q) => { const d = q - C[0] * DX[0] - C[1] * DX[1]; return at(C[0] + DX[0] * d, C[1] + DX[1] * d); };
+      const run = k < 2 ? [uP, pos([50, 42], sP), 0.66, 1] : k < 4 ? [uQ, pos([52, 78], sQ), 1, 1] : [uT, pos([52, 78], sT), 1, -1], on = fade(run[0]), [cx, cy] = run[1];
+      /* shift the car so that its middle, not its wheels, lies on the front */
+      const q = run[2] * 18, ox = cx - DX[1] * q, oy = cy + DX[0] * q; car(P, ox, oy, DX, run[2], on);
+      if (on > 0) P.alpha(on, () => { const d = run[3], o = 34 * run[2] + 10, L = 26, ax = cx + DX[1] * o, ay = cy - DX[0] * o; P.line(ax - DX[0] * L, ay - DX[1] * L, ax + DX[0] * L, ay + DX[1] * L, c("bg"), 8); P.arrow(ax - d * DX[0] * L, ay - d * DX[1] * L, ax + d * DX[0] * L, ay + d * DX[1] * L, c("ink"), 3.5, 12); });
+      const [mx, my] = at(4, 6), [ex, ey] = at(79, 128); P.rect(mx - 15, my + 2, 30, 9, c("c-signal"), null, 3); P.text("− right arm", mx + 22, my + 12, { bold: true });
+      P.rect(ex - 15, ey + 15, 30, 9, c("c-signal"), null, 3); eye(P, ex, ey, [-0.5, -1]); P.text("+ left leg:\nyour eye", ex + 26, ey + 2, { bold: true });
+      sees(P, small ? W - 120 : 236, small ? 44 : 34, 116, on > 0.5 ? 1 : 0);
+      if (on > 0.5) P.text(run[3] > 0 ? "forward" : "in reverse", small ? W - 62 : 294, small ? 172 : 162, { align: "center", bold: true });
+      const lx = small ? 12 : 14, ly = ey + 6; P.rect(lx, ly - 11, 13, 13, dep, null, 3); P.text("− depolarized", lx + 18, ly, { size: 14 }); P.rect(lx, ly + 10, 13, 13, c("c-muscle"), null, 3); P.text("+ at rest", lx + 18, ly + 21, { size: 14 });
+      const g = small ? { x: 16, y: 312, w: W - 32, h: 176 } : { x: 384, y: 50, w: W - 400, h: 210 }, X = (v) => g.x + ((v + 0.25) / 0.61) * g.w, Y = (v) => g.y + g.h - 12 - (v / 1.1) * (g.h - 12);
+      P.rect(X(TM[k][0]), g.y, X(TM[k][1]) - X(TM[k][0]), g.h, c("panel-2"), null, 4);
+      const seg = (e) => Array.from({ length: 401 }, (_, i) => { const v = lerp(-0.25, e, i / 400); return [X(v), Y(beat(v))]; });
+      P.path(seg(0.36), c("line"), 2); P.path(seg(t), c("c-signal"), 3.6); P.dot(X(t), Y(beat(t)), 6.5, c("c-signal"), c("bg"), 2);
+      [["P", -0.145, 0.27, 0], ["R", 0.028, 0.93, 2], ["T", 0.225, 0.4, 4]].forEach(([n, q, v, w]) => P.text(n, X(q), Y(v), { align: "center", bold: true, size: w === k ? 21 : 16, color: w === k ? c("ink") : c("ink-2") }));
+      P.text("simplified ECG", g.x + g.w, g.y + g.h + 24, { align: "right", size: 14, color: c("ink-2") });
+    },
+  });
+
+  /* ---------- 6. the four cases ---------- */
+  Bio.figure("e-four", {
+    height: (W) => (W < 560 ? 4 * 158 : 2 * 166),
+    label: "Depolarization toward the plus electrode: headlights, up. Depolarization away from it: tail lights, down. Repolarization toward it: tail lights, down. Repolarization away from it: headlights, up.",
+    draw(P) {
+      const { c, W } = P, one = W < 560, w = one ? W : W / 2, h = one ? 158 : 166;
+      [["Depolarization toward the eye", 1, 1], ["Depolarization away from the eye", 1, -1], ["Repolarization toward the eye", -1, 1], ["Repolarization away from the eye", -1, -1]].forEach(([t, dep, dir], i) => {
+        const x = (one ? 0 : i % 2) * w + 14, y = (one ? i : i >> 1) * h, rw = w - 28 - 104, ry = y + 92, v = dep * dir, mid = x + 6 + rw / 2;
+        P.text(`${i + 1}. ${t}`, x, y + 22, { bold: true });
+        /* the eye is always on the right; the wave comes from the left or goes to the left */
+        const left = dir > 0 ? dep > 0 : dep < 0; road(P, x + 6, ry, rw, (u) => (left ? u < 0.5 : u > 0.5), { h: 24 }); car(P, mid, ry - 1, [v, 0], 0.85);
+        P.arrow(mid - dir * 26, ry + 40, mid + dir * 26, ry + 40, c("ink"), 3, 10);
+        const gx = x + rw + 56, gy = y + 82, r = []; for (let q = 0; q <= 40; q++) r.push([gx + q * 1.2, gy - v * 30 * Math.exp(-0.5 * ((q - 20) / 6) ** 2)]); P.path(r, c("c-signal"), 3.5); P.text(v > 0 ? "UP" : "DOWN", gx + 24, gy + (v > 0 ? 24 : -14), { align: "center", bold: true, size: 16 });
+        if (one ? i : i > 1) P.line(x, y, x + w - 28, y, c("line"), 1);
+      });
+    },
+  });
+
+  /* ---------- 6. the same repolarization in two directions ---------- */
+  Bio.stepper("e-twave", {
+    height: (W) => (W < 560 ? 580 : 396),
+    steps: [
+      { t: "depolarization, the same in both", ms: 2400, c: "The left end goes first, in both roads. The car drives forward, toward your eye. Headlights: both curves go up." },
+      { t: "all depolarized", ms: 2000, c: "The car drives off. No car: both curves are flat." },
+      { t: "repolarization, from different ends", ms: 3000, c: "Top: the left end recovers first. The car backs toward your eye, you see tail lights, and the curve goes down. Bottom: the right end, the apex, recovers first. The car backs away from your eye, you see headlights, and the curve goes up." },
+      { t: "all at rest again", ms: 2200, c: "It was the same repolarization, but in the opposite direction, so the wave is opposite too. The normal T wave is the bottom one." },
+    ],
+    draw(P, k, p) {
+      const { c, W } = P, one = W < 560, H = one ? 290 : 198, w = one ? W - 84 : W * 0.5, x = 24, h = 26, rep = k > 1;
+      [["Strip: the left end recovers first", 1], ["Ventricles: the apex recovers first", -1]].forEach(([t, dir], i) => {
+        const y0 = i * H, y = y0 + 122, fr = (m, q) => (m < 2 ? [FR[m + 1][0](q), -0.5] : dir > 0 ? [1.5, FR[m + 1][1](q)] : [1 - FR[m + 1][1](q), -0.5]);
+        const [a, b] = fr(k, p), u = rep && dir > 0 ? b : a, on = fade(u), face = rep && dir > 0 ? -1 : 1, move = rep ? dir : 1;
+        if (i) P.line(12, y0 + 2, W - 12, y0 + 2, c("line"), 1);
+        P.text(t, 14, y0 + 26, { bold: true, size: 16 });
+        road(P, x, y, w, (q) => q < a && q > b, { h }); car(P, x + u * w, y - 1, [face, 0], 0.9, on);
+        if (on > 0) P.alpha(on, () => { const m = clamp(x + u * w, 60, x + w - 10); P.arrow(m - move * 30, y - 48, m + move * 30, y - 48, c("ink"), 3, 11); P.text(rep ? "in reverse" : "forward", m, y - 57, { align: "center", bold: true, size: 14 }); });
+        const end = rep && dir < 0; P.text(rep ? (end ? "apex: recovers first" : "recovers first") : "depolarizes first", end ? x + w + 14 : 10, y + h + 28, { align: end ? "right" : "left", size: 14, bold: true });
+        if (i && !rep) P.text("apex", x + w + 14, y + h + 28, { align: "right", size: 14 });
+        const g = one ? { x: 24, w: W - 48, m: y0 + 232 } : { x: x + w + 66, w: W - x - w - 84, m: y0 + 106 }, r = [], A = one ? 32 : 46;
+        P.line(g.x, g.m, g.x + g.w, g.m, c("line"), 1.5); if (!one) P.text("ECG", g.x, y0 + 60, { size: 14, bold: true, color: c("c-signal") });
+        for (let m = 0; m <= k; m++) for (let q = 0; q <= 50; q++) if (m < k || q / 50 <= p) r.push([g.x + ((m + q / 50) / 4) * g.w, g.m - A * wv(...fr(m, q / 50))]);
+        P.path(r, c("c-signal"), 3.5); if (r.length) P.dot(...r.at(-1), 6, c("c-signal"), c("bg"), 2);
+        if (rep && (k > 2 || p > 0.8)) P.text(dir > 0 ? "DOWN" : i && k > 2 ? "UP: T wave" : "UP", g.x + g.w * 0.75, g.m + (dir > 0 ? -12 : 24), { align: "center", bold: true, size: 16 });
+      });
     },
   });
 
