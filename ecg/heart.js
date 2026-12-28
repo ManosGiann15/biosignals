@@ -281,6 +281,8 @@
   });
   if (pace) Bio.slider(pace, { key: "r", label: "Pacing rate", min: 45, max: 255, step: 5, value: 70, fmt: (v) => v + " beats per minute" });
 
+  Bio.PUMP = { STAR, COP, SVr, COr }; /* pump.js draws the same curves */
+
   /* ---------- 4. the wiring ---------- */
   Bio.stepper("e-cond", {
     height: (W) => (W < 560 ? 375 : 335),

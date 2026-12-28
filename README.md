@@ -45,6 +45,7 @@ repository name works.
 | `emg/generation.js`, `recording.js`, `processing.js` | The EMG figures: sections 1–5, 6–8, 9–10 |
 | `ecg/index.html` | The ECG notes |
 | `ecg/heart.js`, `electric.js`, `recording.js` | The ECG figures: sections 1–4, 5–7, 8–10 |
+| `ecg/pump.html`, `ecg/pump.js` | "The heart as a pump, made simple": section 3 of the ECG notes in pictures |
 | `eeg/index.html` | The EEG notes |
 | `eeg/cells.js`, `recording.js`, `processing.js` | The EEG figures: sections 1–5, 6–8, 9–10 |
 | `data/emg-questions.json`, `ecg-`, `eeg-` | All questions, one file per signal |

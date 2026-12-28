@@ -55,11 +55,14 @@ ok(!missing.length, S.dir + ": slides never cited: " + missing);
 }
 
 /* ---- links: relative, and the target exists ---- */
+idsOf["ecg/pump.html"] = [...read("ecg/pump.html").matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
 for (const f of ["index.html", ...Object.keys(idsOf)]) for (const m of read(f).matchAll(/(?:href|src)="([^"]+)"/g)) {
   const u = m[1]; if (u.startsWith("data:")) continue;
   if (u.startsWith("#")) { ok((idsOf[f] || []).includes(u.slice(1)), `${f}: ${u}`); continue; }
   ok(!/^(\/|https?:)/.test(u), `${f}: not relative: ${u}`);
-  ok(fs.existsSync(path.join(root, path.dirname(f), u)), `${f}: missing ${u}`);
+  const [file, id] = u.split("#"), to = path.posix.join(path.posix.dirname(f), file);
+  ok(fs.existsSync(path.join(root, to)), `${f}: missing ${u}`);
+  if (id) ok((idsOf[to] || []).includes(id), `${f}: ${u}`);
 }
 
 /* ---- signal processing against known answers ---- */
