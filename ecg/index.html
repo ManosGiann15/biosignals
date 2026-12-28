@@ -402,14 +402,20 @@
 <!-- ============ 8 ============ -->
 <section class="topic" id="s8">
 <h2>8. Leads</h2>
+<p>Are the leads confusing? Start with <a href="leads.html">the leads, made simple</a>. It shows, one step at a time, where you look from in each lead and why the wave changes.</p>
 <h3 id="s8-lead">Electrode or lead? <span class="ref">slides 39, 62</span></h3>
 <p>This is the most common mistake, so start here. An <dfn>electrode</dfn> is a thing: a conductive pad on the skin. A <dfn>lead</dfn> is a view: a curve that is calculated from several electrodes. With 10 electrodes you get 12 leads.</p>
 <p>Four electrodes go on the limbs: RA (right arm), LA (left arm), LL (left leg) and RL (right leg). The first three are used for the leads.</p>
 
+<h3 id="s8-why">Why does the same beat look different? <span class="ref">slides 37, 51, 55, 61</span></h3>
+<p>The heart beats only once, but each lead looks at it from another place. Take the <a href="#s6-wave">car from section 6</a>, now seen from above. The car does not move. Only your eye, the + electrode, walks around it.</p>
+<div class="fig" id="l-walk"><p class="fig-title">Same car, five places to stand</p><p class="fig-note">Simplified and simulated. Yellow half: you see the front. Red half: you see the back. The car is only a memory trick; it is not on the slides.</p></div>
+<p><b>In one sentence:</b> from the front it is up, from the side it is flat, from behind it is down.</p>
+
 <h3 id="s8-bip">Bipolar limb leads: I, II, III <span class="ref">slides 48–51</span></h3>
 <p><dfn>Bipolar</dfn> means "with two poles": one limb is the + pole and one limb is the − pole. The lead is the difference between them.</p>
 <div class="table"><table class="stack">
-<thead><tr><th>Lead</th><th>Formula</th><th>Looks from − to +</th></tr></thead>
+<thead><tr><th>Lead</th><th>Formula</th><th>Arrow from − to +</th></tr></thead>
 <tbody>
 <tr><th scope="row">I</th><td data-l="Formula">V<sub>LA</sub> − V<sub>RA</sub></td><td data-l="Direction">Right arm to left arm</td></tr>
 <tr><th scope="row">II</th><td data-l="Formula">V<sub>LL</sub> − V<sub>RA</sub></td><td data-l="Direction">Right arm to left leg</td></tr>
@@ -433,7 +439,7 @@
 <p>The chest electrode is the + pole. But what is the − pole? It should be neutral. The trick is to connect RA, LA and LL through three equal resistors of 5 kΩ. The common point is the average of the three limbs. It is the <dfn>Wilson central terminal</dfn>, also called the <dfn>indifferent electrode</dfn>.</p>
 <div class="exam"><b>Say this in the exam</b><p>In the chest leads the positive electrode lies on the anterior chest over the heart. The negative one is the Wilson central terminal, formed by connecting a 5 kΩ resistance to each limb electrode. It represents the average of the limb potentials: V<sub>Wilson</sub> = 1/3 × (V<sub>RA</sub> + V<sub>LA</sub> + V<sub>LL</sub>). Each chest lead records mainly the cardiac muscle immediately beneath the electrode. <span class="ref">slide 53</span></p></div>
 <div class="fig" id="e-chest"><p class="fig-title">Six places on the chest, six curves</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Positions after slide 54, simplified. The curves are simulated with the wave sizes of slide 55. The large left ventricle dominates all of them.</p></div>
-<p>What to remember: from V1 to V6 the QRS turns from mostly <b>down</b> to mostly <b>up</b>. <span class="ref">slide 55</span></p>
+<p>What to remember: from V1 to V6 the QRS turns from mostly <b>down</b> to mostly <b>up</b>. <span class="ref">slide 55</span> To see why, look at the <a href="leads.html#chest">six eyes around the chest</a>.</p>
 
 <h3 id="s8-aug">Augmented unipolar limb leads: aVR, aVL, aVF <span class="ref">slides 56–61</span></h3>
 <p>You can use the Wilson terminal for the limbs too: one limb against the average of all three. This is a <dfn>unipolar</dfn> lead, because only one real pole explores. But the signal is small, since the limb is also part of the average it is compared with.</p>
@@ -442,6 +448,8 @@
 <div class="fig" id="e-limb"><p class="fig-title">Try it: three voltages, six leads</p><div class="fig-ctl"></div><p class="fig-note">Computed with the formulas of slides 49, 53 and 60. It starts with the numbers of slide 50.</p></div>
 <div class="beyond"><b>Beyond the slides: where the 3/2 comes from</b><p>aVR is the right arm minus the mean of the other two: V<sub>RA</sub> − (V<sub>LA</sub> + V<sub>LL</sub>)/2. The sum of all three is 3 V<sub>W</sub>, so V<sub>LA</sub> + V<sub>LL</sub> = 3 V<sub>W</sub> − V<sub>RA</sub>. Put this in and you get 3/2 (V<sub>RA</sub> − V<sub>W</sub>).</p></div>
 <p>aVR is normally upside down, because the heart's field points away from the right arm. aVL and aVF point up. <span class="ref">slides 59, 61</span></p>
+<p>Now all six limb leads together. The heart is in the middle of a clock, and each eye has its own hour. Turn the car and watch what each eye sees:</p>
+<div class="fig" id="l-clock"><p class="fig-title">Turn the car, and all six curves change</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simulated. The hours follow from the arrows on slides 49 and 60; the clock itself is not on the slides.</p></div>
 <div class="watch"><b>Watch out</b>
 <p>Slides 57 and 58 are titled "Difference between bipolar and augmented unipolar limb leads". But the drawing on slide 57 is not bipolar. It shows an electrode on the chest against <b>all three</b> limbs, which is a Wilson lead. Slide 58 shows Goldberger's change: the right arm against only the <b>two</b> other limbs. A bipolar lead uses one limb against one limb (slide 48).</p>
 <p>The title of slide 61 says "Normal EEG". It should be ECG.</p></div>
@@ -623,6 +631,7 @@
 <script src="heart.js"></script>
 <script src="electric.js"></script>
 <script src="recording.js"></script>
+<script src="leads.js"></script>
 <script>
   (function () {
     let scores = {};

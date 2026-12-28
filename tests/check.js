@@ -55,7 +55,7 @@ ok(!missing.length, S.dir + ": slides never cited: " + missing);
 }
 
 /* ---- links: relative, and the target exists ---- */
-idsOf["ecg/pump.html"] = [...read("ecg/pump.html").matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+for (const f of ["ecg/pump.html", "ecg/leads.html"]) idsOf[f] = [...read(f).matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
 for (const f of ["index.html", ...Object.keys(idsOf)]) for (const m of read(f).matchAll(/(?:href|src)="([^"]+)"/g)) {
   const u = m[1]; if (u.startsWith("data:")) continue;
   if (u.startsWith("#")) { ok((idsOf[f] || []).includes(u.slice(1)), `${f}: ${u}`); continue; }
