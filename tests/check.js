@@ -10,6 +10,7 @@ const ok = (c, m) => { if (!c) { bad++; console.log("FAIL " + m); } };
 const SIGNALS = [
   { dir: "emg", slides: 50, empty: [3, 14, 36, 44] },
   { dir: "ecg", slides: 86, empty: [3, 38] },
+  { dir: "eeg", slides: 55, empty: [2, 13, 34] },
 ];
 const idsOf = {};
 for (const S of SIGNALS) {
@@ -77,5 +78,14 @@ near(L.I, 0.5, 1e-9, "lead I"); near(L.II, 1.2, 1e-9, "lead II"); near(L.III, 0.
 for (const a of [-60, 10, 77]) near(D.leadValue("I", 1, a) + D.leadValue("III", 1, a), D.leadValue("II", 1, a), 1e-9, "Einthoven's law at " + a);
 near(D.p2p(D.ecg(2000, 1, [0.5])), 1, 0.03, "ECG model: R to S in mV");
 near(D.rms(D.notch(sine(50, 8000), 50, fs_).slice(2000, 6000)), 0, 0.01, "notch removes 50 Hz"); near(D.rms(D.notch(sine(10, 8000), 50, fs_)), Math.SQRT1_2, 0.01, "notch keeps 10 Hz");
+near(D.membrane(0), -85, 0.1, "membrane circuit at rest (EEG slide 10)"); near(D.membrane(1), 60, 0.1, "membrane circuit, sodium open");
+near(D.rms(D.eeg(256, 4, 1, { alpha: 7 })), 7, 1e-9, "EEG model: size"); near(D.meanFreq(D.psd(D.eeg(256, 16, 1, { alpha: 7 }), 256)), 10, 1.5, "EEG model: alpha is near 10 Hz");
+near(D.line([3, 5, 7, 9]).b, 2, 1e-9, "least-squares slope"); near(D.rms(D.detrend([3, 5, 7, 9])), 0, 1e-9, "detrend removes a line");
+{ /* ICA must find three known independent sources again */
+  const n = 768, t = Array.from({ length: n }, (_, i) => i / 128), bell = (x, c, w) => Math.exp(-0.5 * ((x - c) / w) ** 2);
+  const S = [t.map((x) => Math.sin(2 * Math.PI * 10 * x) * bell(x, 3, 0.6)), t.map((x) => bell(x, 1, 0.09) + bell(x, 4.5, 0.09)), t.map((x) => bell((x + 0.2) % 0.8, 0.4, 0.016))];
+  const r = D.ica([[1, 3, 0.4], [2, 1, 0.5], [3, 0.4, 0.4]].map((m) => t.map((_, i) => m.reduce((a, q, j) => a + q * S[j][i], 0))));
+  S.forEach((s, j) => near(Math.max(...r.S.map((q) => Math.abs(D.corr(s, q)))), 1, 0.05, "ICA source " + (j + 1)));
+}
 console.log(bad ? bad + " problem(s)" : "All content checks passed");
 process.exitCode = bad ? 1 : 0;

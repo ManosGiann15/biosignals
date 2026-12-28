@@ -250,6 +250,60 @@
     return biquad(biquad(x, b, a).reverse(), b, a).reverse();
   };
 
+  /* ---- brain model ---- */
+  /* Simulated EEG in microvolts: noise limited to each band, then scaled to the RMS
+     size asked for. amp: {delta, theta, alpha, beta} */
+  D.BANDS = { delta: [1, 4], theta: [4, 8], alpha: [8, 12], beta: [12, 25] };
+  D.eeg = function (fs, dur, seed, amp = { delta: 5, theta: 4, alpha: 7, beta: 3 }) {
+    const n = Math.round(fs * dur), pad = fs, y = new Array(n).fill(0);
+    Object.keys(amp).forEach((k, j) => {
+      if (!amp[k]) return;
+      const r = D.rng(seed * 31 + j), x = D.bandpass(Array.from({ length: n + 2 * pad }, () => r.normal()), ...D.BANDS[k], fs).slice(pad, pad + n), g = amp[k] / D.rms(x);
+      for (let i = 0; i < n; i++) y[i] += g * x[i];
+    });
+    return y;
+  };
+  /* voltage inside a cell (mV) from the circuit on EEG slide 10; na: open share of the sodium channels */
+  D.membrane = function (na) {
+    const g = [[1 / 1000, 0], [1 / 47, -89], [1 / 25, -85], [na / 1.1, 70]];
+    return g.reduce((a, [c, e]) => a + c * e, 0) / g.reduce((a, [c]) => a + c, 0);
+  };
+  /* least-squares straight line: y = a + b * i */
+  D.line = function (y) {
+    const n = y.length, mx = (n - 1) / 2, my = D.mean(y);
+    let sxy = 0, sxx = 0;
+    for (let i = 0; i < n; i++) { sxy += (i - mx) * (y[i] - my); sxx += (i - mx) ** 2; }
+    const b = sxy / sxx; return { a: my - b * mx, b };
+  };
+  D.detrend = (y) => { const l = D.line(y); return y.map((v, i) => v - l.a - l.b * i); };
+  /* the same for every sample: subtract the mean of all channels */
+  D.averageReference = (X) => { const m = X[0].map((_, i) => X.reduce((s, x) => s + x[i], 0) / X.length); return X.map((x) => x.map((v, i) => v - m[i])); };
+
+  /* independent component analysis (FastICA, one component at a time).
+     X: channels. Returns the components S, scaled to RMS 1, and the mixing matrix A: X = A S */
+  D.ica = function (X, seed = 1) {
+    const m = X.length, n = X[0].length, r = D.rng(seed), Xc = X.map((x) => { const k = D.mean(x); return x.map((v) => v - k); });
+    const dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), unit = (v) => { const l = Math.sqrt(dot(v, v)); return v.map((q) => q / l); };
+    /* whitening by Gram-Schmidt: uncorrelated channels of RMS 1 */
+    const Z = [];
+    for (const x of Xc) { let z = x.slice(); for (const q of Z) { const c = dot(z, q) / n; z = z.map((v, i) => v - c * q[i]); } const s = D.rms(z); Z.push(z.map((v) => v / s)); }
+    const W = [];
+    for (let k = 0; k < m; k++) {
+      let w = unit(Array.from({ length: m }, () => r.normal()));
+      for (let it = 0; it < 200; it++) {
+        const nw = new Array(m).fill(0); let gd = 0;
+        for (let i = 0; i < n; i++) { let u = 0; for (let j = 0; j < m; j++) u += w[j] * Z[j][i]; const t = Math.tanh(u); gd += 1 - t * t; for (let j = 0; j < m; j++) nw[j] += Z[j][i] * t; }
+        let v = nw.map((q, j) => q / n - (gd / n) * w[j]);
+        for (const q of W) { const c = dot(v, q); v = v.map((a, j) => a - c * q[j]); }
+        v = unit(v); const same = Math.abs(dot(v, w)); w = v; if (same > 1 - 1e-9) break;
+      }
+      W.push(w);
+    }
+    const S = W.map((w) => Z[0].map((_, i) => w.reduce((s, q, j) => s + q * Z[j][i], 0)));
+    return { S, A: Xc.map((x) => S.map((s) => dot(x, s) / n)) };
+  };
+  D.corr = function (a, b) { const ma = D.mean(a), mb = D.mean(b); let ab = 0, aa = 0, bb = 0; a.forEach((v, i) => { ab += (v - ma) * (b[i] - mb); aa += (v - ma) ** 2; bb += (b[i] - mb) ** 2; }); return ab / Math.sqrt(aa * bb); };
+
   g.DSP = D;
   if (typeof module !== "undefined") module.exports = D;
 })(typeof window !== "undefined" ? window : globalThis);

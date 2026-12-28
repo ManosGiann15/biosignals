@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EEG: study notes</title>
+<meta name="description" content="Study notes, animations and tests for the EEG lecture.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/core.js"></script>
+</head>
+<body>
+<a class="skip" href="#s1">Skip to the notes</a>
+<div class="layout">
+<nav class="side" aria-label="Sections">
+  <button class="toc-toggle" type="button" aria-expanded="false"><span class="now">Sections</span><span>Sections</span></button>
+  <div class="side-in">
+    <a class="home" href="../index.html">All signals</a>
+    <div class="toc">
+      <p class="toc-group">The basics</p>
+      <ol>
+        <li><a href="#s1"><span class="tick"></span><span class="name">1. The big picture</span><span class="pct"></span></a></li>
+        <li><a href="#s2"><span class="tick"></span><span class="name">2. Membrane and action potential</span><span class="pct"></span></a></li>
+      </ol>
+      <p class="toc-group">The brain makes the signal</p>
+      <ol>
+        <li><a href="#s3"><span class="tick"></span><span class="name">3. The brain</span><span class="pct"></span></a></li>
+        <li><a href="#s4"><span class="tick"></span><span class="name">4. Neurons and synapses</span><span class="pct"></span></a></li>
+        <li><a href="#s5"><span class="tick"></span><span class="name">5. Where the EEG comes from</span><span class="pct"></span></a></li>
+      </ol>
+      <p class="toc-group">Recording it</p>
+      <ol>
+        <li><a href="#s6"><span class="tick"></span><span class="name">6. Electrodes and 10/20</span><span class="pct"></span></a></li>
+        <li><a href="#s7"><span class="tick"></span><span class="name">7. Amplifier and montages</span><span class="pct"></span></a></li>
+        <li><a href="#s8"><span class="tick"></span><span class="name">8. Noise</span><span class="pct"></span></a></li>
+      </ol>
+      <p class="toc-group">Processing it</p>
+      <ol>
+        <li><a href="#s9"><span class="tick"></span><span class="name">9. Pre-processing</span><span class="pct"></span></a></li>
+        <li><a href="#s10"><span class="tick"></span><span class="name">10. ICA and features</span><span class="pct"></span></a></li>
+      </ol>
+      <p class="toc-group">Before the exam</p>
+      <ol>
+        <li><a href="#s11"><span class="tick"></span><span class="name">11. One-page summary</span><span class="pct"></span></a></li>
+        <li><a href="#exam"><span class="tick"></span><span class="name">Final exam</span><span class="pct"></span></a></li>
+        <li><a href="#progress"><span></span><span class="name">My progress</span><span></span></a></li>
+      </ol>
+    </div>
+    <div class="side-tools"><button type="button" data-act="theme">Dark mode</button></div>
+  </div>
+</nav>
+
+<main>
+<header>
+  <h1>Electroencephalography (EEG)</h1>
+  <p class="lead">Notes for the EEG lecture, 55 slides. Read a section, play its figures, then take its test. The section gets its tick when the test is finished.</p>
+  <p>Three kinds of box appear in these notes:</p>
+  <div class="exam"><b>Say this in the exam</b><p>The wording to learn. It follows the slides.</p></div>
+  <div class="beyond"><b>Beyond the slides</b><p>Extra background that helps you understand. The tests never ask about it.</p></div>
+  <div class="watch"><b>Watch out</b><p>A place where a slide is wrong, unclear or contradicts another slide.</p></div>
+  <p>Colors always mean the same thing:
+    <span class="c c-nerve">neuron</span>, <span class="c c-na">sodium</span>, <span class="c c-k">potassium</span>, <span class="c c-ach">neurotransmitter</span>, <span class="c c-exc">excitatory</span>, <span class="c c-inh">inhibitory</span>, <span class="c c-signal">EEG signal</span>, <span class="c c-noise">noise</span>.</p>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="topic" id="s1">
+<h2>1. The big picture</h2>
+<p><dfn>Electroencephalography</dfn> comes from Greek: <i>electro</i> (electricity), <i>encephalo</i> (brain), <i>graphy</i> (writing). The method is electroencephalography. The recording is the <dfn>electroencephalogram</dfn>. Both are shortened to EEG. <span class="ref">slides 1, 14</span></p>
+
+<h3 id="s1-eeg">What the EEG is <span class="ref">slide 14</span></h3>
+<p>Brain cells talk to each other with electrical signals. The EEG listens to them from outside. It shows patterns of brain waves and helps to find problems of brain activity.</p>
+<div class="fig" id="g-chain"><p class="fig-title">From a neuron to the screen</p><p class="fig-note">Simplified and not to scale. The factor 100,000 is from slide 32.</p></div>
+<p>There are two ways to measure:</p>
+<ul>
+  <li><dfn>Invasive</dfn>: electrodes directly in the brain. This needs surgery.</li>
+  <li><dfn>Non-invasive</dfn>: electrodes on the skin of the head, the <dfn>scalp</dfn>. This is the usual EEG.</li>
+</ul>
+<div class="exam"><b>Say this in the exam</b><p>The EEG records the electrical activity of the brain. Signals are transmitted between neurons as potential differences. This activity spreads through the anatomical layers (meninges, skull, skin, hair). It can be measured invasively, with electrodes directly in the brain, or with electrodes on the scalp. <span class="ref">slide 14</span></p></div>
+
+<h3 id="s1-bio">Bioelectricity: why, where, how <span class="ref">slides 3, 5, 7</span></h3>
+<p><dfn>Bioelectricity</dfn> is the electricity that living cells make. The carriers are <dfn>ions</dfn>, atoms with a charge. Whenever ions flow, there is an electric current and an electric field. This is how cells and tissues talk to each other. <dfn>Endogenous</dfn> on the slide means: made inside the body.</p>
+<div class="table"><table class="stack">
+<tbody>
+<tr><th scope="row">Why?</th><td>To control the functions of the body</td></tr>
+<tr><th scope="row">Where?</th><td>In organs (the heart works), in nerves (signals to and from them) and in muscles (contraction)</td></tr>
+<tr><th scope="row">How?</th><td>Through electrochemical reactions in special cells</td></tr>
+</tbody></table></div>
+<div class="exam"><b>Say this in the exam</b><p>Electrophysiology is the branch of physiology that studies the electrical properties of biological cells and tissues. It measures changes of voltage or current on all scales, from a single ion channel to a whole organ such as the heart. In neuroscience it measures the electrical activity of neurons, in particular the action potential. <span class="ref">slide 3</span></p></div>
+<div class="watch"><b>Watch out</b><p>Slide 7 says "muscle contraction through electrical traction". Traction means pulling. It should be electrical <b>stimulation</b>: the electricity gives the order, the muscle does the pulling.</p></div>
+
+<h3 id="s1-hist">Galvani, Volta and the first meters <span class="ref">slides 4, 6</span></h3>
+<p>Two Italians argued about the legs of a frog.</p>
+<div class="fig" id="g-frog"><p class="fig-title">Try it: whose electricity is it?</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simplified. The meter was not part of the original experiment; it only makes the current visible here.</p></div>
+<div class="table"><table class="stack">
+<thead><tr><th>Who</th><th>Idea</th><th>Remembered for</th></tr></thead>
+<tbody>
+<tr><th scope="row">Galvani (1737–1798)</th><td data-l="Idea">"Animal electricity": an electric liquid, carried to the muscles by the nerves</td><td data-l="Known for">Discovering bioelectricity</td></tr>
+<tr><th scope="row">Volta (1745–1827)</th><td data-l="Idea">The leg only conducts and detects. The current comes from two different metals</td><td data-l="Known for">The electrochemical series (metals in order of their voltage)</td></tr>
+</tbody></table></div>
+<p>Both were partly right. Volta explained this experiment. But cells do have their own voltage, and it comes from the same kind of chemistry as in a battery.</p>
+<p>Much later, sensitive meters could measure the tiny currents of the body. The D'Arsonval <dfn>galvanometer</dfn> (a current meter, named after Galvani) could detect 10 microamperes. <span class="ref">slide 6</span></p>
+<div class="watch"><b>Watch out</b><p>Slide 6 dates the D'Arsonval galvanometer to 1880. Other sources usually give 1882. If you are asked, use the date of the slide.</p></div>
+<div class="quiz" data-test="s1"></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="topic" id="s2">
+<h2>2. Cell membrane and action potential</h2>
+<h3 id="s2-mem">The membrane <span class="ref">slides 8, 9</span></h3>
+<p>The <dfn>cell membrane</dfn> is the wall of the cell. It separates the inside from the outside. Without it there could be no voltage, because the ions would mix.</p>
+<div class="fig" id="g-mem"><p class="fig-title">How a membrane makes a voltage</p><p class="fig-note">Simplified and not to scale. Chloride and the big negative molecules inside the cell are left out.</p></div>
+<p>Words you need:</p>
+<ul>
+  <li><dfn>Phospholipid</dfn>: the building block. Its head is <dfn>hydrophilic</dfn> (likes water), its two tails are <dfn>hydrophobic</dfn> (avoid water).</li>
+  <li><dfn>Bilayer</dfn>: a double layer. The slide calls it "dimolecular layer".</li>
+  <li><dfn>Semi-permeable</dfn>: some substances can pass, others cannot. The channels and pumps decide.</li>
+</ul>
+<div class="exam"><b>Say this in the exam</b><p>The cell membrane separates the inside from the outside of the cell. It is a double layer of phospholipids with hydrophilic heads and hydrophobic tails. The layer is impermeable to most biologically active molecules, such as ions and amino acids. Proteins (channels and pumps) make it semi-permeable and determine the ion concentrations. At rest the inside is negative and the outside positive. <span class="ref">slides 8, 9</span></p></div>
+
+<h3 id="s2-circ">The membrane as an electrical circuit <span class="ref">slide 10</span></h3>
+<p>Engineers draw the membrane as a circuit. Every kind of ion gets its own path:</p>
+<ul>
+  <li>The <b>resistance R</b> says how hard it is for this ion to pass. Many open channels mean a small R.</li>
+  <li>The <b>battery E</b> is the voltage that this ion produces, because its concentration is different inside and outside.</li>
+  <li>The <b>current I</b> is the flow of this ion through the membrane.</li>
+</ul>
+<div class="fig" id="g-circ"><p class="fig-title">Try it: open the sodium channels</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Calculated with the values of slide 10. The slide gives no unit for R. Its two results, −85 mV and +60 mV, come out exactly.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>In the equivalent circuit, each ion has a resistance (how permeable the membrane is for it) and a voltage source (from its concentration difference). At rest the sodium path is open-circuited and the inside is at about −85 mV. In depolarization the sodium path is connected. Its resistance is by far the smallest, so the inside becomes about +60 mV. <span class="ref">slide 10</span></p></div>
+<div class="watch"><b>Watch out: words on slides 9 to 11</b><ul>
+<li>"Resting ability" means resting <b>potential</b>. "Tension" means voltage. "Chlorine (Cl)" means the chloride ion, Cl⁻. "Wine – Vout" means V<sub>in</sub> − V<sub>out</sub>.</li>
+<li>Slide 11 puts the title "Depolarization status" above the <b>resting</b> values. A cell at rest is polarized, not depolarized.</li>
+<li>Slide 10 gives −85 mV at rest, slide 11 gives −70 mV for nerve and muscle cells. Both lie in the range of slide 11, −60 to −100 mV. Learn −70 mV.</li></ul></div>
+
+<h3 id="s2-ap">The action potential <span class="ref">slides 11, 20</span></h3>
+<p>Nerve and muscle cells are <dfn>excitable</dfn>: a stimulus such as cold, light or pressure can make them react. The reaction is the <dfn>action potential</dfn>, a very fast rise and fall of the voltage.</p>
+<div class="fig" id="g-ap"><p class="fig-title">One action potential, step by step</p><p class="fig-note">Typical curve with the values shown on slide 20. The membrane next to it is simplified.</p></div>
+<ul>
+  <li><dfn>Depolarization</dfn>: the voltage goes up. Na⁺ flows in.</li>
+  <li><dfn>Repolarization</dfn>: the voltage goes down again. K⁺ flows out.</li>
+  <li><dfn>Hyperpolarization</dfn>: for a short time it is lower than at rest.</li>
+</ul>
+<div class="exam"><b>Say this in the exam</b><p>The resting potential (V<sub>in</sub> − V<sub>out</sub>) is −60 to −100 mV, about −70 mV in nerve and muscle cells. At rest the membrane is permeable to K⁺ and only minimally to Na⁺. When a stimulus reaches the threshold, Na⁺ flows in (depolarization), then K⁺ flows out (repolarization). <span class="ref">slides 11, 20</span></p></div>
+<p>The nerve potential was first measured on a squid. Its nerve fiber is about 1 mm thick, so an electrode can easily be put inside. <span class="ref">slide 11</span></p>
+
+<h3 id="s2-dur">How long does it last? <span class="ref">slide 12</span></h3>
+<div class="fig" id="g-dur"><p class="fig-title">The same clock for three kinds of cells</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Shapes drawn after the picture on slide 12. The vertical scale is about −90 to +20 mV.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>Nerve and muscle cells repolarize quickly; their action potential lasts about 1 ms. Heart muscle repolarizes slowly; its action potential lasts about 150–300 ms. <span class="ref">slide 12</span></p></div>
+<div class="watch"><b>Watch out</b><p>The text of slide 12 gives about 1 ms for nerves <b>and</b> muscle cells. In the picture, the striated muscle has a scale of 10 ms and falls more slowly than the nerve. The contrast that matters is the one with the heart: milliseconds against hundreds of milliseconds.</p></div>
+<div class="quiz" data-test="s2"></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="topic" id="s3">
+<h2>3. The brain</h2>
+<h3 id="s3-facts">Facts <span class="ref">slide 15</span></h3>
+<p>The brain is the main organ of the <dfn>central nervous system</dfn> (CNS). The spinal cord is its other part. It weighs about 1.4 kg, about 2% of the body. Like the brains of other animals with a backbone, it is divided into regions.</p>
+
+<h3 id="s3-parts">Three parts, four lobes <span class="ref">slides 15–17</span></h3>
+<div class="fig" id="g-brain"><p class="fig-title">Find the parts of the brain</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Left side of the brain, the person looks to the left. Simplified; the tasks are those of slides 16 and 17. The motor cortex belongs to the frontal lobe and the sensory cortex to the parietal lobe.</p></div>
+<div class="table"><table class="stack">
+<thead><tr><th>Part</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><th scope="row">Cerebrum with its cortex</th><td data-l="Job">Higher functions: conscious thinking and processing of the senses. The largest part. Two halves (<dfn>hemispheres</dfn>), four lobes</td></tr>
+<tr><th scope="row">Cerebellum</th><td data-l="Job">Fine movements, posture and balance. It gets information from the senses, the spinal cord and other brain areas, and uses it to control movement precisely</td></tr>
+<tr><th scope="row">Brainstem</th><td data-l="Job">Everything automatic: heartbeat, breathing, bladder. The oldest part, also called the "reptile brain". It consists of midbrain, pons and medulla oblongata</td></tr>
+</tbody></table></div>
+<p>The <dfn>cortex</dfn> (Latin for bark) is the thin outer layer of the cerebrum. For the EEG it is the most important part, as section 5 shows.</p>
+<div class="table"><table class="stack">
+<thead><tr><th>Lobe</th><th>Where</th><th>Job</th></tr></thead>
+<tbody>
+<tr><th scope="row">Frontal</th><td data-l="Where">Front</td><td data-l="Job">Thinking, planning, problem solving, emotions, behavior, personality. At its back edge: motor cortex (movement)</td></tr>
+<tr><th scope="row">Parietal</th><td data-l="Where">Top, behind the frontal lobe</td><td data-l="Job">Perception, making sense of the world, arithmetic, spelling. At its front edge: sensory cortex (sensations)</td></tr>
+<tr><th scope="row">Temporal</th><td data-l="Where">Side, near the ear</td><td data-l="Job">Memory, understanding, language</td></tr>
+<tr><th scope="row">Occipital</th><td data-l="Where">Back</td><td data-l="Job">Vision</td></tr>
+</tbody></table></div>
+<div class="exam"><b>Say this in the exam</b><p>The brain has three basic parts. The cerebellum regulates fine movements, posture and balance. The brainstem (midbrain, pons, medulla oblongata) controls automatic processes such as heartbeat and breathing. The cerebral cortex is responsible for higher functions such as conscious thinking and sensory processing; it has two hemispheres and four lobes: frontal, parietal, temporal and occipital. <span class="ref">slides 15–17</span></p></div>
+<div class="watch"><b>Watch out</b><ul>
+<li>Slide 17 calls the cerebral cortex "most of the human brain". That is the <b>cerebrum</b>. The cortex is only its outer layer.</li>
+<li>Slide 17 says the hemispheres are connected by "a mass of nerve cells". The connection is a thick bundle of nerve <b>fibers</b>, the axons.</li>
+<li>Slide 16 says "bridge". The usual name is <b>pons</b>, which is Latin for bridge.</li>
+<li>Slide 16 mentions balance twice. In the exam, connect balance with the cerebellum and automatic functions with the brainstem.</li></ul></div>
+<div class="quiz" data-test="s3"></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="topic" id="s4">
+<h2>4. Neurons and synapses</h2>
+<h3 id="s4-neuron">The neuron <span class="ref">slides 18, 19</span></h3>
+<p>A <dfn>neuron</dfn> is a nerve cell. Neurons are the basic units of the nervous system. The human brain has about 85 billion of them.</p>
+<div class="fig" id="g-neuron"><p class="fig-title">The parts of a neuron</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simplified and not to scale. A real axon is much longer and thinner.</p></div>
+<p>A group of connected neurons is a <dfn>neural circuit</dfn>. Some neurons only connect to others in the same area of the brain or spinal cord. These are the <dfn>interneurons</dfn>.</p>
+<div class="watch"><b>Watch out</b><ul>
+<li>Slide 18 says "endoneurons". The English word is <b>interneurons</b>.</li>
+<li>Slide 19 says a neuron has "one or more axons". Normally there is exactly one axon. It can split into many branches, so it reaches many synapses.</li></ul></div>
+
+<h3 id="s4-syn">The synapse <span class="ref">slides 19–21</span></h3>
+<p>A <dfn>synapse</dfn> is the place where one neuron passes a message to the next. The message is electrical, then chemical, then electrical again.</p>
+<div class="fig" id="g-syn"><p class="fig-title">How a message crosses the gap</p><p class="fig-note">Simplified and not to scale. The size of the voltage change is an example; real ones are often below 1 mV.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>Synapses act as gates between neurons. An excitatory synapse increases the likelihood that the next neuron fires. An inhibitory synapse reduces it. The presynaptic neuron releases neurotransmitters into the synaptic cleft. They cause a voltage change in the membrane of the postsynaptic neuron: the postsynaptic potential. <span class="ref">slides 19–21</span></p></div>
+<div class="watch"><b>Watch out</b><p>Slide 21 says "<b>post</b>synaptic transmission triggers the release of neurotransmitters". It is the <b>pre</b>synaptic neuron that releases them, as slide 20 says correctly. Slide 21 also calls the electric field a "postsynaptic potential". The potential is the voltage change in the membrane; the field around the cell is its result.</p></div>
+
+<h3 id="s4-sum">To fire or not to fire <span class="ref">slides 19, 20</span></h3>
+<p>A neuron has very many synapses. It adds up everything that arrives. Only if the sum reaches the threshold does it send an action potential of its own.</p>
+<div class="fig" id="g-sum"><p class="fig-title">Try it: add up the inputs</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simplified: every input counts 3 mV and all arrive together. Real inputs are smaller, so many more are needed.</p></div>
+
+<h3 id="s4-two">Two signals you must not mix up <span class="ref">slides 20, 24</span></h3>
+<div class="table"><table class="stack">
+<thead><tr><th></th><th>Action potential</th><th>Postsynaptic potential</th></tr></thead>
+<tbody>
+<tr><th scope="row">Where</th><td data-l="Action p.">Runs along the axon</td><td data-l="Postsynaptic p.">At the receiving side of a synapse</td></tr>
+<tr><th scope="row">Size</th><td data-l="Action p.">Always full size: all or nothing</td><td data-l="Postsynaptic p."><dfn>Graded</dfn>: small or larger, depending on the input</td></tr>
+<tr><th scope="row">Direction</th><td data-l="Action p.">Up, then down</td><td data-l="Postsynaptic p.">Up (excitatory) or down (inhibitory)</td></tr>
+<tr><th scope="row">Speed</th><td data-l="Action p.">Very fast, about 1 ms</td><td data-l="Postsynaptic p.">Slower, tens of ms</td></tr>
+<tr><th scope="row">Seen in the EEG?</th><td data-l="Action p.">Not directly</td><td data-l="Postsynaptic p."><b>Yes, this is what the EEG shows</b></td></tr>
+</tbody></table></div>
+<div class="exam"><b>Say this in the exam</b><p>Postsynaptic potentials are changes in the membrane potential of the postsynaptic end of a synapse. They are graded potentials and must not be confused with action potentials, although their function is to start or inhibit them. <span class="ref">slide 20</span></p></div>
+<div class="watch"><b>Watch out</b><p>Slides 20 and 24 say "action dynamics", "postsynaptic dynamics" and "axis". They mean action <b>potentials</b>, postsynaptic <b>potentials</b> and <b>axon</b>. Slide 20 also says that depolarization spreads to "adjacent cells". Along an axon it spreads to the neighboring <b>part of the same membrane</b>.</p></div>
+<div class="quiz" data-test="s4"></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="topic" id="s5">
+<h2>5. Where the EEG comes from</h2>
+<p class="lead">This is the heart of the lecture and a likely open question. Three things must come together: slow signals, the right cells, and good timing.</p>
+
+<h3 id="s5-why">Why postsynaptic potentials and not action potentials? <span class="ref">slides 20, 24</span></h3>
+<p>Imagine a stadium. If people clap once, each at a slightly different time, you hear only noise. If they hum a long note, the voices overlap and you hear it outside. Action potentials are claps. Postsynaptic potentials are long notes.</p>
+<div class="fig" id="g-time"><p class="fig-title">Try it: 300 neurons, not exactly at the same time</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Calculated with simplified shapes. Gray: five of the 300 neurons. Colored: the average of all.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>The EEG does not directly record action potentials, for two reasons. They are very short, so they practically do not add up to one electric field. And their field decreases faster with distance than the field of the postsynaptic potentials. The EEG shows the summed postsynaptic potentials of thousands of neurons. <span class="ref">slides 20, 24</span></p></div>
+
+<h3 id="s5-pyr">The right cells: pyramidal neurons <span class="ref">slides 22, 23</span></h3>
+<div class="fig" id="g-pyr"><p class="fig-title">From one pyramidal cell to the electrode</p><p class="fig-note">Simplified and not to scale. Plus and minus show the outside of the cells, as in the pictures of slides 22 and 23.</p></div>
+<p><dfn>Pyramidal neurons</dfn> have a cell body shaped like a pyramid. They are in all lobes of the cortex. They stand <dfn>perpendicular</dfn> to the surface, which means at a right angle, like trees in a forest: dendrites up, cell body down.</p>
+<p>A <dfn>dipole</dfn> is a pair of opposite poles, one negative and one positive, close together.</p>
+<div class="exam"><b>Say this in the exam</b><p>The EEG measures the synchronized activity of the pyramidal neurons of the cortex. They are oriented perpendicular to the surface, with the dendrites toward the surface and the cell body deeper. This gives an electric field with a very stable orientation, so the fields of many cells add up. <span class="ref">slides 22, 23</span></p></div>
+<div class="watch"><b>Watch out</b><ul>
+<li>Slide 23 says the cell body lies "towards the <b>gray</b> matter". The whole cell body is <b>in</b> the gray matter, because the cortex is gray matter. Away from the surface you come to the <b>white</b> matter.</li>
+<li>In the picture on slide 22 the axons at the top are labeled "from post-synaptic cells". They bring the message, so they come from <b>pre</b>synaptic cells.</li></ul></div>
+
+<h3 id="s5-sync">Direction and timing <span class="ref">slides 22–24</span></h3>
+<p>The voltage of one neuron is too small to notice. A group of about 1,000 or more neurons makes a field that is clearly stronger. But numbers alone are not enough.</p>
+<div class="fig" id="g-orient"><p class="fig-title">Try it: when do the fields add up?</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Calculated for the 72 arrows you see. In the deep structures the directions are random.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>Cells in deeper structures, such as the brainstem and the cerebellum, do not have this common orientation. Their fields spread in different directions or cancel to zero, even if hundreds of thousands of neurons are synchronized. Therefore a large population of similarly oriented cells in synchronous activity is needed for a visible EEG deflection. <span class="ref">slides 23, 24</span></p></div>
+<p>A <dfn>deflection</dfn> is a movement of the line up or down. Slide 24 says "aberration".</p>
+<div class="beyond"><b>Beyond the slides: what this means for the EEG</b><p>The EEG follows the brain from millisecond to millisecond, so its timing is excellent. But the skull blurs the fields, and thousands of cells are averaged. So it is hard to say exactly <b>where</b> in the brain a signal starts.</p></div>
+<div class="quiz" data-test="s5"></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="topic" id="s6">
+<h2>6. Electrodes and the 10/20 system</h2>
+<h3 id="s6-types">Kinds of electrodes <span class="ref">slides 25, 27, 30</span></h3>
+<p>An <dfn>electrode</dfn> is the contact between the body and the cable. An EEG uses between 10 and more than 500 of them.</p>
+<div class="table"><table class="stack">
+<thead><tr><th></th><th>Basic electrodes</th><th>Dry electrodes</th></tr></thead>
+<tbody>
+<tr><th scope="row">What they are</th><td data-l="Basic">Small metal cups of stainless steel, tin, gold, or silver coated with silver chloride</td><td data-l="Dry">Contacts that are only pressed onto the skin</td></tr>
+<tr><th scope="row">Contact</th><td data-l="Basic">Conductive paste or gel</td><td data-l="Dry">Mechanical contact only</td></tr>
+<tr><th scope="row">Good</th><td data-l="Basic">Stable contact</td><td data-l="Dry">No electrolyte (gel), no skin preparation, much smaller sensors, fits existing EEG systems</td></tr>
+<tr><th scope="row">Bad</th><td data-l="Basic">Takes time to put on</td><td data-l="Dry">Movement can break the contact; only up to 30 channels</td></tr>
+</tbody></table></div>
+<p>Often the electrodes sit in a <dfn>cap</dfn>. A cap is faster, keeps the contact, and puts the electrodes in the same places in every session. <span class="ref">slides 25, 30</span></p>
+
+<h3 id="s6-prep">Preparing the skin <span class="ref">slides 28, 29</span></h3>
+<p><dfn>Impedance</dfn> is the resistance against an alternating current. Grease and dead skin cells give a high impedance. Then the small brain signal arrives badly and noise gets in easily. So the skin is prepared:</p>
+<ol class="chain">
+  <li><span><b>Measure</b> the head with a tape and mark the places.</span></li>
+  <li><span><b>Clean</b> with isopropyl alcohol. It removes grease.</span></li>
+  <li><span><b>Rub</b> gently with abrasive paste on a cotton tip, or scratch lightly with a blunt needle. It removes dead skin cells and lowers the impedance.</span></li>
+  <li><span><b>Fill</b> the contact with conductive paste or gel.</span></li>
+  <li><span><b>Fix</b> the electrode with collodion (a medical glue) or adhesive tape (Hypafix).</span></li>
+</ol>
+<div class="exam"><b>Say this in the exam</b><p>Isopropyl alcohol removes grease. Abrasive paste removes dead skin cells and reduces the skin impedance. Poor placement leads to high impedance, electrode popping, movement artifacts and sweat sway. <span class="ref">slide 29</span></p></div>
+<p><dfn>Electrode popping</dfn> is a sudden jump of the line because one contact changes for a moment. <dfn>Sweat sway</dfn> is a slow wave caused by sweat. An <dfn>artifact</dfn> is anything in the recording that does not come from the brain.</p>
+
+<h3 id="s6-1020">The 10/20 system <span class="ref">slides 29, 30</span></h3>
+<p>Heads have different sizes. If the places were given in centimeters, they would not fit every head. So the system uses <b>percentages</b> of the distance between fixed points.</p>
+<div class="fig" id="g-1020"><p class="fig-title">Measuring the head, step by step</p><p class="fig-note">Seen from above, the nose is at the top. The head is drawn as a circle. Percentages from the picture on slide 30.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>In the international 10/20 system the electrodes are placed at 10% and 20% of the distances between four fixed points of the skull: nasion, inion, and the left and right preauricular points. The places are therefore the same for every head size and every session. <span class="ref">slides 29, 30</span></p></div>
+
+<h3 id="s6-names">Reading an electrode name <span class="ref">slides 25, 30</span></h3>
+<div class="fig" id="g-name"><p class="fig-title">Try it: what does the name say?</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Seen from above. The person's left is on your left.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>Each electrode name has a letter and a number. The letter gives the brain area under it, for example F = frontal, T = temporal. Even numbers are on the right side of the head, odd numbers on the left. <span class="ref">slide 25</span></p></div>
+<div class="watch"><b>Watch out: two naming systems</b><p>Slides 30 and 31 use T3, T4, T5 and T6. Slides 25, 49 and 54 show T7, T8, P7 and P8. They are the same places: T3 = T7, T4 = T8, T5 = P7, T6 = P8. The second set comes from the newer <b>10/10 system</b>. It has more electrodes in between, such as FC1 or CP5.</p></div>
+<div class="quiz" data-test="s6"></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="topic" id="s7">
+<h2>7. Amplifier and montages</h2>
+<h3 id="s7-amp">Amplification <span class="ref">slides 26, 32</span></h3>
+<p>An <dfn>amplifier</dfn> makes a signal bigger. EEG amplifiers usually multiply it by 10<sup>5</sup>, that is 100,000. Then 1 microvolt (µV, a millionth of a volt) becomes 0.1 V.</p>
+<p>The first stage is the <dfn>preamplifier</dfn>. It must make very little noise itself: for a signal of 1 µV only some hundreds of nanovolts. Noise added here is amplified by all later stages.</p>
+
+<h3 id="s7-diff">The differential amplifier <span class="ref">slides 26, 32</span></h3>
+<p>The body picks up hum from the power line. It is far bigger than the EEG. The trick is to measure at two places and subtract. What is the same at both places disappears.</p>
+<div class="fig" id="g-amp"><p class="fig-title">Try it: subtract the hum</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simulated signals. The left graphs are in millivolts, so the brain signal is too small to see there.</p></div>
+<p>The <dfn>common-mode rejection ratio</dfn> (CMRR) says how well an amplifier removes what both inputs have in common. EEG amplifiers reach about 120 dB. In numbers: the common part becomes a million times weaker, compared with the difference.</p>
+<div class="exam"><b>Say this in the exam</b><p>Each EEG channel is recorded with a differential amplifier. It has two inputs, each connected to an electrode. It measures the voltage difference between them and amplifies it. Signals common to both inputs are rejected (CMRR about 120 dB). The first stage is a low-noise preamplifier. The total gain is about 10<sup>5</sup>. <span class="ref">slides 26, 32</span></p></div>
+<div class="watch"><b>Watch out: the order</b><p>Slide 26 says that the signals are "digitized and sent to an amplifier". It is the other way round: <b>first amplify, then digitize</b>. A computer card cannot read a signal of some microvolts. Slide 32 also puts the A/D conversion directly before the digital processing. "Trend price time series" on slide 26 simply means: voltage drawn against time.</p></div>
+
+<h3 id="s7-mont">Three montages <span class="ref">slides 26, 31</span></h3>
+<p>A voltage is always a difference between <b>two</b> points. A <dfn>montage</dfn> is the plan that says which two points make each channel. The slide also says "recording modules".</p>
+<div class="fig" id="g-mont"><p class="fig-title">Try it: same head, same moment, three montages</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simulated signals of 19 electrodes; five of them are shown. The average uses all 19.</p></div>
+<div class="table"><table class="stack">
+<thead><tr><th>Montage</th><th>Each channel is</th><th>Remember</th></tr></thead>
+<tbody>
+<tr><th scope="row">Unipolar (common reference)</th><td data-l="Channel">Electrode minus one reference electrode, the same for all channels</td><td data-l="Remember">The most usual one. A bad reference disturbs all channels</td></tr>
+<tr><th scope="row">Bipolar</th><td data-l="Channel">Electrode minus its neighbor</td><td data-l="Remember">The effect of the reference cancels. Shows local activity. Usual in clinical work</td></tr>
+<tr><th scope="row">Average reference</th><td data-l="Channel">Electrode minus the mean of all electrodes</td><td data-l="Remember">The error is spread over all channels</td></tr>
+</tbody></table></div>
+<div class="exam"><b>Say this in the exam</b><p>Unipolar: all electrodes are measured against the same reference electrode. Bipolar: the potential difference of two nearby electrodes; it cancels the effect of the reference and is proportional to the local current between them. Average reference: the average potential of all channels is subtracted from each channel, so the recording error is averaged over all channels. <span class="ref">slide 31</span></p></div>
+
+<h3 id="s7-setup">The set-up of an experiment <span class="ref">slides 32, 33</span></h3>
+<div class="fig" id="g-setup"><p class="fig-title">The recording loop</p><p class="fig-note">Order and numbers from slide 33.</p></div>
+<p>Older systems wrote the signal directly on paper. Modern systems turn it into numbers with an <dfn>analog-to-digital converter</dfn> (A/D). Then the computer can process and show it <dfn>online</dfn> (during the recording) or <dfn>offline</dfn> (afterwards). <span class="ref">slide 32</span></p>
+<div class="quiz" data-test="s7"></div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="topic" id="s8">
+<h2>8. Noise and how to avoid it</h2>
+<h3 id="s8-four">The sources <span class="ref">slides 35–41</span></h3>
+<p>The EEG is one of the smallest signals of the body. So almost everything disturbs it. The slides list four groups:</p>
+<ol class="chain">
+  <li><span><b>Electrodes:</b> their position and condition.</span></li>
+  <li><span><b>Heart and eyes:</b> other voltages of the body.</span></li>
+  <li><span><b>Electric and magnetic fields</b> from currents nearby.</span></li>
+  <li><span><b>High-frequency (radio) fields.</b></span></li>
+</ol>
+<div class="fig" id="g-noise"><p class="fig-title">Learn to recognize the noise</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simulated signals. The sizes are examples.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>When the subject or the cables move, the electrochemical balance between electrode and skin is disturbed. This produces potential changes that look like EEG and are amplified with it. Sweat changes the balance too and shifts the baseline. <span class="ref">slide 36</span></p><p>The heart adds a sharp peak with the period of the heartbeat, about 0.8 s. It is usually small, because the heart is far from the scalp. The interference of an implanted pacemaker is very strong and cannot be removed. <span class="ref">slides 37, 40</span></p></div>
+<div class="watch"><b>Watch out</b><ul>
+<li>Slides 37 and 40 are the same slide. You did not miss anything.</li>
+<li>They speak of "interference caused <b>by</b> the EEG" with a pacemaker. It is the other way round: the <b>pacemaker</b> disturbs the EEG.</li>
+<li>Slide 36 says the false signals are amplified "along with the unwanted signals". It means the <b>wanted</b> ones.</li></ul></div>
+
+<h3 id="s8-eye">Why does the eye disturb the EEG? <span class="ref">slides 38, 39</span></h3>
+<p>The eye is a small battery. Its front, the <dfn>cornea</dfn>, is positive. Its back, the <dfn>retina</dfn>, is negative. The difference is several millivolts, about a hundred times more than the EEG.</p>
+<div class="fig" id="g-eye"><p class="fig-title">Try it: turn the eye</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simplified. The values at Fp1 are examples.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>There is a potential difference of several mV between the front (cornea, +) and the back (retina, −) of the eye. When the eyes move, this dipole changes the potentials on the scalp. Bell's phenomenon: when a person tries to close the eyes, the eye moves upward and outward. It is present in the majority of people. <span class="ref">slides 38, 39</span></p></div>
+
+<h3 id="s8-mains">Electric interference from cables <span class="ref">slide 41</span></h3>
+<p>A power cable and a person work like the two plates of a <dfn>capacitor</dfn>, a part that passes alternating current without a direct contact. So the 50 Hz of the power line reaches the body through the air.</p>
+<div class="fig" id="g-mains"><p class="fig-title">Try it: 220 V nearby</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Calculated from the circuits on slides 41 and 42: 2 pF to the cable, 20 pF to the room, 1 kΩ for the ground electrode. The slides give only the result of 20 V.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>A person who stands 1 m from an unshielded 220 V, 50 Hz cable has an alternating voltage of about 20 V on the body. This is about one million times higher than the EEG. <span class="ref">slide 41</span></p></div>
+<div class="watch"><b>Watch out</b><p>Slide 41 says "an alternating <b>current</b> of about 20 V". Volt is the unit of voltage, so it is an alternating <b>voltage</b>.</p></div>
+
+<h3 id="s8-mag">Magnetic interference <span class="ref">slide 42</span></h3>
+<p>Every current makes a magnetic field around its cable (Biot-Savart law). The electrode cables form a loop. When the magnetic field through this loop changes, it produces a voltage in it:</p>
+<p><b>V = −dΦ / dt</b>. Φ is the <dfn>magnetic flux</dfn>, the amount of magnetic field passing through the loop. The faster it changes, the larger the voltage.</p>
+<p>Normally this is weak. A power cable contains two wires with equal currents in opposite directions. They lie close together, so their fields almost cancel. Near a high-voltage substation it is different: the large currents and the coils of the transformers make strong magnetic fields.</p>
+<div class="exam"><b>Say this in the exam</b><p>Magnetic interference is induced in the loop of the electrode cables: V = −dΦ/dt. Unlike electric interference it is usually weak, because the two parallel wires of a cable carry opposite currents and their fields almost neutralize each other. It becomes strong next to extra-high-voltage substations. <span class="ref">slide 42</span></p></div>
+
+<h3 id="s8-avoid">How to reduce the noise <span class="ref">slide 43</span></h3>
+<div class="table"><table class="stack">
+<thead><tr><th>Do</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td data-l="Do">Record in a <dfn>Faraday room</dfn> (a room with metal walls)</td><td data-l="Why">Keeps out electric and high-frequency fields</td></tr>
+<tr><td data-l="Do">Always ground the instruments</td><td data-l="Why">Hum flows to the ground instead of into the signal</td></tr>
+<tr><td data-l="Do">Use cables with a conductive cover (shielding)</td><td data-l="Why">The cover stops electric fields</td></tr>
+<tr><td data-l="Do">Repair or replace worn-out electrodes</td><td data-l="Why">Better contact</td></tr>
+<tr><td data-l="Do">No fluorescent lamps within 2 m</td><td data-l="Why">They disturb strongly up to this distance</td></tr>
+<tr><td data-l="Do">Keep power cables away from the electrode cables</td><td data-l="Why">Less electric and magnetic coupling</td></tr>
+<tr><td data-l="Do">Keep the person away from transformers, also the one inside the recording device</td><td data-l="Why">Transformers have strong magnetic fields</td></tr>
+<tr><td data-l="Do">Ask the person to move and talk as little as possible</td><td data-l="Why">Fewer movement and muscle artifacts</td></tr>
+</tbody></table></div>
+<p>The slide gives the measures. Most of the reasons are added here to help you remember them.</p>
+<div class="watch"><b>Watch out: a dangerous mistake on slide 43</b><p>The list of measures says "<b>Use</b> of fluorescent lamps (significant interference up to 2 m)". Read quickly, this sounds like advice. The bracket shows that the opposite is meant: <b>avoid</b> them. "The examinee must not be adjustment to transformer" means: not <b>adjacent</b> to a transformer.</p></div>
+<div class="quiz" data-test="s8"></div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section class="topic" id="s9">
+<h2>9. Pre-processing</h2>
+<p><dfn>Pre-processing</dfn> means cleaning the signal before you analyze it. The slides give this list: <span class="ref">slide 44</span></p>
+<ol class="chain">
+  <li><span><b>Resampling:</b> fewer points per second</span></li>
+  <li><span><b>Re-referencing:</b> a new reference</span></li>
+  <li><span><b>Filtering:</b> keep only some frequencies</span></li>
+  <li><span><b>Detrending:</b> remove the slow drift</span></li>
+  <li><span><b>Independent component analysis</b> (ICA): take out the eyes (section 10)</span></li>
+  <li><span><b>Baseline removal</b> (section 10)</span></li>
+</ol>
+<div class="watch"><b>Watch out</b><p>Slide 44 lists filtering before detrending. The example on slide 50 lists detrending before filtering. So do not learn the order as a fixed law. Learn what each step does.</p></div>
+
+<h3 id="s9-res">Resampling <span class="ref">slide 45</span></h3>
+<p>The computer stores the signal as single points, the <dfn>samples</dfn>. The <dfn>sampling frequency</dfn> is the number of points per second. Many points give good time accuracy, but also big files and slow calculations. So the number is often reduced. But how far can you go?</p>
+<div class="fig" id="g-rate"><p class="fig-title">Try it: how many points are enough?</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Calculated. The colored line is the slowest wave that fits all points.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>A high sampling frequency gives high time accuracy but a lot of data, and this slows down the processing. The Nyquist rule says how far it can be reduced: the sampling frequency must be at least twice the highest frequency we want to analyze. Example: for 35 Hz at least 70 Hz. <span class="ref">slide 45</span></p></div>
+
+<h3 id="s9-ref">Re-referencing <span class="ref">slide 45</span></h3>
+<p>After the recording you can calculate a new reference. You subtract it from every channel. This makes sure that the result does not depend on the reference electrode that was used by chance.</p>
+<div class="exam"><b>Say this in the exam</b><p>Re-referencing recalculates the values of all sensors against the average of all electrodes or against specific electrodes, usually the mastoids, so that the measured activity does not depend on the original reference. <span class="ref">slide 45</span></p></div>
+<p>The <dfn>mastoid</dfn> is the bone behind the ear. It is used because it is on the head but not directly over the active cortex.</p>
+
+<h3 id="s9-filt">Filtering <span class="ref">slides 46, 47</span></h3>
+<p>Every signal can be built from simple sine and cosine waves of different frequencies. A <dfn>filter</dfn> lets some of these waves through and weakens others. To <dfn>attenuate</dfn> means to weaken.</p>
+<div class="fig" id="g-filt"><p class="fig-title">Try it: choose the passband</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simulated EEG with a slow drift and 50 Hz hum. The filter is a digital Butterworth filter (an IIR type). The spectrum has a logarithmic scale.</p></div>
+<ul>
+  <li><dfn>Passband</dfn>: the frequencies that pass unchanged.</li>
+  <li><dfn>Stopband</dfn>: the frequencies that are removed. The slide calls it "cut-off band".</li>
+</ul>
+<p>There are two families of digital filters. The name describes what comes out after one short pulse, the <dfn>impulse response</dfn>:</p>
+<div class="fig" id="g-fir"><p class="fig-title">FIR and IIR: the answer to one short pulse</p><p class="fig-note">Beyond the slides: slides 46 and 47 give only the two names. Example filters.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>A digital filter attenuates a signal differently for each of its frequencies. Passband frequencies pass unchanged from input to output. Stopband frequencies are completely attenuated. There are two categories: finite impulse response (FIR) and infinite impulse response (IIR) filters. <span class="ref">slides 46, 47</span></p></div>
+<div class="watch"><b>Watch out</b><ul>
+<li>Slides 46 and 47 have the same text. They call IIR "<b>continuous</b> pulse response". The letters stand for <b>infinite</b> impulse response.</li>
+<li>"Unchanged" and "completely attenuated" describe an ideal filter. A real one has a soft transition between the two bands. You can see it in the figure.</li></ul></div>
+
+<h3 id="s9-trend">Detrending <span class="ref">slide 48</span></h3>
+<p>A <dfn>trend</dfn> is a slow drift of the whole signal in one direction. It disturbs the analysis in time and in frequency.</p>
+<div class="fig" id="g-trend"><p class="fig-title">Try it: remove the drift</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simulated EEG; the line is really calculated by least squares.</p></div>
+<p><dfn>Least squares</dfn>: of all possible lines, take the one with the smallest sum of squared distances to the points.</p>
+<div class="exam"><b>Say this in the exam</b><p>Trends can distort the analysis in time and frequency. To detrend, calculate the least-squares line and subtract it from the data. <span class="ref">slide 48</span></p></div>
+<p>The example on the slide is not an EEG. It shows a stock price in dollars. The method is the same.</p>
+
+<h3 id="s9-pipe">All steps together <span class="ref">slides 49, 50</span></h3>
+<div class="fig" id="g-pipe"><p class="fig-title">From raw to readable</p><p class="fig-note">Simulated EEG with the steps and values of slide 50. All steps are really calculated. The last filter here is a Butterworth filter, not a FIR filter as on the slide.</p></div>
+<p>The vertical lines with numbers on slides 49–54 are <dfn>event markers</dfn>. They show when something happened, for example a stimulus.</p>
+<div class="quiz" data-test="s9"></div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="topic" id="s10">
+<h2>10. ICA, last cleaning and features</h2>
+<h3 id="s10-ica">Independent component analysis <span class="ref">slides 51, 52</span></h3>
+<p>Three people talk at the same time. Three microphones in the room each record a mixture. Can you get the single voices back? This is what <dfn>independent component analysis</dfn> (ICA) does. In the EEG the people are the brain, the eyes and the heart. The microphones are the electrodes.</p>
+<div class="fig" id="g-ica"><p class="fig-title">Separate, remove, mix again</p><p class="fig-note">Simulated sources, but the ICA is really calculated in your browser. It cannot know the order, size or sign of the sources. Here the components are sorted and turned so that you can compare them.</p></div>
+<div class="table"><table class="stack">
+<tbody>
+<tr><th scope="row">s</th><td>The original sources (unknown)</td></tr>
+<tr><th scope="row">A</th><td>The mixing matrix (unknown): x = A · s</td></tr>
+<tr><th scope="row">x</th><td>The signals recorded at the sensors</td></tr>
+<tr><th scope="row">W</th><td>The unmixing matrix, which ICA looks for</td></tr>
+<tr><th scope="row">u</th><td>The recovered sources, called components: u = W · x</td></tr>
+</tbody></table></div>
+<div class="exam"><b>Say this in the exam</b><p>ICA separates a multi-variable signal into components, assuming that the source signals are statistically independent of each other. It finds an unmixing matrix W that recovers the sources: u = W·x. Components that are artifacts are then removed, based on their parameters or characteristics, for example components that are highly correlated with the EOG. <span class="ref">slides 51, 52</span></p></div>
+<p>The <dfn>EOG</dfn> (electrooculogram) is a recording of the eye's voltage, with electrodes next to the eyes. <dfn>Correlated</dfn> means: the two go up and down together.</p>
+<p>How do you judge a component? The pictures on slide 52 show four things: its map on the scalp, its activity over time, its spectrum and the distribution of its values. <span class="ref">slide 52</span></p>
+
+<h3 id="s10-more">More cleaning steps <span class="ref">slides 53, 54</span></h3>
+<div class="fig" id="g-clean"><p class="fig-title">Try it: three last repairs</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simulated signals. Real programs use more neighbors for the interpolation and weigh them by distance.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>Additional pre-processing steps are: removing noisy time windows (for example with muscle activity, EMG), interpolation of bad channels, and baseline removal. <span class="ref">slides 53, 54</span></p></div>
+<div class="watch"><b>Watch out</b><p>Slide 53 writes "Removing noisy time windows, e.g. EMG (BSS CCA)". These are two different ways. You can cut the window out. Or you can use <b>BSS-CCA</b>, blind source separation with canonical correlation analysis. It works in the spirit of ICA: it separates the muscle activity from the brain signal, so no time is lost.</p></div>
+
+<h3 id="s10-feat">Features of the EEG <span class="ref">slide 55</span></h3>
+<p>A <dfn>feature</dfn> is a property that you can measure and compare. The clean EEG is described in three ways:</p>
+<ol class="chain">
+  <li><span><b>Morphology:</b> the shape of the signal. Which waves are there, and how large are they?</span></li>
+  <li><span><b>Time series:</b> the potential at each moment. When does a wave come?</span></li>
+  <li><span><b>Rhythms:</b> special waveforms. Their main feature is the frequencies they are made of, the <dfn>spectral components</dfn>.</span></li>
+</ol>
+<div class="fig" id="g-feat"><p class="fig-title">Try it: shape, time and place of a response</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Curve read from the picture on slide 55. The scalp map is an example. The slide does not say which stimulus was used.</p></div>
+<div class="fig" id="g-harm"><p class="fig-title">Try it: what is inside a rhythm?</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Calculated. The <i>spectrum</i> shows how strong each frequency is.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>The EEG can be described by its signal morphology, by the potential as a time series, and by specific waveforms, the rhythms. The main feature of a rhythm is the frequencies of the harmonics of which it is composed, its spectral components. <span class="ref">slide 55</span></p></div>
+<p>The small colored picture on slide 55 is a <dfn>time-frequency map</dfn>. It shows time from left to right, frequency from bottom to top, and the strength as color.</p>
+<div class="watch"><b>Watch out</b><p>On slide 55 the vertical axis is upside down: −2 is at the top. So the peak that points <b>up</b> is <b>negative</b>. This is an old habit in EEG. Always read the axis first.</p></div>
+
+<h3 id="s10-older">Extra: topics from an older version of this lecture</h3>
+<div class="beyond"><b>Beyond the slides: not in the 55 slides</b>
+<p>An older file of the same lecture goes on after this point. The current slides stop here, so the tests do not ask about it. Read it once in case your professor talked about it.</p>
+<div class="table"><table class="stack">
+<thead><tr><th>Rhythm</th><th>Frequency</th><th>Typical for</th></tr></thead>
+<tbody>
+<tr><th scope="row">Delta</th><td data-l="Frequency">1–4 Hz</td><td data-l="Typical">Deep sleep. Slow and large</td></tr>
+<tr><th scope="row">Theta</th><td data-l="Frequency">4–8 Hz</td><td data-l="Typical">Difficult mental work, learning, memory</td></tr>
+<tr><th scope="row">Alpha</th><td data-l="Frequency">8–12 Hz</td><td data-l="Typical">Relaxation. Gets weaker during mental or physical work</td></tr>
+<tr><th scope="row">Beta</th><td data-l="Frequency">12–25 Hz</td><td data-l="Typical">Active or anxious thinking, concentration, movement</td></tr>
+<tr><th scope="row">Gamma</th><td data-l="Frequency">over 25 Hz</td><td data-l="Typical">Not fully clear; perhaps attention</td></tr>
+</tbody></table></div>
+<p><b>Event-related potential (ERP):</b> the answer of the brain to one event, such as a picture. It is smaller than the normal EEG. So the event is repeated many times and the recordings are averaged: the random part gets smaller, the answer stays. Names tell sign and time: N100 is negative, about 100 ms after the stimulus. P300 is positive, about 300 ms.</p>
+<p><b>Evoked potentials:</b> answers to light (visual, VEP), sound (auditory, AEP) or stimulation of a nerve (somatosensory, SSEP).</p>
+<p><b>Clinical uses:</b> epilepsy, brain tumor, head injury, encephalitis, stroke, sleep disorders, depth of anesthesia, coma, brain death. The EEG can also control devices such as a wheelchair: a brain-computer interface (BCI).</p>
+<p><b>Size:</b> about 1 to 100 µV.</p></div>
+<div class="quiz" data-test="s10"></div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section class="topic" id="s11">
+<h2>11. EEG on one page</h2>
+<p class="no-print fig-ctl" style="padding:0"><button type="button" id="print-sum">Print this page</button> <button type="button" id="read-sum">Mark as read</button></p>
+<h3>Six questions</h3>
+<div class="table"><table class="stack">
+<tbody>
+<tr><th scope="row">What produces it?</th><td>Postsynaptic potentials of many pyramidal neurons of the cortex: same direction, same time. Neurons → meninges → skull → skin → electrode.</td></tr>
+<tr><th scope="row">What does it look like?</th><td>Small, irregular waves in the microvolt range. Described by shape, time series and rhythms (spectral components).</td></tr>
+<tr><th scope="row">How is it recorded?</th><td>10 to 500+ electrodes in the 10/20 system. Differential amplifier (gain 10⁵, CMRR 120 dB), then A/D conversion. Montages: unipolar, bipolar, average reference.</td></tr>
+<tr><th scope="row">What corrupts it, and the fix?</th><td>Electrodes, movement, sweat, heart, eyes, power line, magnetic and radio fields. Faraday room, grounding, shielding, good electrodes, no fluorescent lamps, sit still.</td></tr>
+<tr><th scope="row">How is it processed?</th><td>Resample, re-reference, detrend, filter (example 1–35 Hz), ICA against eye artifacts, cut bad windows, interpolate bad channels, remove the baseline.</td></tr>
+<tr><th scope="row">What is it used for?</th><td>To record patterns of brain waves and to detect problems of brain activity.</td></tr>
+</tbody></table></div>
+<h3>Key numbers</h3>
+<div class="table"><table class="stack">
+<tbody>
+<tr><th scope="row">Membrane</th><td>Rest −70 mV (range −60 to −100). Threshold −55 mV, peak +40 mV. Circuit of slide 10: −85 mV → +60 mV</td></tr>
+<tr><th scope="row">Action potential</th><td>Nerve about 1 ms, heart 150–300 ms</td></tr>
+<tr><th scope="row">Brain</th><td>1.4 kg, 2% of the body, 85 billion neurons. At least about 1,000 neurons together for a stronger field</td></tr>
+<tr><th scope="row">Recording</th><td>Dry electrodes: up to 30 channels. Gain 10⁵. CMRR 120 dB. Example: resample to 256 Hz</td></tr>
+<tr><th scope="row">Noise</th><td>Heart peak every 0.8 s. Eye: several mV. Cable 220 V at 1 m: 20 V on the body, a million times the EEG. Lamps: up to 2 m</td></tr>
+<tr><th scope="row">Formulas</th><td>Nyquist: f<sub>s</sub> ≥ 2 · f<sub>max</sub>. Induction: V = −dΦ/dt. ICA: x = A·s, u = W·x</td></tr>
+</tbody></table></div>
+<h3>Pairs people confuse</h3>
+<div class="table"><table class="stack">
+<tbody>
+<tr><th scope="row">Action / postsynaptic potential</th><td>1 ms, all or nothing, not seen directly / slower, graded, this is the EEG</td></tr>
+<tr><th scope="row">Pre- / postsynaptic</th><td>Releases the neurotransmitter / receives it</td></tr>
+<tr><th scope="row">Excitatory / inhibitory</th><td>Firing more likely / less likely</td></tr>
+<tr><th scope="row">Cerebellum / brainstem</th><td>Fine movement, balance / heartbeat, breathing</td></tr>
+<tr><th scope="row">Odd / even / z</th><td>Left / right / midline</td></tr>
+<tr><th scope="row">Unipolar / bipolar</th><td>All against one reference / against the neighbor</td></tr>
+<tr><th scope="row">Electric / magnetic interference</th><td>Strong, through the air like a capacitor / usually weak, induced in the cable loop</td></tr>
+<tr><th scope="row">FIR / IIR</th><td>Finite / infinite impulse response</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="topic no-print" id="exam">
+<h2>Final exam</h2>
+<p>20 multiple choice and 6 open questions from all ten sections. All of them are new. Do it without looking back. Each question is worth one point.</p>
+<div class="quiz" data-test="exam" style="border:0;margin-top:1.5rem;padding-top:0"></div>
+</section>
+
+<section class="topic no-print" id="progress">
+<h2>My progress</h2>
+<p>Your answers are saved in this browser only.</p>
+<div id="overview"></div>
+</section>
+</main>
+</div>
+
+<script src="../assets/js/dsp.js"></script>
+<script src="../assets/js/anim.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script src="cells.js"></script>
+<script src="recording.js"></script>
+<script src="processing.js"></script>
+<script>
+  (function () {
+    let scores = {};
+    const paint = () => Bio.paintToc({ ...scores, s11: { done: Bio.store.get("bio.eeg.read11", false) } });
+    const btn = document.getElementById("read-sum");
+    const label = () => { const on = Bio.store.get("bio.eeg.read11", false); btn.setAttribute("aria-pressed", on); btn.textContent = on ? "✓ Read" : "Mark as read"; paint(); };
+    btn.addEventListener("click", () => { Bio.store.set("bio.eeg.read11", !Bio.store.get("bio.eeg.read11", false)); label(); });
+    label();
+    Bio.quiz("../data/eeg-questions.json", (s) => { scores = s; paint(); });
+    document.getElementById("print-sum").addEventListener("click", () => {
+      document.body.classList.add("print-summary"); window.print(); document.body.classList.remove("print-summary");
+    });
+  })();
+</script>
+</body>
+</html>

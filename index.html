@@ -18,7 +18,8 @@
       <svg viewBox="0 0 220 56" role="img" aria-label="EMG: irregular bursts"><path d="" fill="none" stroke="var(--c-signal)" stroke-width="1.6" stroke-linejoin="round" id="emg-line"/></svg></a></li>
     <li><a class="card" href="ecg/index.html"><h2>ECG</h2><p>Electricity of the heart. 10 sections with tests, a one-page summary and a final exam.<br><span class="go">Open the ECG notes</span></p>
       <svg viewBox="0 0 220 56" role="img" aria-label="ECG: regular heartbeats"><path d="" fill="none" stroke="var(--c-signal)" stroke-width="1.6" stroke-linejoin="round" id="ecg-line"/></svg></a></li>
-    <li><div class="card later"><h2>EEG</h2><p>Electricity of the brain. Coming later.</p></div></li>
+    <li><a class="card" href="eeg/index.html"><h2>EEG</h2><p>Electricity of the brain. 10 sections with tests, a one-page summary and a final exam.<br><span class="go">Open the EEG notes</span></p>
+      <svg viewBox="0 0 220 56" role="img" aria-label="EEG: small irregular waves"><path d="" fill="none" stroke="var(--c-signal)" stroke-width="1.6" stroke-linejoin="round" id="eeg-line"/></svg></a></li>
     <li><div class="card later"><h2>fMRI</h2><p>Blood oxygen changes in the active brain. Coming later.</p></div></li>
   </ul>
   <p><button type="button" data-act="theme">Dark mode</button></p>
@@ -27,6 +28,8 @@
 <script>
   /* three simulated heartbeats */
   document.getElementById("ecg-line").setAttribute("d", "M" + DSP.ecg(400, 2.2, [0.35, 1.1, 1.85]).map((v, i) => (i * 0.25).toFixed(1) + " " + (45 - v * 46).toFixed(1)).join("L"));
+  /* simulated EEG with a clear alpha rhythm */
+  document.getElementById("eeg-line").setAttribute("d", "M" + DSP.eeg(128, 2.4, 5, { delta: 3, theta: 3, alpha: 8, beta: 2 }).map((v, i) => (i * 0.717).toFixed(1) + " " + (28 - v).toFixed(1)).join("L"));
   /* two simulated EMG bursts */
   (function () {
     const f = 1000, up = (t, a, b) => Math.max(0, Math.min(1, (t - a) / 0.1, (b - t) / 0.1));

@@ -1,6 +1,6 @@
 # Biosignals study site
 
-Study notes with animations and tests, one page per signal. EMG and ECG are ready.
+Study notes with animations and tests, one page per signal. EMG, ECG and EEG are ready.
 Plain HTML, CSS and JavaScript: nothing to install or build.
 
 ## Run it on your computer
@@ -45,12 +45,14 @@ repository name works.
 | `emg/generation.js`, `recording.js`, `processing.js` | The EMG figures: sections 1–5, 6–8, 9–10 |
 | `ecg/index.html` | The ECG notes |
 | `ecg/heart.js`, `electric.js`, `recording.js` | The ECG figures: sections 1–4, 5–7, 8–10 |
-| `data/emg-questions.json`, `data/ecg-questions.json` | All questions |
+| `eeg/index.html` | The EEG notes |
+| `eeg/cells.js`, `recording.js`, `processing.js` | The EEG figures: sections 1–5, 6–8, 9–10 |
+| `data/emg-questions.json`, `ecg-`, `eeg-` | All questions, one file per signal |
 | `assets/css/site.css` | Design. Colors are at the top, for light and dark |
 | `assets/js/core.js` | Theme, table of contents, saving |
 | `assets/js/anim.js` | Figures: Play, Pause, Step, Restart, sliders, drawing |
 | `assets/js/quiz.js` | Tests, scores, review list |
-| `assets/js/dsp.js` | Signal math: filters, spectrum, simulated EMG and ECG |
+| `assets/js/dsp.js` | Signal math: filters, spectrum, ICA, simulated EMG, ECG and EEG |
 | `tests/check.js` | Content checks: `node tests/check.js` |
 | `source/` | The lecture slides. Not in git |
 
@@ -79,16 +81,16 @@ Run `node tests/check.js` afterwards.
 
 ## Add the next signal
 
-Example: EEG.
+Example: fMRI.
 
 1. Put the slides in `source/`.
-2. Copy `ecg/index.html` to `eeg/index.html`. Replace the text, keep the structure: `s1` to `s11`, `exam`,
+2. Copy `ecg/index.html` to `fmri/index.html`. Replace the text, keep the structure: `s1` to `s11`, `exam`,
    `progress`, and the same links in the table of contents. At the bottom, change `bio.ecg.read11` to
-   `bio.eeg.read11` and the question file to `../data/eeg-questions.json`.
-3. Write the figures in `eeg/*.js`. `Bio.stepper` makes a figure with steps, `Bio.figure` one with sliders or
-   buttons. The EMG and ECG files are examples. A figure needs `<div class="fig" id="...">` with a title and a note on the page.
-4. Create `data/eeg-questions.json` with `"signal": "eeg"`. This keeps its scores apart from the others.
-5. In the home page `index.html`, turn the EEG row into a link like the ECG row.
+   `bio.fmri.read11` and the question file to `../data/fmri-questions.json`.
+3. Write the figures in `fmri/*.js`. `Bio.stepper` makes a figure with steps, `Bio.figure` one with sliders or
+   buttons. The EMG, ECG and EEG files are examples. A figure needs `<div class="fig" id="...">` with a title and a note on the page.
+4. Create `data/fmri-questions.json` with `"signal": "fmri"`. This keeps its scores apart from the others.
+5. In the home page `index.html`, turn the fMRI row into a link like the ECG row.
 6. In `tests/check.js`, add a line to `SIGNALS`: folder, number of slides, and the slides without content.
 
 Give a new concept one color in `site.css`, in both light and dark, and always add a text label.

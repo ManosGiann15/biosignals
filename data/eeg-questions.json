@@ -1,0 +1,2190 @@
+{
+ "signal": "eeg",
+ "name": "EEG",
+ "passMark": 0.85,
+ "tests": [
+  {
+   "id": "s1",
+   "title": "The big picture",
+   "questions": [
+    {
+     "id": "s1-1",
+     "type": "mc",
+     "topic": "what the EEG records",
+     "q": "What does an EEG record?",
+     "options": [
+      {
+       "t": "The electrical activity of the brain"
+      },
+      {
+       "t": "The blood flow through the brain",
+       "why": "That is what fMRI follows. The EEG measures voltages."
+      },
+      {
+       "t": "The magnetic field around the head",
+       "why": "A magnetic field needs other sensors. EEG electrodes measure voltage."
+      },
+      {
+       "t": "The temperature of the scalp",
+       "why": "The EEG has nothing to do with temperature."
+      }
+     ],
+     "why": "Neurons communicate with electrical signals, and the electrodes pick up the resulting voltage.",
+     "slides": [
+      14
+     ],
+     "link": "#s1-eeg"
+    },
+    {
+     "id": "s1-2",
+     "type": "mc",
+     "topic": "invasive and non-invasive EEG",
+     "q": "When is a recording of brain activity called invasive?",
+     "options": [
+      {
+       "t": "When the electrodes are placed directly in the brain"
+      },
+      {
+       "t": "When a conductive gel is used on the skin of the head",
+       "why": "Gel only improves the contact. Nothing enters the body."
+      },
+      {
+       "t": "When more than one hundred electrodes are used",
+       "why": "The number of electrodes does not matter."
+      },
+      {
+       "t": "When the recording takes longer than one hour",
+       "why": "The duration does not matter."
+      }
+     ],
+     "why": "Invasive means that something enters the body. Electrodes on the scalp are non-invasive.",
+     "slides": [
+      14
+     ],
+     "link": "#s1-eeg"
+    },
+    {
+     "id": "s1-3",
+     "type": "mc",
+     "topic": "Galvani and Volta",
+     "q": "Galvani saw a frog leg twitch between two metals. How did Volta explain the current?",
+     "options": [
+      {
+       "t": "The two different metals create it, and the leg only conducts and detects it"
+      },
+      {
+       "t": "The nerves carry an electric liquid from the brain to the muscles of the leg",
+       "why": "This was Galvani's idea of animal electricity."
+      },
+      {
+       "t": "The leg creates it, and the two metals only conduct it to the outside",
+       "why": "This is closer to Galvani. Volta said the opposite."
+      },
+      {
+       "t": "The current comes from the friction between the leg and the metals",
+       "why": "Friction plays no part in this experiment."
+      }
+     ],
+     "why": "Volta replaced the leg with paper soaked in salt water, and the current still flowed.",
+     "slides": [
+      4
+     ],
+     "link": "#s1-hist"
+    },
+    {
+     "id": "s1-4",
+     "type": "mc",
+     "topic": "carriers of bioelectricity",
+     "q": "What carries the electric current in the body?",
+     "options": [
+      {
+       "t": "Ions that flow"
+      },
+      {
+       "t": "Electrons in nerves",
+       "why": "That is how a metal wire works. In the body the carriers are ions."
+      },
+      {
+       "t": "Water molecules",
+       "why": "Water molecules have no net charge."
+      },
+      {
+       "t": "Red blood cells",
+       "why": "They carry oxygen, not the electrical signals."
+      }
+     ],
+     "why": "Cells and tissues use ion flows to communicate electrically. Every ion flow makes a current and a field.",
+     "slides": [
+      5
+     ],
+     "link": "#s1-bio"
+    },
+    {
+     "id": "s1-5",
+     "type": "open",
+     "topic": "path of the EEG signal",
+     "q": "Describe the way of the signal from the neurons to the EEG on the screen.",
+     "model": "Neurons transmit signals to each other in the form of potential differences. This electrical activity spreads through the anatomical layers: meninges, skull, skin and hair. Electrodes on the scalp pick it up. An amplifier makes it bigger, and the computer displays it.",
+     "points": [
+      "Neurons communicate through potential differences",
+      "The activity passes meninges, skull and skin",
+      "Electrodes on the scalp (or in the brain) pick it up",
+      "It is amplified and displayed"
+     ],
+     "slides": [
+      14
+     ],
+     "link": "#s1-eeg"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Cell membrane and action potential",
+   "questions": [
+    {
+     "id": "s2-1",
+     "type": "mc",
+     "topic": "structure of the membrane",
+     "q": "How are the phospholipids arranged in the cell membrane?",
+     "options": [
+      {
+       "t": "In two layers, with the tails in the middle"
+      },
+      {
+       "t": "In two layers, with the heads in the middle",
+       "why": "The heads like water, so they face the water on both sides."
+      },
+      {
+       "t": "In one layer, with the tails facing outward",
+       "why": "The membrane is a double layer, and the tails avoid the water."
+      },
+      {
+       "t": "In one layer, with the heads facing inward",
+       "why": "The membrane is a double layer."
+      }
+     ],
+     "why": "The hydrophobic tails hide in the middle. The hydrophilic heads face the water inside and outside.",
+     "slides": [
+      8
+     ],
+     "link": "#s2-mem"
+    },
+    {
+     "id": "s2-2",
+     "type": "mc",
+     "topic": "resting potential",
+     "q": "What is the typical resting potential of nerve and muscle cells?",
+     "options": [
+      {
+       "t": "−70 mV"
+      },
+      {
+       "t": "+40 mV",
+       "why": "This is about the peak of the action potential."
+      },
+      {
+       "t": "0 mV",
+       "why": "Then there would be no difference between inside and outside."
+      },
+      {
+       "t": "−55 mV",
+       "why": "This is the threshold, where an action potential starts."
+      }
+     ],
+     "why": "The inside is negative compared with the outside, about −70 mV.",
+     "slides": [
+      11
+     ],
+     "link": "#s2-ap"
+    },
+    {
+     "id": "s2-3",
+     "type": "mc",
+     "topic": "ions in the action potential",
+     "q": "What happens during depolarization?",
+     "options": [
+      {
+       "t": "Na⁺ flows in and the inside becomes positive"
+      },
+      {
+       "t": "K⁺ flows out and the inside becomes negative",
+       "why": "This is repolarization, the next step."
+      },
+      {
+       "t": "Na⁺ flows out and the inside becomes negative",
+       "why": "Sodium flows in, because there is more of it outside."
+      },
+      {
+       "t": "K⁺ flows in and the inside becomes positive",
+       "why": "K⁺ flows out, because there is more of it inside."
+      }
+     ],
+     "why": "Sodium channels open, and the positive Na⁺ rushes in.",
+     "slides": [
+      11,
+      20
+     ],
+     "link": "#s2-ap"
+    },
+    {
+     "id": "s2-4",
+     "type": "mc",
+     "topic": "circuit of the membrane",
+     "q": "In the equivalent circuit of the membrane, what does the resistance of an ion stand for?",
+     "options": [
+      {
+       "t": "How hard it is for this ion to pass the membrane"
+      },
+      {
+       "t": "How large the ion is compared with other ions",
+       "why": "The size of the ion is not an element of the circuit."
+      },
+      {
+       "t": "How many of these ions are inside the cell",
+       "why": "The concentration difference is represented by the voltage source."
+      },
+      {
+       "t": "How fast the pump carries it back into the cell",
+       "why": "The pump is not drawn in this circuit."
+      }
+     ],
+     "why": "High permeability means low resistance. The battery stands for the concentration difference.",
+     "slides": [
+      10
+     ],
+     "link": "#s2-circ"
+    },
+    {
+     "id": "s2-5",
+     "type": "mc",
+     "topic": "duration of action potentials",
+     "q": "About how long does the action potential of the heart muscle last?",
+     "options": [
+      {
+       "t": "150–300 ms"
+      },
+      {
+       "t": "About 1 ms",
+       "why": "This is the value for a nerve."
+      },
+      {
+       "t": "10–20 ms",
+       "why": "Too short. The heart muscle repolarizes much more slowly."
+      },
+      {
+       "t": "2–3 s",
+       "why": "This is longer than a whole heartbeat."
+      }
+     ],
+     "why": "Heart muscle repolarizes slowly. A nerve needs only about 1 ms.",
+     "slides": [
+      12
+     ],
+     "link": "#s2-dur"
+    },
+    {
+     "id": "s2-6",
+     "type": "open",
+     "topic": "resting potential and action potential",
+     "q": "Explain why the inside of a cell is negative at rest, and what changes in an action potential.",
+     "model": "The membrane is semi-permeable. Channels and pumps keep different ion concentrations inside and outside. At rest the membrane is permeable to K⁺ and only minimally to Na⁺, so the inside is about −70 mV. When a stimulus reaches the threshold, Na⁺ flows in and the inside becomes positive: depolarization. Then K⁺ flows out and the voltage returns: repolarization.",
+     "points": [
+      "Semi-permeable membrane; channels and pumps set the concentrations",
+      "At rest permeable to K⁺, hardly to Na⁺; about −70 mV",
+      "Depolarization: Na⁺ flows in",
+      "Repolarization: K⁺ flows out"
+     ],
+     "slides": [
+      9,
+      11,
+      20
+     ],
+     "link": "#s2-ap"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The brain",
+   "questions": [
+    {
+     "id": "s3-1",
+     "type": "mc",
+     "topic": "cerebellum",
+     "q": "What is the main job of the cerebellum?",
+     "options": [
+      {
+       "t": "Fine movement, posture and balance"
+      },
+      {
+       "t": "Heartbeat, breathing and bladder",
+       "why": "These automatic functions belong to the brainstem."
+      },
+      {
+       "t": "Vision and recognizing pictures",
+       "why": "Vision belongs to the occipital lobe."
+      },
+      {
+       "t": "Conscious thinking and planning",
+       "why": "This belongs to the cortex, mainly the frontal lobe."
+      }
+     ],
+     "why": "The cerebellum uses information from the senses to control movement precisely.",
+     "slides": [
+      16
+     ],
+     "link": "#s3-parts"
+    },
+    {
+     "id": "s3-2",
+     "type": "mc",
+     "topic": "lobes of the brain",
+     "q": "A person has a small injury at the very back of the cortex. Which function is most likely disturbed?",
+     "options": [
+      {
+       "t": "Vision"
+      },
+      {
+       "t": "Language",
+       "why": "Language is mainly a task of the temporal lobe, at the side."
+      },
+      {
+       "t": "Personality",
+       "why": "Personality belongs to the frontal lobe, at the front."
+      },
+      {
+       "t": "Movement",
+       "why": "The motor cortex lies at the back edge of the frontal lobe."
+      }
+     ],
+     "why": "The occipital lobe is at the back of the head and processes vision.",
+     "slides": [
+      17
+     ],
+     "link": "#s3-parts"
+    },
+    {
+     "id": "s3-3",
+     "type": "mc",
+     "topic": "parts of the brainstem",
+     "q": "Which three parts form the brainstem?",
+     "options": [
+      {
+       "t": "Midbrain, pons, medulla oblongata"
+      },
+      {
+       "t": "Frontal, parietal, temporal lobe",
+       "why": "These are lobes of the cortex."
+      },
+      {
+       "t": "Cerebellum, cortex, spinal cord",
+       "why": "These are separate parts of the nervous system."
+      },
+      {
+       "t": "Motor, sensory, visual cortex",
+       "why": "These are areas of the cortex."
+      }
+     ],
+     "why": "The slide calls the pons \"bridge\", which is what the Latin word means.",
+     "slides": [
+      16
+     ],
+     "link": "#s3-parts"
+    },
+    {
+     "id": "s3-4",
+     "type": "mc",
+     "topic": "size of the brain",
+     "q": "About how heavy is the human brain?",
+     "options": [
+      {
+       "t": "1.4 kg, about 2% of the body"
+      },
+      {
+       "t": "0.4 kg, about 0.5% of the body",
+       "why": "Too light."
+      },
+      {
+       "t": "3.5 kg, about 5% of the body",
+       "why": "Too heavy."
+      },
+      {
+       "t": "1.4 kg, about 10% of the body",
+       "why": "The weight is right, but then the person would weigh only 14 kg."
+      }
+     ],
+     "why": "1.4 kg of 70 kg is 2%.",
+     "slides": [
+      15
+     ],
+     "link": "#s3-facts"
+    },
+    {
+     "id": "s3-5",
+     "type": "open",
+     "topic": "four lobes",
+     "q": "Name the four lobes of the cerebral cortex and one function of each.",
+     "model": "Frontal lobe: thinking, planning, problem solving, emotions, personality; the motor cortex is at its back edge. Parietal lobe: perception, arithmetic, spelling; the sensory cortex is at its front edge. Temporal lobe: memory, understanding, language. Occipital lobe: vision.",
+     "points": [
+      "Frontal, with a correct function",
+      "Parietal, with a correct function",
+      "Temporal, with a correct function",
+      "Occipital: vision"
+     ],
+     "slides": [
+      17
+     ],
+     "link": "#s3-parts"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Neurons and synapses",
+   "questions": [
+    {
+     "id": "s4-1",
+     "type": "mc",
+     "topic": "parts of a neuron",
+     "q": "Which part of the neuron receives messages from other neurons?",
+     "options": [
+      {
+       "t": "The dendrites"
+      },
+      {
+       "t": "The axon",
+       "why": "The axon carries the message away from the cell body."
+      },
+      {
+       "t": "The myelin",
+       "why": "Myelin is the insulating cover of the axon."
+      },
+      {
+       "t": "The nucleus",
+       "why": "The nucleus holds the genes of the cell."
+      }
+     ],
+     "why": "Dendrites are the branches at the input side.",
+     "slides": [
+      19
+     ],
+     "link": "#s4-neuron"
+    },
+    {
+     "id": "s4-2",
+     "type": "mc",
+     "topic": "inhibitory synapse",
+     "q": "What does an inhibitory synapse do?",
+     "options": [
+      {
+       "t": "It makes the next neuron less likely to fire"
+      },
+      {
+       "t": "It makes the next neuron fire a weaker action potential",
+       "why": "An action potential is all or nothing. It cannot be weaker."
+      },
+      {
+       "t": "It destroys the neurotransmitters of its neighbors",
+       "why": "It works with its own neurotransmitter."
+      },
+      {
+       "t": "It makes the next neuron more likely to fire",
+       "why": "This is an excitatory synapse."
+      }
+     ],
+     "why": "Inhibition moves the voltage away from the threshold.",
+     "slides": [
+      19
+     ],
+     "link": "#s4-syn"
+    },
+    {
+     "id": "s4-3",
+     "type": "mc",
+     "topic": "release of neurotransmitters",
+     "q": "Which neuron releases the neurotransmitters into the synaptic cleft?",
+     "options": [
+      {
+       "t": "The presynaptic neuron"
+      },
+      {
+       "t": "The postsynaptic neuron",
+       "why": "It receives them. Slide 21 is misleading here."
+      },
+      {
+       "t": "Both at the same moment",
+       "why": "The message goes in one direction."
+      },
+      {
+       "t": "The nearest interneuron",
+       "why": "The two neurons of the synapse are enough."
+      }
+     ],
+     "why": "Pre means before. It sits before the gap and sends the message.",
+     "slides": [
+      20
+     ],
+     "link": "#s4-syn"
+    },
+    {
+     "id": "s4-4",
+     "type": "mc",
+     "topic": "graded potentials",
+     "q": "Postsynaptic potentials are graded potentials. What does this mean?",
+     "options": [
+      {
+       "t": "Their size depends on the input"
+      },
+      {
+       "t": "They always reach the full size",
+       "why": "That describes the action potential: all or nothing."
+      },
+      {
+       "t": "They run along the whole axon",
+       "why": "That is what action potentials do."
+      },
+      {
+       "t": "They get larger with the distance",
+       "why": "They get smaller with distance."
+      }
+     ],
+     "why": "A small input gives a small change, a larger input a larger change.",
+     "slides": [
+      20
+     ],
+     "link": "#s4-two"
+    },
+    {
+     "id": "s4-5",
+     "type": "open",
+     "topic": "synaptic transmission",
+     "q": "Explain what happens at a synapse, from the arriving action potential to the postsynaptic potential.",
+     "model": "An action potential arrives at the terminal of the presynaptic neuron. The terminal releases neurotransmitters into the synaptic cleft. They reach the postsynaptic neuron and cause a voltage change in its membrane, the postsynaptic potential. If the synapse is excitatory, the next neuron becomes more likely to fire. If it is inhibitory, less likely.",
+     "points": [
+      "Action potential arrives at the presynaptic terminal",
+      "Neurotransmitters are released into the synaptic cleft",
+      "They change the voltage of the postsynaptic membrane",
+      "Excitatory: firing more likely; inhibitory: less likely"
+     ],
+     "slides": [
+      19,
+      20,
+      21
+     ],
+     "link": "#s4-syn"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Where the EEG comes from",
+   "questions": [
+    {
+     "id": "s5-1",
+     "type": "mc",
+     "topic": "source of the EEG",
+     "q": "Which signals does the EEG mainly show?",
+     "options": [
+      {
+       "t": "Summed postsynaptic potentials"
+      },
+      {
+       "t": "Summed action potentials",
+       "why": "They are too short to add up, and their field decreases faster."
+      },
+      {
+       "t": "Single action potentials",
+       "why": "One neuron is far too weak for an electrode on the scalp."
+      },
+      {
+       "t": "The Na⁺/K⁺ pump currents",
+       "why": "The pumps keep the concentrations. They are not the source of the EEG."
+      }
+     ],
+     "why": "Postsynaptic potentials are slow enough to overlap and add up.",
+     "slides": [
+      20,
+      24
+     ],
+     "link": "#s5-why"
+    },
+    {
+     "id": "s5-2",
+     "type": "mc",
+     "topic": "orientation of pyramidal cells",
+     "q": "How do the pyramidal cells stand in the cortex?",
+     "options": [
+      {
+       "t": "At a right angle to the surface"
+      },
+      {
+       "t": "Parallel to the surface",
+       "why": "Then the dendrites would not point to the surface."
+      },
+      {
+       "t": "In random directions",
+       "why": "This describes deeper structures. Their fields cancel."
+      },
+      {
+       "t": "In rings around the brainstem",
+       "why": "The pyramidal cells of the EEG are in the cortex."
+      }
+     ],
+     "why": "They stand like trees: dendrites up to the surface, cell body below.",
+     "slides": [
+      23
+     ],
+     "link": "#s5-pyr"
+    },
+    {
+     "id": "s5-3",
+     "type": "mc",
+     "topic": "deep brain structures",
+     "q": "The EEG hardly shows activity of the brainstem and the cerebellum. Why, according to the slides?",
+     "options": [
+      {
+       "t": "Their cells have no common direction, so the fields cancel"
+      },
+      {
+       "t": "Their cells use no electrical signals to communicate",
+       "why": "All neurons use electrical signals."
+      },
+      {
+       "t": "Their cells never work at the same time as others",
+       "why": "Even perfect timing does not help without a common direction."
+      },
+      {
+       "t": "Their cells are too few to make an electric field",
+       "why": "There are very many neurons, especially in the cerebellum."
+      }
+     ],
+     "why": "The fields spread in different directions or add up to zero.",
+     "slides": [
+      23
+     ],
+     "link": "#s5-sync"
+    },
+    {
+     "id": "s5-4",
+     "type": "mc",
+     "topic": "number of neurons",
+     "q": "About how many neurons must act together before the electric field becomes clearly stronger?",
+     "options": [
+      {
+       "t": "1,000 or more"
+      },
+      {
+       "t": "At least 2",
+       "why": "Two neurons are still far too weak."
+      },
+      {
+       "t": "About 50",
+       "why": "Still too few to notice."
+      },
+      {
+       "t": "All 85 billion",
+       "why": "This is the number in the whole brain. They are never all active together."
+      }
+     ],
+     "why": "The voltage of a single neuron is too small to be noticed.",
+     "slides": [
+      22
+     ],
+     "link": "#s5-sync"
+    },
+    {
+     "id": "s5-5",
+     "type": "open",
+     "topic": "why the EEG does not show action potentials",
+     "q": "Why does the EEG show postsynaptic potentials and not action potentials?",
+     "model": "Action potentials are very fast, about 1 ms. They hardly ever happen at exactly the same moment, so they do not add up to one electric field. Their field also decreases faster with distance. Postsynaptic potentials last longer, so those of many neurons overlap and add up to a field that reaches the scalp.",
+     "points": [
+      "Action potentials are very short, so they do not add up",
+      "Their field decreases faster with distance",
+      "Postsynaptic potentials last longer, so they overlap and add up"
+     ],
+     "slides": [
+      20,
+      24
+     ],
+     "link": "#s5-why"
+    },
+    {
+     "id": "s5-6",
+     "type": "open",
+     "topic": "conditions for a visible EEG",
+     "q": "Which conditions must be met so that the activity of neurons can be seen in the EEG?",
+     "model": "A large population of neurons is needed, a thousand or more. They must be active at the same time (synchronized). They must have the same orientation, like the pyramidal cells of the cortex, which stand perpendicular to the surface. Then their fields add up and are strong enough to pass tissue and skull to the scalp.",
+     "points": [
+      "Many neurons (1,000 or more)",
+      "Synchronized, at the same time",
+      "Same orientation: pyramidal cells perpendicular to the surface",
+      "The field must be strong enough to pass the skull"
+     ],
+     "slides": [
+      22,
+      23,
+      24
+     ],
+     "link": "#s5-sync"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Electrodes and the 10/20 system",
+   "questions": [
+    {
+     "id": "s6-1",
+     "type": "mc",
+     "topic": "electrode names",
+     "q": "Where is the electrode T4?",
+     "options": [
+      {
+       "t": "Over the right temporal lobe"
+      },
+      {
+       "t": "Over the left temporal lobe",
+       "why": "Odd numbers are on the left. 4 is even."
+      },
+      {
+       "t": "Over the top of the head",
+       "why": "The top is Cz."
+      },
+      {
+       "t": "Over the right frontal lobe",
+       "why": "Frontal electrodes begin with F."
+      }
+     ],
+     "why": "T = temporal, even number = right side.",
+     "slides": [
+      25,
+      30
+     ],
+     "link": "#s6-names"
+    },
+    {
+     "id": "s6-2",
+     "type": "mc",
+     "topic": "meaning of 10/20",
+     "q": "What do the numbers 10 and 20 in \"10/20 system\" mean?",
+     "options": [
+      {
+       "t": "Percentages of the distances between fixed points"
+      },
+      {
+       "t": "The smallest and largest number of electrodes",
+       "why": "EEG arrays have 10 to more than 500 electrodes."
+      },
+      {
+       "t": "Distances in millimeters between electrodes",
+       "why": "Then the places would not fit heads of different sizes."
+      },
+      {
+       "t": "The minutes needed to put on the electrodes",
+       "why": "The name has nothing to do with time."
+      }
+     ],
+     "why": "Percentages fit every head size.",
+     "slides": [
+      30
+     ],
+     "link": "#s6-1020"
+    },
+    {
+     "id": "s6-3",
+     "type": "mc",
+     "topic": "skin preparation",
+     "q": "Why is the skin rubbed with abrasive paste?",
+     "options": [
+      {
+       "t": "It removes dead cells and lowers the impedance"
+      },
+      {
+       "t": "It removes the grease and disinfects the skin",
+       "why": "The grease is removed with alcohol."
+      },
+      {
+       "t": "It glues the electrode firmly to the skin",
+       "why": "That is the job of collodion or tape."
+      },
+      {
+       "t": "It makes the skin numb during the recording",
+       "why": "The recording does not hurt, so nothing must be numbed."
+      }
+     ],
+     "why": "Low impedance means a good contact and less noise.",
+     "slides": [
+      29
+     ],
+     "link": "#s6-prep"
+    },
+    {
+     "id": "s6-4",
+     "type": "mc",
+     "topic": "dry electrodes",
+     "q": "Which is a disadvantage of dry electrodes?",
+     "options": [
+      {
+       "t": "They can lose contact when the person moves"
+      },
+      {
+       "t": "They need a lot of conductive gel",
+       "why": "They work without any electrolyte."
+      },
+      {
+       "t": "They need a long skin preparation",
+       "why": "They need no skin preparation."
+      },
+      {
+       "t": "They do not fit common EEG systems",
+       "why": "Compatibility is one of their advantages."
+      }
+     ],
+     "why": "They depend on mechanical contact only. The second disadvantage is the limit of about 30 channels.",
+     "slides": [
+      27
+     ],
+     "link": "#s6-types"
+    },
+    {
+     "id": "s6-5",
+     "type": "open",
+     "topic": "10/20 system",
+     "q": "Describe the 10/20 system: the fixed points, the distances and the names.",
+     "model": "The electrodes are placed in standard positions. The distances between four fixed points of the skull are measured: nasion, inion, and the left and right preauricular points. The electrodes are placed at 10% and 20% of these distances, so the system fits every head. The letter of the name gives the brain area (F, C, T, P, O). Even numbers are on the right, odd numbers on the left.",
+     "points": [
+      "Four fixed points: nasion, inion, two preauricular points",
+      "Electrodes at 10% and 20% of the distances",
+      "Letter = brain area",
+      "Even = right, odd = left"
+     ],
+     "slides": [
+      25,
+      29,
+      30
+     ],
+     "link": "#s6-1020"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Amplifier and montages",
+   "questions": [
+    {
+     "id": "s7-1",
+     "type": "mc",
+     "topic": "differential amplifier",
+     "q": "What does a differential amplifier amplify?",
+     "options": [
+      {
+       "t": "The difference between its two inputs"
+      },
+      {
+       "t": "The sum of its two inputs",
+       "why": "Then the common hum would even double."
+      },
+      {
+       "t": "The larger one of its two inputs",
+       "why": "It does not choose. It subtracts."
+      },
+      {
+       "t": "Only the input of the electrode",
+       "why": "The second input, the reference, is always involved."
+      }
+     ],
+     "why": "What both inputs have in common disappears in the subtraction.",
+     "slides": [
+      26
+     ],
+     "link": "#s7-diff"
+    },
+    {
+     "id": "s7-2",
+     "type": "mc",
+     "topic": "gain of EEG amplifiers",
+     "q": "An EEG amplifier multiplies the signal by 10⁵. How large does a signal of 10 µV become?",
+     "options": [
+      {
+       "t": "1 V"
+      },
+      {
+       "t": "10 V",
+       "why": "That would be a factor of 10⁶."
+      },
+      {
+       "t": "0.01 V",
+       "why": "That would be a factor of 10³."
+      },
+      {
+       "t": "100 V",
+       "why": "That would be a factor of 10⁷."
+      }
+     ],
+     "why": "10 µV × 100,000 = 1,000,000 µV = 1 V.",
+     "slides": [
+      32
+     ],
+     "link": "#s7-amp"
+    },
+    {
+     "id": "s7-3",
+     "type": "mc",
+     "topic": "CMRR",
+     "q": "What does a high CMRR tell you about an amplifier?",
+     "options": [
+      {
+       "t": "It removes signals common to both inputs very well"
+      },
+      {
+       "t": "It makes all signals larger by a very high factor",
+       "why": "That is the gain."
+      },
+      {
+       "t": "It takes very many samples of the signal per second",
+       "why": "That is the sampling frequency of the A/D converter."
+      },
+      {
+       "t": "It keeps recording for a very long time without power",
+       "why": "This has nothing to do with the CMRR."
+      }
+     ],
+     "why": "CMRR stands for common-mode rejection ratio. The slide gives about 120 dB.",
+     "slides": [
+      32
+     ],
+     "link": "#s7-diff"
+    },
+    {
+     "id": "s7-4",
+     "type": "mc",
+     "topic": "bipolar montage",
+     "q": "How is each channel formed in a bipolar montage?",
+     "options": [
+      {
+       "t": "As the difference between two nearby electrodes"
+      },
+      {
+       "t": "As the difference to one common reference",
+       "why": "That is the unipolar montage."
+      },
+      {
+       "t": "As the difference to the mean of all electrodes",
+       "why": "That is the average reference."
+      },
+      {
+       "t": "As the mean value of two nearby electrodes",
+       "why": "It is a difference, not a mean."
+      }
+     ],
+     "why": "What both neighbors have in common, also the reference, cancels.",
+     "slides": [
+      31
+     ],
+     "link": "#s7-mont"
+    },
+    {
+     "id": "s7-5",
+     "type": "open",
+     "topic": "three montages",
+     "q": "Name the three standard montages and explain how each channel is formed.",
+     "model": "Unipolar (common reference): every electrode is measured against the same reference electrode. Bipolar: every channel is the potential difference between two nearby electrodes, so the effect of the reference cancels. Average reference: the average potential of all channels is subtracted from each channel, so the error is averaged over all channels.",
+     "points": [
+      "Unipolar: all against the same reference",
+      "Bipolar: difference of two nearby electrodes",
+      "Average reference: minus the mean of all channels"
+     ],
+     "slides": [
+      26,
+      31
+     ],
+     "link": "#s7-mont"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "Noise and how to avoid it",
+   "questions": [
+    {
+     "id": "s8-1",
+     "type": "mc",
+     "topic": "sweat artifact",
+     "q": "The baseline of the EEG sways slowly up and down. What is the most likely cause?",
+     "options": [
+      {
+       "t": "Sweat under the electrodes"
+      },
+      {
+       "t": "A pacemaker in the chest",
+       "why": "This gives very strong, regular pulses."
+      },
+      {
+       "t": "The 50 Hz of the power line",
+       "why": "This gives fast, even fuzz."
+      },
+      {
+       "t": "The peaks of the heartbeat",
+       "why": "This gives sharp peaks about every 0.8 s."
+      }
+     ],
+     "why": "Sweat changes the electrochemical balance under the electrode and shifts the baseline.",
+     "slides": [
+      36
+     ],
+     "link": "#s8-four"
+    },
+    {
+     "id": "s8-2",
+     "type": "mc",
+     "topic": "the eye as a dipole",
+     "q": "Which statement about the eye is correct?",
+     "options": [
+      {
+       "t": "The cornea is positive, the retina negative"
+      },
+      {
+       "t": "The cornea is negative, the retina positive",
+       "why": "It is the other way round."
+      },
+      {
+       "t": "Both are positive, the lens is negative",
+       "why": "The eye is a dipole between front and back."
+      },
+      {
+       "t": "The eye has a voltage only when it moves",
+       "why": "The voltage is always there. Movement makes it visible in the EEG."
+      }
+     ],
+     "why": "The difference is several mV. When the eye moves, the potentials on the scalp change.",
+     "slides": [
+      38
+     ],
+     "link": "#s8-eye"
+    },
+    {
+     "id": "s8-3",
+     "type": "mc",
+     "topic": "Bell's phenomenon",
+     "q": "What is Bell's phenomenon?",
+     "options": [
+      {
+       "t": "The eye moves up and outward when you try to close it"
+      },
+      {
+       "t": "The eye moves down and inward when you try to close it",
+       "why": "The direction is upward and outward."
+      },
+      {
+       "t": "The pupil gets smaller when a bright light shines into it",
+       "why": "That is the light reflex of the pupil."
+      },
+      {
+       "t": "The eyelid shakes when the person is very tired",
+       "why": "That has nothing to do with Bell's phenomenon."
+      }
+     ],
+     "why": "The positive cornea comes closer to the frontal electrodes, so a blink is visible in the EEG.",
+     "slides": [
+      39
+     ],
+     "link": "#s8-eye"
+    },
+    {
+     "id": "s8-4",
+     "type": "mc",
+     "topic": "magnetic interference",
+     "q": "Why is magnetic interference from a normal power cable usually weak?",
+     "options": [
+      {
+       "t": "The two wires carry opposite currents, so their fields cancel"
+      },
+      {
+       "t": "Magnetic fields cannot pass through the skin and the skull",
+       "why": "Magnetic fields pass through the body easily."
+      },
+      {
+       "t": "The current in a normal cable is direct and does not change",
+       "why": "It is alternating current with 50 Hz."
+      },
+      {
+       "t": "The Faraday room is built mainly to stop these fields",
+       "why": "The room is built against electric and high-frequency fields."
+      }
+     ],
+     "why": "The wires are parallel and close to each other.",
+     "slides": [
+      42
+     ],
+     "link": "#s8-mag"
+    },
+    {
+     "id": "s8-5",
+     "type": "open",
+     "topic": "reducing interference",
+     "q": "Give five measures that reduce noise in an EEG recording.",
+     "model": "Record in a Faraday room. Always ground the instruments. Use shielded cables. Repair or replace worn-out electrodes. Avoid fluorescent lamps within 2 m. Keep power cables away from the electrode cables. Keep the person away from transformers. Ask the person not to move or talk.",
+     "points": [
+      "First correct measure",
+      "Second correct measure",
+      "Third correct measure",
+      "Fourth correct measure",
+      "Fifth correct measure"
+     ],
+     "slides": [
+      43
+     ],
+     "link": "#s8-avoid"
+    },
+    {
+     "id": "s8-6",
+     "type": "open",
+     "topic": "electric interference",
+     "q": "Explain how a power cable in the room can disturb an EEG, and compare the size with the EEG.",
+     "model": "A power cable (220 V, 50 Hz) has an electric field around it. It creates an interference potential in the body of a person nearby, without any contact. At a distance of 1 m from an unshielded cable the person has an alternating voltage of about 20 V. This is about one million times higher than the EEG.",
+     "points": [
+      "The electric field of the cable (220 V, 50 Hz) acts on the body",
+      "It creates an alternating voltage of about 20 V at 1 m",
+      "This is about a million times the EEG"
+     ],
+     "slides": [
+      41
+     ],
+     "link": "#s8-mains"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "Pre-processing",
+   "questions": [
+    {
+     "id": "s9-1",
+     "type": "mc",
+     "topic": "Nyquist rule",
+     "q": "You want to analyze frequencies up to 40 Hz. What is the lowest sampling frequency according to the Nyquist rule?",
+     "options": [
+      {
+       "t": "80 Hz"
+      },
+      {
+       "t": "40 Hz",
+       "why": "This gives only one point per wave."
+      },
+      {
+       "t": "20 Hz",
+       "why": "You need more points than the frequency, not fewer."
+      },
+      {
+       "t": "400 Hz",
+       "why": "This works, but it is much more than the minimum."
+      }
+     ],
+     "why": "At least twice the highest frequency: 2 × 40 = 80 Hz.",
+     "slides": [
+      45
+     ],
+     "link": "#s9-res"
+    },
+    {
+     "id": "s9-2",
+     "type": "mc",
+     "topic": "reason for resampling",
+     "q": "Why is the sampling frequency often reduced before the analysis?",
+     "options": [
+      {
+       "t": "To have less data and faster processing"
+      },
+      {
+       "t": "To make the time accuracy even better",
+       "why": "Fewer points make the time accuracy worse."
+      },
+      {
+       "t": "To remove the eye artifacts from the data",
+       "why": "That is the job of ICA."
+      },
+      {
+       "t": "To make the brain signal larger",
+       "why": "That is the job of the amplifier."
+      }
+     ],
+     "why": "High time accuracy costs large files and slow calculations.",
+     "slides": [
+      45
+     ],
+     "link": "#s9-res"
+    },
+    {
+     "id": "s9-3",
+     "type": "mc",
+     "topic": "passband",
+     "q": "A filter has a passband of 1–35 Hz. What happens to hum at 50 Hz?",
+     "options": [
+      {
+       "t": "It is removed"
+      },
+      {
+       "t": "It passes unchanged",
+       "why": "Only frequencies from 1 to 35 Hz pass."
+      },
+      {
+       "t": "It is moved to 35 Hz",
+       "why": "A filter weakens frequencies. It does not move them."
+      },
+      {
+       "t": "It becomes larger",
+       "why": "A filter does not amplify the hum."
+      }
+     ],
+     "why": "50 Hz is outside the passband, so it is attenuated.",
+     "slides": [
+      46,
+      50
+     ],
+     "link": "#s9-filt"
+    },
+    {
+     "id": "s9-4",
+     "type": "mc",
+     "topic": "FIR and IIR",
+     "q": "What does IIR stand for?",
+     "options": [
+      {
+       "t": "Infinite impulse response"
+      },
+      {
+       "t": "Internal impulse rejection",
+       "why": "No such filter type."
+      },
+      {
+       "t": "Integrated input resistance",
+       "why": "This sounds like an amplifier property. It is invented."
+      },
+      {
+       "t": "Independent impulse removal",
+       "why": "This mixes it up with ICA."
+      }
+     ],
+     "why": "The slide says \"continuous\", but the letters stand for infinite impulse response. FIR is finite.",
+     "slides": [
+      46
+     ],
+     "link": "#s9-filt"
+    },
+    {
+     "id": "s9-5",
+     "type": "mc",
+     "topic": "detrending",
+     "q": "How do you remove a trend?",
+     "options": [
+      {
+       "t": "Fit a least-squares line and subtract it"
+      },
+      {
+       "t": "Fit a least-squares line and add it to the data",
+       "why": "Adding the line would double the drift."
+      },
+      {
+       "t": "Subtract the average of all electrodes from it",
+       "why": "That is re-referencing."
+      },
+      {
+       "t": "Delete the part of the data that drifts away",
+       "why": "Then you would lose brain signal without need."
+      }
+     ],
+     "why": "The line follows the slow drift. After the subtraction the signal swings around zero.",
+     "slides": [
+      48
+     ],
+     "link": "#s9-trend"
+    },
+    {
+     "id": "s9-6",
+     "type": "open",
+     "topic": "re-referencing and filtering",
+     "q": "Explain re-referencing and filtering in EEG pre-processing.",
+     "model": "Re-referencing: the values of all sensors are calculated again against the average of all electrodes or against specific ones, usually the mastoids. Then the result does not depend on the original reference. Filtering: a digital filter weakens a signal differently for each frequency. Passband frequencies pass unchanged, stopband frequencies are removed. There are FIR and IIR filters.",
+     "points": [
+      "Re-referencing: new reference, average or mastoids",
+      "Purpose: the result does not depend on the reference",
+      "Filtering: each frequency is attenuated differently; the passband passes",
+      "Two types: FIR and IIR"
+     ],
+     "slides": [
+      45,
+      46
+     ],
+     "link": "#s9-ref"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "ICA, last cleaning and features",
+   "questions": [
+    {
+     "id": "s10-1",
+     "type": "mc",
+     "topic": "assumption of ICA",
+     "q": "Which assumption does ICA make about the sources?",
+     "options": [
+      {
+       "t": "They are statistically independent"
+      },
+      {
+       "t": "They all have the same frequency",
+       "why": "ICA does not use such an assumption."
+      },
+      {
+       "t": "They all have the same strength",
+       "why": "The strengths may be very different."
+      },
+      {
+       "t": "They are active one after another",
+       "why": "They may be active at the same time."
+      }
+     ],
+     "why": "This assumption makes it possible to find the unmixing matrix.",
+     "slides": [
+      51
+     ],
+     "link": "#s10-ica"
+    },
+    {
+     "id": "s10-2",
+     "type": "mc",
+     "topic": "matrices of ICA",
+     "q": "In ICA, what does the matrix W do?",
+     "options": [
+      {
+       "t": "It turns the recorded signals into components"
+      },
+      {
+       "t": "It turns the sources into the recorded signals",
+       "why": "That is the mixing matrix A: x = A·s."
+      },
+      {
+       "t": "It turns the components into frequencies",
+       "why": "That is a spectral analysis."
+      },
+      {
+       "t": "It turns the electrodes into a scalp map",
+       "why": "A map can be drawn for a component, but this is not W."
+      }
+     ],
+     "why": "u = W·x. W is the unmixing matrix.",
+     "slides": [
+      51
+     ],
+     "link": "#s10-ica"
+    },
+    {
+     "id": "s10-3",
+     "type": "mc",
+     "topic": "choosing the components to remove",
+     "q": "Which ICA component would you remove?",
+     "options": [
+      {
+       "t": "One that is highly correlated with the EOG"
+      },
+      {
+       "t": "One that comes from the occipital cortex",
+       "why": "This is brain activity. You want to keep it."
+      },
+      {
+       "t": "One that has the smallest amplitude",
+       "why": "Small does not mean artifact."
+      },
+      {
+       "t": "One that was found first by the program",
+       "why": "The order of the components has no meaning."
+      }
+     ],
+     "why": "The EOG records the eyes. A component that follows it is an eye artifact.",
+     "slides": [
+      52
+     ],
+     "link": "#s10-ica"
+    },
+    {
+     "id": "s10-4",
+     "type": "mc",
+     "topic": "bad channel",
+     "q": "One electrode recorded only noise. How can its channel be repaired?",
+     "options": [
+      {
+       "t": "By interpolation from the other channels"
+      },
+      {
+       "t": "By baseline removal in this channel",
+       "why": "This only shifts the line up or down."
+      },
+      {
+       "t": "By a stronger amplifier for this channel",
+       "why": "The noise would become larger too."
+      },
+      {
+       "t": "By resampling at a higher frequency",
+       "why": "More points of noise are still noise."
+      }
+     ],
+     "why": "The value is estimated from the neighbors.",
+     "slides": [
+      54
+     ],
+     "link": "#s10-more"
+    },
+    {
+     "id": "s10-5",
+     "type": "open",
+     "topic": "ICA against eye artifacts",
+     "q": "Explain how ICA is used to remove eye artifacts from the EEG.",
+     "model": "Each electrode records a mixture of brain signals and artifacts. ICA separates this multi-variable signal into components. It assumes that the sources are statistically independent. The components that are artifacts are found by their characteristics, for example a high correlation with the EOG. They are removed. The remaining components are the cleaned EEG.",
+     "points": [
+      "Electrodes record a mixture of sources",
+      "ICA separates it into components",
+      "Assumption: statistical independence",
+      "Components correlated with the EOG are removed"
+     ],
+     "slides": [
+      51,
+      52
+     ],
+     "link": "#s10-ica"
+    },
+    {
+     "id": "s10-6",
+     "type": "open",
+     "topic": "features of the EEG",
+     "q": "Name three ways to describe the features of an EEG signal.",
+     "model": "First, the morphology: the shape of the signal. Second, the potential as a time series: the voltage at each moment. Third, specific waveforms called rhythms. Their main feature is the frequencies of the harmonics they are composed of, the spectral components.",
+     "points": [
+      "Signal morphology (shape)",
+      "Potential as a time series",
+      "Rhythms, described by their frequencies (spectral components)"
+     ],
+     "slides": [
+      55
+     ],
+     "link": "#s10-feat"
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "Final exam",
+   "questions": [
+    {
+     "id": "exam-1",
+     "type": "mc",
+     "topic": "electrophysiology",
+     "q": "What does electrophysiology study?",
+     "options": [
+      {
+       "t": "The electrical properties of cells and tissues"
+      },
+      {
+       "t": "The chemical structure of the neurotransmitters",
+       "why": "This is a topic of chemistry."
+      },
+      {
+       "t": "The mechanical forces of muscles and joints",
+       "why": "This is biomechanics."
+      },
+      {
+       "t": "The blood supply of the brain and the heart",
+       "why": "This is a topic of circulation."
+      }
+     ],
+     "why": "It measures voltage and current, from a single channel to a whole organ.",
+     "slides": [
+      3
+     ],
+     "link": "#s1-bio",
+     "section": "s1"
+    },
+    {
+     "id": "exam-2",
+     "type": "mc",
+     "topic": "animal electricity",
+     "q": "Who used the term \"animal electricity\"?",
+     "options": [
+      {
+       "t": "Galvani"
+      },
+      {
+       "t": "Volta",
+       "why": "He said that the metals make the current."
+      },
+      {
+       "t": "D'Arsonval",
+       "why": "His name belongs to a galvanometer."
+      },
+      {
+       "t": "Bell",
+       "why": "His name belongs to the movement of the eye."
+      }
+     ],
+     "why": "Galvani thought that an electric liquid activates the muscles.",
+     "slides": [
+      4
+     ],
+     "link": "#s1-hist",
+     "section": "s1"
+    },
+    {
+     "id": "exam-3",
+     "type": "mc",
+     "topic": "semi-permeable membrane",
+     "q": "What makes the cell membrane semi-permeable?",
+     "options": [
+      {
+       "t": "Proteins that work as channels and pumps"
+      },
+      {
+       "t": "Holes between the heads of the phospholipids",
+       "why": "The double layer itself does not let ions pass."
+      },
+      {
+       "t": "The water that surrounds the cell on both sides",
+       "why": "Water does not decide which ions pass."
+      },
+      {
+       "t": "The negative charge inside the cell at rest",
+       "why": "The charge is a result, not the cause."
+      }
+     ],
+     "why": "The lipid layer blocks ions. The proteins let selected ones through.",
+     "slides": [
+      8,
+      9
+     ],
+     "link": "#s2-mem",
+     "section": "s2"
+    },
+    {
+     "id": "exam-4",
+     "type": "mc",
+     "topic": "membrane circuit in depolarization",
+     "q": "In the circuit on slide 10 the sodium switch closes. Why does the inside become positive?",
+     "options": [
+      {
+       "t": "The sodium path has the smallest resistance"
+      },
+      {
+       "t": "The sodium path has the largest voltage source",
+       "why": "70 mV is even smaller than the 89 mV of potassium."
+      },
+      {
+       "t": "The potassium path is cut at the same moment",
+       "why": "It stays connected in the circuit."
+      },
+      {
+       "t": "The outside is connected to a positive battery",
+       "why": "The outside stays at 0 mV."
+      }
+     ],
+     "why": "1.1 against 25, 47 and 1000: most current flows through the sodium path, so its battery decides.",
+     "slides": [
+      10
+     ],
+     "link": "#s2-circ",
+     "section": "s2"
+    },
+    {
+     "id": "exam-5",
+     "type": "mc",
+     "topic": "functions of the brainstem",
+     "q": "Which function is controlled by the brainstem?",
+     "options": [
+      {
+       "t": "Breathing"
+      },
+      {
+       "t": "Arithmetic",
+       "why": "This belongs to the parietal lobe."
+      },
+      {
+       "t": "Language",
+       "why": "This belongs to the temporal lobe."
+      },
+      {
+       "t": "Problem solving",
+       "why": "This belongs to the frontal lobe."
+      }
+     ],
+     "why": "The brainstem controls automatic processes.",
+     "slides": [
+      16
+     ],
+     "link": "#s3-parts",
+     "section": "s3"
+    },
+    {
+     "id": "exam-6",
+     "type": "mc",
+     "topic": "motor and sensory cortex",
+     "q": "Which area of the cortex is responsible for sensations such as touch?",
+     "options": [
+      {
+       "t": "The sensory cortex, at the front of the parietal lobe"
+      },
+      {
+       "t": "The motor cortex, at the back of the frontal lobe",
+       "why": "It controls movement."
+      },
+      {
+       "t": "The visual area, at the back of the occipital lobe",
+       "why": "It processes what we see."
+      },
+      {
+       "t": "The language area, at the side of the temporal lobe",
+       "why": "It processes language."
+      }
+     ],
+     "why": "The sensory cortex lies directly behind the motor cortex.",
+     "slides": [
+      17
+     ],
+     "link": "#s3-parts",
+     "section": "s3"
+    },
+    {
+     "id": "exam-7",
+     "type": "mc",
+     "topic": "summing synaptic inputs",
+     "q": "A neuron gets excitatory and inhibitory inputs at the same time. When does it fire?",
+     "options": [
+      {
+       "t": "When the sum reaches the threshold"
+      },
+      {
+       "t": "When there is any excitatory input",
+       "why": "One small input is usually not enough."
+      },
+      {
+       "t": "When there is no inhibitory input at all",
+       "why": "It can fire in spite of some inhibition, if the excitation is strong enough."
+      },
+      {
+       "t": "When both inputs are equally strong",
+       "why": "Then they cancel each other."
+      }
+     ],
+     "why": "All postsynaptic potentials are added up.",
+     "slides": [
+      19,
+      20
+     ],
+     "link": "#s4-sum",
+     "section": "s4"
+    },
+    {
+     "id": "exam-8",
+     "type": "mc",
+     "topic": "neural circuit",
+     "q": "What is a neural circuit?",
+     "options": [
+      {
+       "t": "A group of connected neurons"
+      },
+      {
+       "t": "A single neuron with its axon",
+       "why": "One neuron alone is not a circuit."
+      },
+      {
+       "t": "The gap between two neurons",
+       "why": "That is the synaptic cleft."
+      },
+      {
+       "t": "The electrical model of a membrane",
+       "why": "That is the equivalent circuit."
+      }
+     ],
+     "why": "Neurons that are connected and work together form a neural circuit.",
+     "slides": [
+      18
+     ],
+     "link": "#s4-neuron",
+     "section": "s4"
+    },
+    {
+     "id": "exam-9",
+     "type": "mc",
+     "topic": "pyramidal cell as a dipole",
+     "q": "Why does the field of the pyramidal cells have a stable direction?",
+     "options": [
+      {
+       "t": "They all stand side by side at a right angle to the surface"
+      },
+      {
+       "t": "They all lie flat along the surface of the scalp",
+       "why": "They are in the cortex and stand upright."
+      },
+      {
+       "t": "They all fire their action potentials at once",
+       "why": "The direction comes from the position of the cells, not from their timing."
+      },
+      {
+       "t": "They are all in the brainstem, close together",
+       "why": "They are in the cortex."
+      }
+     ],
+     "why": "Dendrites toward the surface, cell body deeper.",
+     "slides": [
+      23
+     ],
+     "link": "#s5-pyr",
+     "section": "s5"
+    },
+    {
+     "id": "exam-10",
+     "type": "mc",
+     "topic": "averages of many neurons",
+     "q": "What does one EEG electrode on the scalp record?",
+     "options": [
+      {
+       "t": "The average activity of thousands of neurons"
+      },
+      {
+       "t": "The activity of the one neuron directly below it",
+       "why": "One neuron is far too weak to be seen."
+      },
+      {
+       "t": "The action potentials of the nearest axon",
+       "why": "They do not reach the scalp."
+      },
+      {
+       "t": "The activity of the whole brainstem",
+       "why": "Deep structures are hardly visible."
+      }
+     ],
+     "why": "EEGs are averages over large populations of cells.",
+     "slides": [
+      24
+     ],
+     "link": "#s5-sync",
+     "section": "s5"
+    },
+    {
+     "id": "exam-11",
+     "type": "mc",
+     "topic": "electrode names",
+     "q": "Which electrode is on the left side of the head?",
+     "options": [
+      {
+       "t": "F3"
+      },
+      {
+       "t": "F4",
+       "why": "Even numbers are on the right."
+      },
+      {
+       "t": "Cz",
+       "why": "z means the midline."
+      },
+      {
+       "t": "O2",
+       "why": "Even numbers are on the right."
+      }
+     ],
+     "why": "Odd numbers are on the left.",
+     "slides": [
+      25
+     ],
+     "link": "#s6-names",
+     "section": "s6"
+    },
+    {
+     "id": "exam-12",
+     "type": "mc",
+     "topic": "landmarks of the head",
+     "q": "Which point is NOT one of the four landmarks of the 10/20 system?",
+     "options": [
+      {
+       "t": "The vertex"
+      },
+      {
+       "t": "The nasion",
+       "why": "It is the dip between nose and forehead."
+      },
+      {
+       "t": "The inion",
+       "why": "It is the bump at the back of the skull."
+      },
+      {
+       "t": "The preauricular point",
+       "why": "There is one in front of each ear."
+      }
+     ],
+     "why": "The vertex (Cz) is found by measuring. It is the middle, not a starting point.",
+     "slides": [
+      29,
+      30
+     ],
+     "link": "#s6-1020",
+     "section": "s6"
+    },
+    {
+     "id": "exam-13",
+     "type": "mc",
+     "topic": "order of amplification and digitizing",
+     "q": "What is the correct order in a modern EEG system?",
+     "options": [
+      {
+       "t": "Electrode, amplifier, A/D converter, computer"
+      },
+      {
+       "t": "Electrode, A/D converter, amplifier, computer",
+       "why": "The text of slide 26 suggests this, but the signal must be amplified first."
+      },
+      {
+       "t": "Amplifier, electrode, computer, A/D converter",
+       "why": "The signal starts at the electrode."
+      },
+      {
+       "t": "Electrode, computer, amplifier, A/D converter",
+       "why": "The computer needs numbers, so it comes last."
+      }
+     ],
+     "why": "A signal of some microvolts is too small to be digitized directly.",
+     "slides": [
+      32
+     ],
+     "link": "#s7-diff",
+     "section": "s7"
+    },
+    {
+     "id": "exam-14",
+     "type": "mc",
+     "topic": "fault in the reference electrode",
+     "q": "In a unipolar montage the same peaks appear in every channel. What is the most likely cause?",
+     "options": [
+      {
+       "t": "The common reference electrode picks up the peaks"
+      },
+      {
+       "t": "One of the scalp electrodes picks up the peaks",
+       "why": "Then only one channel would show them."
+      },
+      {
+       "t": "The brain produces the peaks everywhere at once",
+       "why": "Identical peaks in all channels point to the common part, the reference."
+      },
+      {
+       "t": "The computer displays the channels in wrong order",
+       "why": "The order does not create peaks."
+      }
+     ],
+     "why": "The reference is subtracted from every channel, so its error is in all of them.",
+     "slides": [
+      31
+     ],
+     "link": "#s7-mont",
+     "section": "s7"
+    },
+    {
+     "id": "exam-15",
+     "type": "mc",
+     "topic": "heart artifact",
+     "q": "Sharp peaks appear in the EEG about every 0.8 s. What is the cause?",
+     "options": [
+      {
+       "t": "The heart"
+      },
+      {
+       "t": "The eyes",
+       "why": "Blinks are broad bumps without a fixed period."
+      },
+      {
+       "t": "The power line",
+       "why": "It has a period of 0.02 s."
+      },
+      {
+       "t": "Sweat",
+       "why": "It gives a slow, irregular sway."
+      }
+     ],
+     "why": "0.8 s is the period of the heartbeat.",
+     "slides": [
+      37,
+      40
+     ],
+     "link": "#s8-four",
+     "section": "s8"
+    },
+    {
+     "id": "exam-16",
+     "type": "mc",
+     "topic": "Faraday room",
+     "q": "Against which interference does a Faraday room help?",
+     "options": [
+      {
+       "t": "Electric and high-frequency fields"
+      },
+      {
+       "t": "Eye movements and blinks",
+       "why": "They come from the person inside the room."
+      },
+      {
+       "t": "The heartbeat of the person",
+       "why": "It comes from inside the room."
+      },
+      {
+       "t": "Sweat under the electrodes",
+       "why": "It is an electrode problem."
+      }
+     ],
+     "why": "It keeps electric and radio fields outside.",
+     "slides": [
+      43
+     ],
+     "link": "#s8-avoid",
+     "section": "s8"
+    },
+    {
+     "id": "exam-17",
+     "type": "mc",
+     "topic": "Nyquist rule in an example",
+     "q": "An EEG is resampled to 256 Hz. Up to which frequency can it be analyzed at most?",
+     "options": [
+      {
+       "t": "128 Hz"
+      },
+      {
+       "t": "256 Hz",
+       "why": "The sampling frequency must be at least twice the frequency."
+      },
+      {
+       "t": "512 Hz",
+       "why": "This is higher than the sampling frequency."
+      },
+      {
+       "t": "35 Hz",
+       "why": "This was the upper limit of the filter in the example, not of the sampling."
+      }
+     ],
+     "why": "Half of the sampling frequency: 256 / 2 = 128 Hz.",
+     "slides": [
+      45,
+      50
+     ],
+     "link": "#s9-res",
+     "section": "s9"
+    },
+    {
+     "id": "exam-18",
+     "type": "mc",
+     "topic": "purpose of detrending",
+     "q": "Which problem does detrending solve?",
+     "options": [
+      {
+       "t": "A slow drift of the signal in one direction"
+      },
+      {
+       "t": "A fast hum at the power line frequency",
+       "why": "That is removed with a filter."
+      },
+      {
+       "t": "A bump whenever the person blinks",
+       "why": "That is removed with ICA."
+      },
+      {
+       "t": "A reference electrode with bad contact",
+       "why": "That is improved with re-referencing."
+      }
+     ],
+     "why": "Trends distort the analysis in time and frequency.",
+     "slides": [
+      48
+     ],
+     "link": "#s9-trend",
+     "section": "s9"
+    },
+    {
+     "id": "exam-19",
+     "type": "mc",
+     "topic": "rhythms",
+     "q": "What is the main feature of an EEG rhythm?",
+     "options": [
+      {
+       "t": "The frequencies it is composed of"
+      },
+      {
+       "t": "The electrode it was recorded with",
+       "why": "The place can be interesting, but it does not define a rhythm."
+      },
+      {
+       "t": "The time of day it was recorded",
+       "why": "This does not define a rhythm."
+      },
+      {
+       "t": "The number of channels it appears in",
+       "why": "This does not define a rhythm."
+      }
+     ],
+     "why": "These are its spectral components.",
+     "slides": [
+      55
+     ],
+     "link": "#s10-feat",
+     "section": "s10"
+    },
+    {
+     "id": "exam-20",
+     "type": "mc",
+     "topic": "noisy time windows",
+     "q": "A person moved the jaw for one second, and all channels show EMG. What do the slides suggest?",
+     "options": [
+      {
+       "t": "Remove this time window from the data"
+      },
+      {
+       "t": "Interpolate all channels from their neighbors",
+       "why": "This works for a single bad channel. Here the neighbors are bad too."
+      },
+      {
+       "t": "Subtract the baseline from all channels",
+       "why": "This does not remove fast muscle activity."
+      },
+      {
+       "t": "Record all channels with a lower gain",
+       "why": "The muscle signal would shrink together with the EEG."
+      }
+     ],
+     "why": "Removing noisy windows is one of the additional steps, for example for EMG.",
+     "slides": [
+      53
+     ],
+     "link": "#s10-more",
+     "section": "s10"
+    },
+    {
+     "id": "exam-21",
+     "type": "open",
+     "topic": "equivalent circuit",
+     "q": "What do the elements R, E and I stand for in the equivalent circuit of the cell membrane? What changes from rest to depolarization?",
+     "model": "R is the resistance of the membrane for one kind of ion: the more permeable, the smaller. E is a voltage source that comes from the concentration difference of this ion. I is the flow of this ion through the membrane. At rest the sodium path is open-circuited and the inside is negative, about −85 mV. In depolarization the sodium path is connected and the inside becomes positive, about +60 mV.",
+     "points": [
+      "R: resistance (permeability) for one ion",
+      "E: voltage source from the ion concentration",
+      "I: ion flow through the membrane",
+      "The sodium path is connected and the inside becomes positive"
+     ],
+     "slides": [
+      10
+     ],
+     "link": "#s2-circ",
+     "section": "s2"
+    },
+    {
+     "id": "exam-22",
+     "type": "open",
+     "topic": "three parts of the brain",
+     "q": "Name the three basic parts of the brain and the main function of each.",
+     "model": "The cerebellum regulates fine movements, posture and balance. The brainstem controls automatic processes such as heartbeat and breathing. The cerebrum with its cortex is responsible for higher functions, such as conscious thinking and processing of the senses.",
+     "points": [
+      "Cerebellum: fine movement, posture, balance",
+      "Brainstem: automatic processes such as heartbeat and breathing",
+      "Cerebrum / cortex: higher functions such as thinking and the senses"
+     ],
+     "slides": [
+      15,
+      16,
+      17
+     ],
+     "link": "#s3-parts",
+     "section": "s3"
+    },
+    {
+     "id": "exam-23",
+     "type": "open",
+     "topic": "origin of the EEG",
+     "q": "Explain how the EEG is generated, from the synapse to the scalp.",
+     "model": "Neurotransmitters cause postsynaptic potentials in the neurons. One of them is too small to be noticed. The pyramidal cells of the cortex have the same orientation, perpendicular to the surface. When a thousand or more of them are active at the same time, their electric fields add up. The field spreads through brain tissue, skull and skin to the scalp, where electrodes measure it. Action potentials do not contribute directly, because they are too short to add up.",
+     "points": [
+      "Postsynaptic potentials are the source",
+      "Pyramidal cells of the cortex with the same orientation",
+      "Many cells, synchronized, so the fields add up",
+      "The field passes tissue and skull and is measured at the scalp"
+     ],
+     "slides": [
+      20,
+      22,
+      23,
+      24
+     ],
+     "link": "#s5-pyr",
+     "section": "s5"
+    },
+    {
+     "id": "exam-24",
+     "type": "open",
+     "topic": "differential amplifier",
+     "q": "Why is each EEG channel recorded with a differential amplifier?",
+     "model": "The EEG is only some microvolts, but the body also picks up much larger interference, such as the 50 Hz of the power line. A differential amplifier has two inputs with one electrode each. It amplifies only the difference between them. The interference is almost the same at both inputs, so it is rejected. The common-mode rejection ratio is about 120 dB.",
+     "points": [
+      "The EEG is very small and the interference is large",
+      "Two inputs; only the difference is amplified",
+      "What is common to both inputs is rejected",
+      "High CMRR, about 120 dB"
+     ],
+     "slides": [
+      26,
+      32
+     ],
+     "link": "#s7-diff",
+     "section": "s7"
+    },
+    {
+     "id": "exam-25",
+     "type": "open",
+     "topic": "sources of noise",
+     "q": "Name three groups of noise in the EEG and explain one of them.",
+     "model": "Noise comes from the electrodes (position, movement, sweat), from other voltages of the body (heart, eyes), from electric and magnetic fields of currents nearby, and from high-frequency radio fields. Example: the eye is a dipole, the cornea is positive and the retina negative. When the eye moves, the potentials on the scalp change.",
+     "points": [
+      "First group",
+      "Second group",
+      "Third group",
+      "A correct explanation of one of them"
+     ],
+     "slides": [
+      35,
+      36,
+      37,
+      38,
+      41
+     ],
+     "link": "#s8-four",
+     "section": "s8"
+    },
+    {
+     "id": "exam-26",
+     "type": "open",
+     "topic": "pre-processing steps",
+     "q": "List five steps of EEG pre-processing and say briefly what each one does.",
+     "model": "Resampling reduces the sampling frequency, so there is less data. Re-referencing calculates the values against a new reference. Filtering keeps only the passband, for example 1–35 Hz. Detrending subtracts the least-squares line. ICA separates the signal into independent components, so eye artifacts can be removed. Also possible: baseline removal, removing noisy windows, interpolating bad channels.",
+     "points": [
+      "First step with its purpose",
+      "Second step with its purpose",
+      "Third step with its purpose",
+      "Fourth step with its purpose",
+      "Fifth step with its purpose"
+     ],
+     "slides": [
+      44,
+      45,
+      46,
+      48,
+      51
+     ],
+     "link": "#s9-pipe",
+     "section": "s9"
+    }
+   ]
+  }
+ ]
+}
