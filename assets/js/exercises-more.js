@@ -234,6 +234,9 @@ const TYPES = [
   { nr: "11", pts: 0.6, name: "Show it with formulas", use: ["eeg-ep", "background-highpass", "ml-bayes", "ml-backprop"] },
 ];
 /* the fixed tests: one exercise for each type. Test 1 has exactly last year's topics. */
+/* close to a question of last year: label "Similar to last year" */
+for (const id of "intro-echo background-echo background-noise ml-matrix ml-skew ml-roc".split(" ")) X.byId[id].near = true;
+
 const TESTS = [
   "mri-glm mri-grad emg-adc connectivity-lag mri-kspace ecg-six ecg-strip ecg-leads mri-recall emg-noise connectivity-granger eeg-ep",
   "mri-glm mri-grad intro-xray connectivity-lag ml-kinds ecg-six ecg-strip background-smooth ml-matrix emg-noise mri-beta eeg-ep",

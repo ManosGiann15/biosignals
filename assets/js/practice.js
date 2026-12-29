@@ -110,7 +110,7 @@
     const paint = [];
     const head = () => { const n = list.filter((e) => (all[e.id]?.best || 0) >= 0.85).length; if (toc) toc.textContent = n ? `${n}/${list.length}` : ""; paint.forEach((f) => f()); };
     const items = list.map((e) => {
-      const stat = html("span", "ex-stat", ""), body = h("div"), d = h("details", { className: "ex", id: "x-" + e.id }, h("summary", {}, html("span", "ex-name", `${e.title}${e.asked ? ' <span class="tag-asked">Asked last year</span>' : ""}`), html("span", "ex-kind", e.kind), stat), body);
+      const stat = html("span", "ex-stat", ""), body = h("div"), d = h("details", { className: "ex", id: "x-" + e.id }, h("summary", {}, html("span", "ex-name", `${e.title}${e.asked ? ' <span class="tag-asked">Asked last year</span>' : e.near ? ' <span class="tag-near">Similar to last year</span>' : ""}`), html("span", "ex-kind", e.kind), stat), body);
       paint.push(() => { const r = all[e.id] || {}; stat.textContent = r.best == null ? "not tried" : (r.best >= 0.85 ? "✓ " : "") + "best " + pc(r.best); });
       function draw(focus) {
         const r = (all[e.id] = all[e.id] || {}); if (r.seed == null) { Object.assign(r, { seed: newSeed(), ans: [], done: false, before: r.best }); save(); }
@@ -125,14 +125,20 @@
         body.replaceChildren(view, row); if (focus) { out.focus({ preventScroll: true }); d.scrollIntoView({ block: "start" }); }
       }
       d.addEventListener("toggle", () => { if (d.open && !body.childNodes.length) draw(); });
-      d.redraw = () => { body.replaceChildren(); if (d.open) draw(); };
+      d.redraw = (open) => { if (open) d.open = true; body.replaceChildren(); if (d.open) draw(); };
       return d;
+    });
+    /* <div id="here-eeg-avg"> in the notes: this exercise stands there, open, and the list has a link to it */
+    const rows = items.map((d, i) => {
+      const slot = document.getElementById("here-" + list[i].id); if (!slot) return d;
+      slot.replaceChildren(d); d.redraw(true);
+      return html("p", "ex-away", `<a href="#${d.id}">${list[i].title}</a> (in the notes above)`);
     });
     const wipe = button("Delete my practice results", false, () => {
       if (!confirm(`Delete your results of these ${lecs.map((l) => X.names[l]).join(", ")} exercises? This cannot be undone.`)) return;
       list.forEach((e) => delete all[e.id]); save(); items.forEach((d) => d.redraw()); head();
     });
-    root.replaceChildren(...(lecs.length > 1 ? lecs.flatMap((l) => [html("h2", "", X.names[l]), h("div", { className: "ex-list" }, ...items.filter((_, i) => list[i].lec === l))]) : items), h("p", { className: "ex-row" }, wipe)); head();
+    root.replaceChildren(...(lecs.length > 1 ? lecs.flatMap((l) => [html("h2", "", X.names[l]), h("div", { className: "ex-list" }, ...rows.filter((_, i) => list[i].lec === l))]) : rows), h("p", { className: "ex-row" }, wipe)); head();
     /* a link such as #x-ecg-strip opens the exercise */
     const jump = () => { const d = items.find((i) => "#" + i.id === location.hash); if (d) { d.open = true; d.scrollIntoView(); } };
     addEventListener("hashchange", jump); jump();

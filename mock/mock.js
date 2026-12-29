@@ -87,7 +87,7 @@
     const again = () => button("Choose the next test", true, () => { delete S.run; save(); draw(); scrollTo(0, 0); });
     const opens = Q.some((q) => q.x.parts.some((p) => p.t === "open"));
     root.replaceChildren(h("div", { className: "score" }, big, html("p", "", `${KIND[run.mode]}, ${min} minute${min > 1 ? "s" : ""}.` + (opens ? " <b>First tick the points of your written answers</b> in the questions below. The result then changes." : "")), h("div", { className: "table" }, h("table", {}, html("thead", "", "<tr><th>Question</th><th>Lecture</th><th>Points</th></tr>"), tb)), note, line, h("div", { className: "ex-row" }, copy, again())),
-      ...Q.map((q, i) => { const s = h("section", { className: "mock-q", id: "q" + nr(i) }, html("h2", "", `${nr(i)}. ${q.e.title}${q.e.asked ? ' <span class="tag-asked">Asked last year</span>' : ""}`), html("p", "muted", `Question type: ${q.type.name[0].toLowerCase() + q.type.name.slice(1)}.`)); s.append(Bio.showExercise(q.e, q.x, q.ans, { marked: true, base: "../", change: update })); return s; }), h("p", { className: "ex-row" }, again()));
+      ...Q.map((q, i) => { const s = h("section", { className: "mock-q", id: "q" + nr(i) }, html("h2", "", `${nr(i)}. ${q.e.title}${q.e.asked ? ' <span class="tag-asked">Asked last year</span>' : q.e.near ? ' <span class="tag-near">Similar to last year</span>' : ""}`), html("p", "muted", `Question type: ${q.type.name[0].toLowerCase() + q.type.name.slice(1)}.`)); s.append(Bio.showExercise(q.e, q.x, q.ans, { marked: true, base: "../", change: update })); return s; }), h("p", { className: "ex-row" }, again()));
     update();
   }
 

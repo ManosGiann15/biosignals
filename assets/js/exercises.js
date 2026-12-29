@@ -137,6 +137,18 @@ add("eeg", "ep", "Averaging of evoked potentials", WRITE, true, "#s10-ep", [], (
       pts: [`r<sub>i</sub>(t) = s<sub>i</sub>(t) + n<sub>i</sub>(t), with the meaning of the symbols`, `The average: (1/M) times the sum, with M = ${M}`, "Assumption: the evoked potential is identical each time", "Assumption: the noise is random and independent of the stimulus, with mean 0", "Result: E(r<sub>i</sub>(t)) = s(t)"] }],
     sol: ["Model of one recording → average → assumption for the signal → assumption for the noise → result.", "If you forget the formula: the whisper is always the same, the noise of the room is not."] };
 });
+add("eeg", "avg", "Averaging with numbers", CALC, false, "#s10-ep", [], (R) => {
+  const M = R.pick([4, 5]), s = [-R.int(3, 9), R.int(2, 8)], T = ["100 ms", "200 ms"], k = R.int(0, M - 1);
+  /* the noise adds up to 0, so that the average is exactly the evoked potential */
+  const n = s.map((v) => R.until(() => { const a = Array.from({ length: M - 1 }, () => R.int(-15, 15)); return [...a, -a.reduce((x, y) => x + y, 0)]; }, (a) => new Set(a).size === M && a.every((x) => Math.abs(x) >= 2 && Math.abs(x) <= 15 && x + v) && Math.max(...a.map(Math.abs)) > Math.abs(v)));
+  const r = n.map((a, j) => a.map((x) => x + s[j])), sum = r.map((a) => a.reduce((x, y) => x + y, 0)), list = (a) => a.map((v, i) => (i ? br(v) : fmt(v))).join(" + ");
+  return { d: { r, k }, q: `A person hears the same tone ${M} times. The table shows the recorded potential r after each tone. Calculate the evoked potential at both times.`,
+    fig: `<div class="table"><table><thead><tr><th>Recording</th>${T.map((t) => `<th>r at ${t}</th>`).join("")}</tr></thead><tbody>${r[0].map((v, i) => `<tr><th scope="row">${i + 1}</th><td>${fmt(v)} µV</td><td>${fmt(r[1][i])} µV</td></tr>`).join("")}</tbody></table></div>`,
+    parts: [{ t: "num", w: 2, f: T.map((t, j) => ({ l: `Evoked potential at ${t}`, u: "µV", v: s[j], tol: 0 })) },
+      { t: "num", w: 1, q: `Take your average as the evoked potential s. What was the noise n (with its sign) in recording ${k + 1} at 100 ms?`, f: [{ l: `Noise in recording ${k + 1}`, u: "µV", v: n[0][k], tol: 0 }] },
+      { ...one(R, "Why does the average show the evoked potential and not the noise?", "The evoked potential is the same each time, the noise is random with mean 0", "Equal values stay in the average. Random plus and minus values cancel.", [["The noise is smaller than the evoked potential", "It is the other way round. That is why you cannot see the evoked potential in one recording."], ["The noise is the same each time, so it can be subtracted", "If it were the same each time, it would stay in the average."], ["The average is a filter that removes all high frequencies", "Averaging does not look at the frequency. It keeps what is the same after each stimulus."]]), w: 1 }],
+    sol: [...T.map((t, j) => `At ${t}: ${list(r[j])} = ${fmt(sum[j])}. Divided by ${M}: <b>${fmt(s[j])} µV</b>.`), `Noise: r = s + n, so n = r − s = ${fmt(r[0][k])} − ${br(s[0])} = <b>${fmt(n[0][k])} µV</b>.`, `Check: all the noise values at 100 ms are ${n[0].map((v) => fmt(v)).join(", ")}. Their sum is 0. Here this is exact, in a real recording a small rest stays.`] };
+});
 add("eeg", "adc", "The smallest EEG change you can record", CALC, true, "#s7-adc", [], (R) => {
   const bits = R.pick([10, 12, 14, 16]), U = R.pick([1, 2.5, 5, 10]), g = R.pick([1000, 10000, 100000]), st = (2 * U * 1000) / (2 ** bits - 1), x = (st * 1000) / g;
   return { d: { bits, U, g }, q: `An EEG is amplified ${fmt(g)} times. Then a ${bits}-bit A/D converter with the range ±${U} V digitizes it. How large is one step of the converter? Which change of the EEG at the scalp does it stand for?`,
@@ -300,6 +312,8 @@ function score(p, a) {
 const total = (x, ans) => x.parts.reduce((s, p, i) => s + (p.w || 1) * score(p, ans[i]), 0) / x.parts.reduce((s, p) => s + (p.w || 1), 0);
 
 const byId = Object.fromEntries(L.map((e) => [e.id, e]));
+/* close to a question of last year: label "Similar to last year" */
+for (const id of "emg-gain emg-rate emg-speed ecg-back eeg-avg eeg-amp eeg-rate eeg-montage mri-beta mri-many connectivity-phase connectivity-gc".split(" ")) byId[id].near = true;
 const X = { list: L, byId, make: (id, seed) => byId[id].make(dice(seed)), dice, readings, right, score, total, fmt, kit: { one, fmt, sg, br, s3, rnd, dice, CALC, READ, ORDER, PICK, WHY, WRITE }, names: { emg: "EMG", ecg: "ECG", eeg: "EEG", mri: "MRI", connectivity: "Connectivity" } };
 if (node) module.exports = X; else window.Bio.exercises = X;
 })();

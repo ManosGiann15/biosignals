@@ -26,6 +26,9 @@
   --asked-ink: #3a0805;
   --asked-tag: #b3261e;
   --asked-tag-ink: #ffffff;
+  --near-bg: #ffdcb0;      /* "Similar to last year" */
+  --near-ink: #331a00;
+  --near-tag: #a34700;
   --good: #146c2e;
   --bad: #b3261e;
 
@@ -81,6 +84,9 @@
   --asked-ink: #ffebe8;
   --asked-tag: #ff9d94;
   --asked-tag-ink: #2b0503;
+  --near-bg: #623600;
+  --near-ink: #fff0de;
+  --near-tag: #ffb45e;
   --good: #7ddb95;
   --bad: #ff9d94;
   --c-na: #f59a4a;
@@ -198,19 +204,23 @@ section.topic > h2 { border-top: 3px solid var(--ink); padding-top: 1.25rem; }
 .ref { display: inline-block; font-size: .875rem; line-height: 1.3; font-weight: 500; letter-spacing: 0; color: var(--ink-2); background: var(--panel); border-radius: 5px; padding: .1rem .45rem; vertical-align: .1em; white-space: nowrap; }
 
 /* four kinds of box, told apart by label and shape as well as tone */
-.exam, .beyond, .watch, .asked { padding: 1rem 1.2rem; margin: 1.5rem 0; border-radius: 10px; }
-.exam > :last-child, .beyond > :last-child, .watch > :last-child, .asked > :last-child { margin-bottom: 0; }
-.exam > b:first-child, .beyond > b:first-child, .watch > b:first-child, .asked > b:first-child { display: block; margin-bottom: .3rem; }
+.exam, .beyond, .watch, .asked, .near { padding: 1rem 1.2rem; margin: 1.5rem 0; border-radius: 10px; }
+.exam > :last-child, .beyond > :last-child, .watch > :last-child, .asked > :last-child, .near > :last-child { margin-bottom: 0; }
+.exam > b:first-child, .beyond > b:first-child, .watch > b:first-child, .asked > b:first-child, .near > b:first-child { display: block; margin-bottom: .3rem; }
 .exam { background: var(--exam-bg); color: var(--exam-ink); }
 .exam .ref { background: transparent; color: inherit; padding-left: 0; }
 .beyond { border: 1.5px dashed var(--control); }
 .watch { border: 2px solid var(--ink); }
 .watch > b:first-child::before { content: "⚠ "; }
 .asked { background: var(--asked-bg); color: var(--asked-ink); border-left: 7px solid var(--asked-tag); }
+.near { background: var(--near-bg); color: var(--near-ink); border-left: 7px solid var(--near-tag); }
+.near > b:first-child::before { content: "≈ "; }
 .asked .ref { background: transparent; color: inherit; padding-left: 0; }
-.asked a, .asked .c { color: inherit; }
+.asked a, .asked .c, .near a, .near .c { color: inherit; }
 .asked > b:first-child::before { content: "✎ "; }
-.tag-asked { display: inline-block; font-size: .875rem; line-height: 1.3; font-weight: 700; background: var(--asked-tag); color: var(--asked-tag-ink); border-radius: 5px; padding: .12rem .5rem; vertical-align: .1em; white-space: nowrap; }
+.tag-asked, .tag-near { display: inline-block; font-size: .875rem; line-height: 1.3; font-weight: 700; background: var(--asked-tag); color: var(--asked-tag-ink); border-radius: 5px; padding: .12rem .5rem; vertical-align: .1em; white-space: nowrap; }
+.tag-near { background: var(--near-tag); }
+section.near { margin-bottom: 2.5rem; } .near h2 { margin-top: 0; } .near th, .near td { border-color: var(--near-tag); }
 .asked-list { columns: 2 20rem; max-width: 52rem; }
 section.asked { margin-bottom: 2.5rem; } .asked h2 { margin-top: 0; }
 .asked-list li { break-inside: avoid; }
@@ -323,6 +333,7 @@ tbody th { font-weight: 700; }
 .ex > summary::before { content: "+"; font-weight: 700; grid-row: 1 / 3; }
 .ex[open] > summary::before { content: "−"; }
 .ex > summary:hover { background: var(--panel); }
+.ex-away { margin: 0; padding: .8rem .25rem .8rem 2.05rem; border-bottom: 1.5px solid var(--line); }
 .ex-name { font-weight: 700; }
 .ex-kind { grid-column: 2; color: var(--ink-2); font-size: 1rem; }
 .ex-stat { grid-column: 3; grid-row: 1; font-size: 1rem; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }

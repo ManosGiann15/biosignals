@@ -70,6 +70,9 @@ repository name works.
 | `source/` | The lecture slides. Not in git |
 
 The boxes "Asked last year" (class `asked`) follow what one former student remembers from the exam. It is not an official list.
+The orange boxes "Similar to last year" (class `near`) are our guess: parts close to a question that was asked. Put the label
+`tag-asked` or `tag-near` in the `<h3>` of such a part. Test questions that link to it then get their label by themselves.
+Exercises get it from the lists of ids in `exercises.js` and `exercises-more.js`.
 
 ## Change a question
 

@@ -79,7 +79,9 @@
       const a = (st[q.id] = st[q.id] || {});
       const fs = h("fieldset", { className: "q" + (a.done ? " q-done" : ""), id: `q-${q.id}` });
       const sec = q.section ? ` <span class="ref">${secName(q.section)}</span>` : "";
-      const tag = q.asked ? ' <span class="tag-asked">Asked last year</span>' : "";
+      /* similar: not asked, but the question belongs to a part of the notes with one of the two labels */
+      const near = !q.asked && document.querySelector(`h3${q.link} :is(.tag-asked, .tag-near)`);
+      const tag = q.asked ? ' <span class="tag-asked">Asked last year</span>' : near ? ' <span class="tag-near">Similar to last year</span>' : "";
       fs.append(html("legend", "", `${i + 1}. ${q.q}${sec}${tag}`));
       if (q.fig) fs.append(html("div", "q-fig", q.fig));
       if (q.type === "mc") {

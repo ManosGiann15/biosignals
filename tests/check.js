@@ -63,6 +63,8 @@ ok(!missing.length, S.dir + ": slides never cited: " + missing);
 const OUTSIDE = ["https://claude.ai/artifact/Hsy5PxVuv3nSCncbpbe4x4"];
 /* ---- links: relative, and the target exists ---- */
 for (const f of ["ecg/pump.html", "ecg/leads.html", "mock/index.html", "mock/more.html"]) idsOf[f] = [...read(f).matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+/* practice.js gives each exercise the id x-… */
+for (const e of require("../assets/js/exercises-more.js").list) idsOf[e.lec + "/index.html"]?.push("x-" + e.id);
 for (const f of ["index.html", ...Object.keys(idsOf)]) for (const m of read(f).matchAll(/(?:href|src)="([^"]+)"/g)) {
   const u = m[1]; if (u.startsWith("data:")) continue;
   if (u.startsWith("#")) { ok((idsOf[f] || []).includes(u.slice(1)), `${f}: ${u}`); continue; }
@@ -132,6 +134,7 @@ const SOLVE = {
   "ecg-leads": (d) => { const w = D.limbLeads(d.ra, d.la, d.ll); return [w.I, w.II, w.III, w.W, w.aVR, w.aVL, w.aVF]; },
   "ecg-back": (d) => { const w = D.limbLeads(d.ra, d.la, d.ll); return [[w.I, w.II, w.III][d.k], d.ll - w.II, d.ll - w.III]; },
   "ecg-pump": (d) => [d.full - d.left, 100 - (100 * d.left) / d.full, ((d.full - d.left) / 1000) * d.hr],
+  "eeg-avg": (d) => [D.mean(d.r[0]), D.mean(d.r[1]), d.r[0][d.k] - D.mean(d.r[0])],
   "eeg-adc": (d) => { const v = (2 * d.U) / (2 ** d.bits - 1); return [v * 1e3, (v / d.g) * 1e6]; },
   "eeg-amp": (d) => [(d.a1 - d.a2) * 1e-6 * d.g, d.a1 * 1e-6 * d.g],
   "eeg-rate": (d) => [d.f / 0.5, d.s * 0.5, d.a / d.b],
@@ -173,7 +176,7 @@ for (const e of X.list) {
   const S = SIGNALS.find((s) => s.dir === e.lec), versions = new Set(), fail = new Set(), chk = (c, m) => { if (!c) fail.add(m); };
   if (e.src) chk(/(slides?|PDF)/.test(e.src) && !S, "where it is in the slides"); else {
   chk(idsOf[e.lec + "/index.html"].includes(e.link.slice(1)), "link " + e.link);
-  chk(e.slides.length || e.asked, "slides"); chk(e.slides.every((n) => n <= S.slides && (!S.exam || S.exam.some(([a, b]) => n >= a && n <= b))), "slide numbers"); }
+  chk(e.slides.length || e.asked || e.id === "eeg-avg", "slides"); chk(e.slides.every((n) => n <= S.slides && (!S.exam || S.exam.some(([a, b]) => n >= a && n <= b))), "slide numbers"); }
   for (let seed = 1; seed <= 400; seed++) {
     const x = X.make(e.id, seed), text = JSON.stringify(x), at = ` (seed ${seed})`; versions.add(text);
     if (seed < 9) chk(text === JSON.stringify(X.make(e.id, seed)), "same seed, same exercise" + at);
@@ -224,10 +227,13 @@ for (let s = 1; s <= 300; s++) {
   x = X.make("ml-dendro", s); { const i = x.d.gap.indexOf(Math.min(...x.d.gap)); ok(good(x) === [x.d.nm[i], x.d.nm[i + 1]].sort().join(" and "), "dendrogram, seed " + s); }
   for (const mode of [...X.TESTS.map((_, i) => String(i + 1)), "mix"]) { const q = X.plan(mode, s), l = new Set(q.map((v) => X.byId[v.id].lec)); near(sum(q.map((v) => v.pts)), 10, 1e-9, "mock test: points"); ok(q.length === 12 && new Set(q.map((v) => v.id)).size === 12 && l.size >= 5 && (mode !== "mix" || l.size === 8), `mock test ${mode}, seed ${s}: ${q.length} exercises, ${l.size} lectures`); }
 }
+/* a box "Similar to last year" needs the label in the heading above it, and the other way around */
+for (const S of SIGNALS) for (const p of read(S.dir + "/index.html").split(/(?=<h3|<h2|<header)/).filter((v) => v.startsWith("<h3 id"))) ok(p.includes("tag-near") === p.includes('<div class="near">'), `${S.dir}: label and box "Similar" do not match: ${p.slice(0, 40)}`);
 /* the plan of the mock tests */
 X.TESTS.forEach((t, i) => { ok(t.length === X.TYPES.length && t.every((id, k) => X.TYPES[k].use.includes(id)), `test ${i + 1}: each exercise fits its question type`); ok(SIGNALS.every((S) => t.some((id) => X.byId[id].lec === S.dir)), `test ${i + 1}: all five signals`); });
 ok(X.TESTS[0].every((id) => X.byId[id].asked), "test 1 has only topics of last year");
-for (const e of X.list) ok(X.TYPES.some((t) => t.use.includes(e.id)), e.id + " is in no question type");
+/* eeg-avg only teaches the averaging, it stands in the notes; the mock tests use eeg-ep */
+for (const e of X.list) ok(e.id === "eeg-avg" || X.TYPES.some((t) => t.use.includes(e.id)), e.id + " is in no question type");
 for (const e of X.list.filter((v) => v.src)) ok(X.TESTS.flat().includes(e.id), e.id + " is in no fixed test");
 console.log(`exercises: ${X.list.length}, 400 versions of each; ${X.TESTS.length} mock tests and the random test: 300 versions of each`);
 console.log(bad ? bad + " problem(s)" : "All content checks passed");

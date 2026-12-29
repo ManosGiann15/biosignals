@@ -57,6 +57,7 @@
   <div class="beyond"><b>Beyond the slides</b><p>Extra background that helps you understand. The tests never ask about it.</p></div>
   <div class="watch"><b>Watch out</b><p>A place where a slide is wrong, unclear or contradicts another slide.</p></div>
   <div class="asked"><b>Asked last year</b><p>A kind of question that a former student remembers from last year's exam. It is one person's memory, not an official list. The tests ask about it, also when it is not on the slides.</p></div>
+  <div class="near"><b>Similar to last year</b><p>Not asked, but close to a question that was. The same idea with other numbers, another signal or the next step. This is a guess of these notes, so pay attention here, but learn the rest too.</p></div>
   <p>Colors always mean the same thing:
     <span class="c c-na">sodium</span>, <span class="c c-k">potassium</span>, <span class="c c-ca">calcium</span>, <span class="c c-ach">acetylcholine</span>, <span class="c c-actin">actin</span>, <span class="c c-myosin">myosin</span>, <span class="c c-nerve">nerve</span>, <span class="c c-muscle">muscle</span>, <span class="c c-signal">EMG signal</span>.</p>
 </header>
@@ -373,7 +374,7 @@
 <div class="fig" id="a-equip"><p class="fig-title">Follow the signal through the equipment</p><p class="fig-note">Simulated signal. Each stage is computed from the one before. The first drawing is enlarged so that you can see it.</p></div>
 <div class="exam"><b>Say this in the exam</b><p>The basic components of an EMG system are the electrodes, the amplification module (buffer, preamplifier, amplifier), the filters and the A/D converter. <span class="ref">slide 17</span></p></div>
 
-<h3 id="s7-amp">Four things to know about an amplifier <span class="ref">slides 26–30</span></h3>
+<h3 id="s7-amp">Four things to know about an amplifier <span class="ref">slides 26–30</span> <span class="tag-near">Similar to last year</span></h3>
 <h4 id="s7-gain">Gain and dynamic range <span class="ref">slides 26–28</span></h4>
 <p><dfn>Gain</dfn> is how many times larger the output is than the input: <b>gain = V<sub>out</sub> / V<sub>in</sub></b>. With a gain of 1,000, 5 mV becomes 5 V.</p>
 <p>The <dfn>dynamic range</dfn> is the span of signals, from smallest to largest, that the amplifier can handle correctly.</p>
@@ -390,24 +391,27 @@
   <li><dfn>Band-pass filter</dfn>: both together. Only a band in the middle passes.</li>
 </ul>
 <p>To choose a filter, look at the frequency content of the signal (Fourier analysis, section 9) and fit the filter's bandwidth to it. Always report the filter type and the cut-off frequencies. <span class="ref">slide 31</span></p>
+<div class="near"><b>Similar to last year</b><p>Asked: the resolution of an A/D converter. <b>The gain in front of the converter.</b> Largest gain = limit of the converter / largest signal. With ±5 V and an EMG of 5 mV: 5 V / 0.005 V = <b>1,000</b>. One step of 2.44 mV then stands for 2.44 mV / 1,000 = <b>2.44 µV</b> of EMG.</p></div>
 
-<h3 id="s7-diff">CMRR and the differential amplifier <span class="ref">slides 27, 32</span></h3>
+<h3 id="s7-diff">CMRR and the differential amplifier <span class="ref">slides 27, 32</span> <span class="tag-near">Similar to last year</span></h3>
 <p>Your body conducts well, so it works as an antenna. It picks up the 50 Hz field of the power lines around you. This noise can hide the EMG.</p>
 <p>The trick: the noise is almost the <b>same</b> at both electrodes, but the EMG is <b>different</b> at each. So subtract one input from the other. What is common disappears. What is different stays. An amplifier that does this is a <dfn>differential amplifier</dfn>.</p>
 <div class="fig" id="a-diff"><p class="fig-title">Subtract the noise</p><p class="fig-cap short" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simulated. The output is computed as input 1 minus input 2.</p></div>
 <p>The signal that is the same at both inputs is the <dfn>common mode signal</dfn>. The <dfn>common mode rejection ratio</dfn> (CMRR) says how well the amplifier removes it. Higher is better.</p>
 <div class="exam"><b>Say this in the exam</b><p>The human body acts as an antenna and collects electromagnetic interference. The differential amplifier takes the difference between the signals at its two active terminals. Noise is assumed to have the same amplitude at both, so it is cancelled. This unwanted signal is the common mode signal, and the CMRR describes how well it is rejected. <span class="ref">slide 32</span></p></div>
 <div class="beyond"><b>Beyond the slides</b><p>CMRR = differential gain / common mode gain, usually given in decibels (dB). EMG amplifiers often have 90 dB or more, which means the common signal is amplified at least 30,000 times less than the difference.</p></div>
+<div class="near"><b>Similar to last year</b><p>Asked: what disturbs the signal. <b>How do you remove the noise?</b> Say why the subtraction works: the 50 Hz hum is the same at both electrodes, so it disappears. The EMG is different, so it stays. CMRR says how well this works.</p></div>
 
-<h3 id="s7-sample">Sampling <span class="ref">slide 33</span></h3>
+<h3 id="s7-sample">Sampling <span class="ref">slide 33</span> <span class="tag-near">Similar to last year</span></h3>
 <p>A computer cannot store a continuous curve. It stores <dfn>samples</dfn>: values measured at regular moments. The <dfn>sampling rate</dfn> is the number of samples per second.</p>
 <p>Too few samples and you miss the movement between them. The rule: the sampling rate must be at least <b>twice the highest frequency</b> in the signal, <b>f<sub>s</sub> ≥ 2 f<sub>max</sub></b>.</p>
 <div class="fig" id="a-sample"><p class="fig-title">Sample a 1,000 Hz signal</p><p class="fig-cap short" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Computed. The name "aliasing" for the error is beyond the slides.</p></div>
 <p><b>Worked example.</b> A surface EMG contains frequencies up to 1,000 Hz. So f<sub>s</sub> ≥ 2 × 1,000 = <b>2,000 Hz</b>, which is 2,000 samples per second.</p>
 <p>With several channels: <b>total frequency = sampling frequency per channel × number of channels</b>. Four channels at 2,000 Hz give 8,000 samples per second. So a high rate needs a lot of storage.</p>
 <div class="exam"><b>Say this in the exam</b><p>The sampling rate is the number of samples taken from the analog signal per unit of time. It must be at least twice the maximum frequency of the signal. A higher rate needs more storage space. <span class="ref">slide 33</span></p></div>
+<div class="near"><b>Similar to last year</b><p>Asked: the resolution of an A/D converter. <b>The other half of the converter: how often?</b> A signal up to 1,000 Hz needs at least 2,000 samples per second. With 8 channels: 8 × 2,000 = <b>16,000</b> samples per second in total. Bits decide how fine a step is. The sampling rate decides how often you measure.</p></div>
 
-<h3 id="s7-adc">Resolution: how fine are the steps? <span class="ref">not on the slides</span></h3>
+<h3 id="s7-adc">Resolution: how fine are the steps? <span class="ref">not on the slides</span> <span class="tag-asked">Asked last year</span></h3>
 <p>Sampling decides <b>when</b> we measure. The second question is <b>how exactly</b> each value is stored. An A/D converter works like a ruler: it can only write down the marks it has. Rounding to the nearest mark is called <dfn>quantization</dfn>.</p>
 <p>A converter with N <dfn>bits</dfn> has <b>2<sup>N</sup> levels</b> (marks). Between them are <b>2<sup>N</sup> − 1 steps</b>, just as five fingers have four gaps. The size of one step is the <dfn>resolution</dfn>. Its unit is volt per <dfn>LSB</dfn>, least significant bit: the smallest change the converter can show.</p>
 <div class="asked"><b>Asked last year</b><p>"A signal in the range ±5 V is digitized with a 12-bit converter. What is the resolution?"</p>
@@ -438,7 +442,7 @@
 <p><dfn>Noise</dfn> is everything in the recording that does not come from the muscle you study. An <dfn>artifact</dfn> is a false pattern made by noise. The source can be the body itself (biological) or the equipment and surroundings.</p>
 <h3 id="s8-try">See each one <span class="ref">slides 34, 35</span></h3>
 <div class="fig" id="a-noise"><p class="fig-title">Add noise to a clean EMG</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simulated. The noise is drawn strong so that you can recognize it.</p></div>
-<h3 id="s8-table">Source, look and fix <span class="ref">slides 24, 25, 32, 34, 35, 37</span></h3>
+<h3 id="s8-table">Source, look and fix <span class="ref">slides 24, 25, 32, 34, 35, 37</span> <span class="tag-asked">Asked last year</span></h3>
 <div class="table"><table class="stack">
 <thead><tr><th>Source</th><th>What it looks like</th><th>How to fix it</th></tr></thead>
 <tbody>
@@ -450,7 +454,7 @@
 </tbody></table></div>
 <p>Some words from the table. <dfn>Detrending</dfn> removes a slow trend from the signal. The <dfn>QRS</dfn> is the tall spike of each heartbeat in the ECG. <dfn>Resampling</dfn>, also on slide 37, changes the sampling rate after recording.</p>
 <div class="watch"><b>Watch out: slide 34</b><p>The slide says biological noise "is observed when recording the ECG occurs with the electrodes placed on the chest". The meaning: when EMG electrodes are on the chest, they <b>also pick up the ECG</b>.</p><p>"Man-mode noise" is a typing error for <b>man-made</b> noise: power lines, machinery, or the layout of the equipment.</p></div>
-<div class="asked"><b>Asked last year</b><p>A question about noise: what can disturb the signal? You choose from a list. Learn the five sources in the table. The trap is an item that changes the EMG but belongs to the <b>muscle itself</b>: recruitment, firing rate, fatigue. That is signal, not noise.</p></div>
+<div class="asked"><b>Asked last year</b><p>A question about noise: what can disturb the signal? You choose from a list. Learn the five sources in the table. The trap is an item that changes the EMG but belongs to the <b>muscle itself</b>: recruitment, firing rate, fatigue. That is signal, not noise. The student did not say which signal it was. So learn <a href="../eeg/index.html#s8-three">all three side by side</a>.</p></div>
 
 <h3 id="s8-ica">ICA in two sentences <span class="ref">slide 37</span></h3>
 <p>Several electrodes each record a mixture of the same sources, like several microphones in a room with several speakers. <dfn>Independent component analysis</dfn> (ICA) splits the mixtures back into separate sources, so you can delete the noisy ones and keep the muscle.</p>
@@ -524,7 +528,7 @@
 <!-- ============ 10 ============ -->
 <section class="topic" id="s10">
 <h2>10. Applications</h2>
-<h3 id="s10-evoked">Evoked EMG <span class="ref">slide 45</span></h3>
+<h3 id="s10-evoked">Evoked EMG <span class="ref">slide 45</span> <span class="tag-near">Similar to last year</span></h3>
 <p>So far the person decided to move. We can also cause a contraction from outside. A short electrical pulse (0.1–0.5 ms) is given to a nerve through the skin (<dfn>percutaneous</dfn> = through the skin). The contraction is then <b>involuntary</b>. The signal is called <dfn>evoked</dfn>, which means "called out".</p>
 <p>The muscle can answer with three waves: M, H and F.</p>
 <div class="fig" id="a-evoked"><p class="fig-title">Three paths, three waves</p><p class="fig-note">Slide 45 names the waves and shows their paths in a picture. The explanations are beyond the slides. Times and sizes are schematic.</p></div>
@@ -535,8 +539,9 @@
 <li><b>F-wave</b> (F for foot, where it was first recorded): the pulse goes the wrong way up the motor fiber itself. A few motor neurons fire back. It is late and small.</li>
 </ul></div>
 <div class="exam"><b>Say this in the exam</b><p>In evoked EMG a peripheral nerve receives percutaneous electrical stimulation, which induces action potentials in the skeletal muscle it supplies. These include the M-wave, the H-wave and the F-wave. They are used for diagnosis. <span class="ref">slide 45</span></p></div>
+<div class="near"><b>Similar to last year</b><p>Asked: perhaps: averaging of evoked potentials in the EEG. <b>Also an evoked signal:</b> the answer to a stimulus. Be able to say what "evoked" means and to match the M, H and F wave with their paths.</p></div>
 
-<h3 id="s10-speed">Conduction speed of a nerve <span class="ref">slide 46</span></h3>
+<h3 id="s10-speed">Conduction speed of a nerve <span class="ref">slide 46</span> <span class="tag-near">Similar to last year</span></h3>
 <p>Speed is distance divided by time. To measure it, stimulate the same nerve at two places and record from the same muscle. The time from stimulus to answer is the <dfn>latency</dfn>.</p>
 <div class="fig" id="a-ncv"><p class="fig-title">Two stimuli, one muscle</p><p class="fig-note">Distance and the 4 ms difference are from slide 46. The single latencies, 3.5 and 7.5 ms, are example values. Not to scale.</p></div>
 <div class="exam"><b>Say this in the exam</b><p>Motor conduction velocity = distance / (latency 2 − latency 1). Example: 0.25 m / (4 · 10<sup>−3</sup> s) = 62.5 m/s. <span class="ref">slide 46</span></p></div>
@@ -545,6 +550,7 @@
 <p>The two stimulation points are 0.22 m apart. Latency 1 is 3.6 ms. Latency 2 is 8.0 ms. What is the conduction speed?</p>
 <form id="ncv-form" class="no-print"><label>Speed in m/s: <input type="text" inputmode="decimal" name="v" style="width:8rem" autocomplete="off"></label> <button class="primary">Check</button></form>
 <p id="ncv-out" aria-live="polite" style="margin-top:.75rem"></p>
+<div class="near"><b>Similar to last year</b><p>Asked: two signals with a time shift. <b>Calculate with the shift.</b> Electrodes 0.30 m apart, the second answer comes 6 ms later: 0.30 m / 0.006 s = <b>50 m/s</b>. Practice it backward too: from the speed to the delay.</p></div>
 
 <h3 id="s10-dis">Finding disorders <span class="ref">slide 47</span></h3>
 <p>Ask one question: <b>which link of the chain is broken?</b> The chain runs from motor neuron to nerve root, nerve, junction and muscle.</p>
@@ -601,6 +607,7 @@
 <tr><th scope="row">Resolution of an A/D converter</th><td>Step = full range / (2<sup>bits</sup> − 1). ±5 V and 12 bits: 10 V / 4,095 = 2.44 mV</td></tr>
 <tr><th scope="row">What disturbs the signal?</th><td>Cables and amplifier, skin contact, 50/60 Hz, the heart, nearby muscles. <b>Not</b> noise: recruitment, firing rate</td></tr>
 </tbody></table></div>
+<p><b>Similar to last year, learn it too:</b> <a href="#s7-amp">gain and dynamic range</a>, <a href="#s7-diff">differential amplifier and CMRR</a>, <a href="#s7-sample">sampling rate</a>, <a href="#s10-speed">conduction speed from a delay</a>, <a href="#s10-evoked">M, H and F wave</a>.</p>
 <h3>Six questions</h3>
 <div class="table"><table class="stack">
 <tbody>
