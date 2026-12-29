@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>From synapse to EEG</title>
+<meta name="claude:search" content="Animated explainer of how a synapse works and why the EEG shows postsynaptic potentials and not action potentials. Ten captioned steps with play, slider and jump buttons: messenger release, excitatory and inhibitory synapses, adding up in time, fading with distance. Neuroscience study animation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap">
+<style>
+/* Same look and the same concept colours as the Biosignals site. */
+:root{color-scheme:light;--bg:#fff;--panel:#f1f4f6;--panel-2:#e3e8ec;--line:#c3ccd3;--control:#6f7d88;--ink:#12202b;--ink-2:#44545f;
+ --na:#b45300;--ca:#23803a;--nerve:#8a6a00;--signal:#00756f;--exc:#3b7a00;--inh:#2a5f9e;--send:#f0dfa6;--recv:#cfe3e1;--focus:#1a6cc8}
+:root[data-mode=dark]{color-scheme:dark;--bg:#13191e;--panel:#1d262d;--panel-2:#2a353e;--line:#40505c;--control:#8d9ca8;--ink:#eef3f6;--ink-2:#b4c1ca;
+ --na:#f59a4a;--ca:#62c97c;--nerve:#dcb83c;--signal:#3fc9bf;--exc:#9bd450;--inh:#7fb8f0;--send:#4d4220;--recv:#1f4644;--focus:#6db0ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible Next","Segoe UI",system-ui,sans-serif}
+main{max-width:920px;margin:auto}
+h1{font-size:1.25rem;line-height:1.3;margin:0;padding:14px 16px 6px}
+#cv{display:block;width:100%;height:430px}
+@media(max-width:560px){#cv{height:450px}}
+#cap{background:var(--panel);padding:12px 16px;min-height:6.6rem}
+#cap b{display:block}#cap p{margin:0;max-width:66ch}
+@media(max-width:560px){#cap{min-height:13rem}}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px 4px}
+#seek{flex:1;min-height:44px;margin:0;accent-color:var(--ink)}
+#parts{display:flex;flex-wrap:wrap;gap:8px;padding:6px 16px 12px}
+button{font:inherit;font-size:16px;line-height:1.2;min-height:44px;padding:6px 13px;border:1.5px solid var(--control);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--panel-2)}button[aria-pressed=true],#play{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#play{min-width:88px;font-weight:700}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+small{display:block;font-size:14px;line-height:1.45;color:var(--ink-2);padding:0 16px 14px}
+</style></head><body><main>
+<h1>From synapse to EEG</h1>
+<canvas id="cv" role="img" aria-label="Animation. The caption below describes each step."></canvas>
+<div id="cap" aria-live="polite"><b></b><p></p></div>
+<div class="bar"><button id="prev" aria-label="Previous step">←</button><button id="play">Play</button><button id="next" aria-label="Next step">→</button><input id="seek" type="range" min="0" max="1" step="0.001" value="0" aria-label="Position in the animation"></div>
+<div id="parts"></div>
+<small>Simplified and not to scale. The curves in "Adding up" are calculated from 1,000 simulated neurons. The distance step uses the textbook approximation: action potential 1/r³, postsynaptic potential 1/r².</small>
+</main>
+<script>
+{
+/* ---------- content: edit the text here ---------- */
+const STEPS=[
+ {chip:"Two neurons",t:"Two neurons and a gap",c:"Neuron A sends, neuron B receives. They do not touch. The place where they meet, with a tiny gap in between, is the synapse."},
+ {t:"Neuron A fires",c:"An action potential runs down the axon of neuron A. It is short and strong: about 1 ms, about 100 mV. At the end of the axon it stops. It cannot jump over the gap."},
+ {chip:"Messenger",t:"The message becomes chemical",c:"The action potential lets calcium (Ca²⁺) into the end of neuron A. This makes small packets open and release a messenger, the neurotransmitter, into the gap."},
+ {t:"The messenger opens gates",c:"The messenger fits into receptors on neuron B like a key into a lock. The gates open. Only now can neuron B react."},
+ {chip:"Excitatory",t:"Excitatory synapse: a little up",c:"Positive ions, mostly Na⁺, flow into neuron B. Its voltage goes up a little and slowly comes back. This is a postsynaptic potential. It makes neuron B more likely to fire."},
+ {chip:"Inhibitory",t:"Inhibitory synapse: a little down",c:"Another messenger opens other gates. Negative ions (Cl⁻) flow in and the voltage goes down a little. This is a postsynaptic potential too. It makes neuron B less likely to fire."},
+ {chip:"Compare",t:"Two different signals",c:"The action potential belongs to the neuron that sends: big and very short. The postsynaptic potential belongs to the neuron that receives: small and long."},
+ {chip:"Reason 1: time",t:"Reason 1: short signals do not add up",c:"No two neurons start at exactly the same moment. The short spikes miss each other, so together they stay almost flat. The long postsynaptic potentials overlap, so together they make one big wave."},
+ {chip:"Reason 2: distance",t:"Reason 2: the field fades faster",c:"Both start equally strong here. Go four times farther away: about 6% of the postsynaptic field is left, but only about 2% of the action potential's field. The electrode is far away."},
+ {chip:"The EEG",t:"What the electrode sees",c:"Thousands of neurons stand side by side and receive messages at about the same time. Their postsynaptic potentials add up to one field that reaches the scalp. The EEG shows neurons receiving together, not neurons firing."},
+];
+const STEP=9.5,END=STEPS.length*STEP;
+
+const $=i=>document.getElementById(i),root=document.documentElement,cv=$("cv"),X=cv.getContext("2d"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t),seg=(u,a,b)=>ease(clamp((u-a)/(b-a),0,1));
+const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(4242),TAU=Math.PI*2;
+
+/* ---------- light or dark: follows the page around it, then the viewer ---------- */
+let host=null;try{if(parent!==window)host=parent.document.documentElement}catch{}
+const sysDark=matchMedia("(prefers-color-scheme:dark)");let C={},dirty=true;
+function theme(){const m=host?.dataset.mode||root.dataset.theme||(sysDark.matches?"dark":"light");if(root.dataset.mode!==m)root.dataset.mode=m;
+  const s=getComputedStyle(root);for(const k of["bg","panel","panel-2","line","control","ink","ink-2","na","ca","nerve","signal","exc","inh","send","recv"])C[k]=s.getPropertyValue("--"+k).trim();dirty=true}
+theme();sysDark.addEventListener("change",theme);
+const themeWatch=new MutationObserver(theme);themeWatch.observe(root,{attributes:true,attributeFilter:["data-theme"]});if(host)themeWatch.observe(host,{attributes:true,attributeFilter:["data-mode"]});
+
+/* ---------- drawing helpers ---------- */
+let W=0,H=0,S=false;
+const fade=(a,f)=>{if(a<=0)return;X.save();X.globalAlpha*=Math.min(1,a);f();X.restore()};
+const dot=(x,y,r,f,s,w=2)=>{X.beginPath();X.arc(x,y,Math.max(0,r),0,TAU);if(f){X.fillStyle=f;X.fill()}if(s){X.strokeStyle=s;X.lineWidth=w;X.stroke()}};
+const line=(pts,col,w=2,dash)=>{X.beginPath();pts.forEach((p,i)=>i?X.lineTo(...p):X.moveTo(...p));X.strokeStyle=col;X.lineWidth=w;X.lineCap=X.lineJoin="round";X.setLineDash(dash||[]);X.stroke();X.setLineDash([])};
+const box=(x,y,w,h,r,f,s,lw=2)=>{X.beginPath();X.roundRect(x,y,w,h,r);if(f){X.fillStyle=f;X.fill()}if(s){X.strokeStyle=s;X.lineWidth=lw;X.stroke()}};
+const text=(s,x,y,o={})=>{X.font=`${o.b?700:400} ${o.z||15}px "Atkinson Hyperlegible Next","Segoe UI",system-ui,sans-serif`;X.textAlign=o.al||"left";X.textBaseline="middle";
+  const w=X.measureText(s).width,l=X.textAlign==="center"?x-w/2:X.textAlign==="right"?x-w:x,sh=l<6?6-l:l+w>W-6?W-6-l-w:0;
+  if(o.halo!==0){X.strokeStyle=o.halo||C.bg;X.lineWidth=5;X.lineJoin="round";X.strokeText(s,x+sh,y)}X.fillStyle=o.c||C.ink;X.fillText(s,x+sh,y)};
+const arrow=(x1,y1,x2,y2,col,w=2)=>{const a=Math.atan2(y2-y1,x2-x1);line([[x1,y1],[x2,y2]],col,w);line([[x2-9*Math.cos(a-.5),y2-9*Math.sin(a-.5)],[x2,y2],[x2-9*Math.cos(a+.5),y2-9*Math.sin(a+.5)]],col,w)};
+const curve=(a,b,c,d,t)=>[0,1].map(i=>(1-t)**3*a[i]+3*(1-t)**2*t*b[i]+3*(1-t)*t*t*c[i]+t**3*d[i]);
+const ion=(s,x,y,col,r=12)=>{dot(x,y,r,col);text(s,x,y+.5,{al:"center",b:1,z:r>11?11:10,c:C.bg,halo:0})};
+const plot=(f,x,y,w,h,n,col,lw,end=1)=>{const p=[];for(let i=0;i<=n*end;i++)p.push([x+w*i/n,y-h*f(i/n)]);if(p.length>1)line(p,col,lw);return p.at(-1)};
+
+/* signal shapes, time in ms */
+const spike=t=>t<0||t>4?0:t<.5?ease(t/.5):t<1.1?1-1.13*ease((t-.5)/.6):-.13*(1-(t-1.1)/2.9);
+const psp=(t,a=4,b=16)=>t<0?0:(Math.exp(-t/b)-Math.exp(-t/a))/.4725;
+
+/* ---------- steps 1 and 2: the two neurons ---------- */
+const branch=(x,y,ang,len,w,col,depth)=>{const x2=x+Math.cos(ang)*len,y2=y+Math.sin(ang)*len;line([[x,y],[x2,y2]],col,w);if(depth)for(const d of[-.42,.38])branch(x2,y2,ang+d,len*.62,w*.62,col,depth-1)};
+function neurons(k,u){
+  const A=S?[62,120]:[W*.15,H*.45],B=S?[W-66,H-105]:[W*.86,H*.52],r=S?24:32,g=S?[W*.56,H*.56]:[W*.6,H*.48];
+  const P=S?[A,[A[0]+20,A[1]+110],[g[0]-110,g[1]-10],[g[0]-16,g[1]-6]]:[A,[W*.3,H*.3],[W*.42,H*.62],[g[0]-20,g[1]]],at=t=>curve(...P,t);
+  for(const a of[2.4,3.1,3.8,4.7,1.7])branch(...A,a,S?34:52,S?6:8,C.nerve,2);
+  const ax=[];for(let i=0;i<=50;i++)ax.push(at(i/50));line(ax,C.nerve,S?6:8);
+  dot(...A,r,C.send,C.nerve,3);dot(...A,r*.36,C.nerve);dot(...P[3],S?13:17,C.send,C.nerve,3);
+  for(const a of S?[-.2,.7,1.6]:[-.9,0,.9,1.8])branch(...B,a,S?26:44,S?6:8,C.signal,1);
+  const q=[g[0]+(S?14:18),g[1]+(S?12:2)];line([B,[mix(B[0],q[0],.5),mix(B[1],q[1],.5)+(S?0:12)],q],C.signal,S?6:8);line([[q[0]-(S?9:3),q[1]+(S?-17:-20)+(S?10:0)],[q[0],q[1]],[q[0]+(S?3:-3),q[1]+(S?17:20)]],C.signal,S?6:7);
+  dot(...B,r,C.recv,C.signal,3);dot(...B,r*.36,C.signal);
+  text("Neuron A sends",A[0],A[1]-r-(S?66:84),{b:1,al:"center"});text("Neuron B receives",B[0],B[1]+r+(S?52:64),{b:1,al:"center"});
+  const on=k?1:seg(u,2.5,3.5);
+  fade(on,()=>{X.setLineDash([5,5]);dot(...g,S?36:46,null,C.ink,2);X.setLineDash([]);text("synapse",g[0],g[1]-(S?52:62),{b:1,al:"center"})});
+  fade(k?0:seg(u,4.5,5.5),()=>text("a tiny gap",g[0],g[1]+(S?52:64),{al:"center",c:C["ink-2"]}));
+  if(k){const p=clamp((u%4.2)/2.6,0,1),e=at(p),off=u%4.2>2.6?1-clamp((u%4.2-2.6)/.8,0,1):1;
+    fade(off,()=>{for(let i=5;i>=0;i--)fade(.16+.12*(5-i),()=>dot(...at(Math.max(0,p-i*.015)),S?10:13,C.na));dot(...e,S?7:9,C.bg)});
+    if(!S)text("action potential →",W*.36,H*.7,{al:"center",b:1,c:C.na});else text("action potential",W*.5,H*.33,{al:"left",b:1,c:C.na})}
+}
+
+/* ---------- steps 3 to 6: close-up of one synapse ---------- */
+const seeds=Array.from({length:42},()=>[rnd(),rnd(),rnd()]);
+function closeup(k,u){
+  const graph=k>=4,w=S||!graph?W:W*.6,cx=S?W/2:(graph?w*.52:W*.5),top=0,gapY=S&&graph?140:H*.55,gap=S?52:62,by=gapY+gap,half=S?112:150,inh=k===5,col=inh?C.inh:C.exc;
+  /* neuron A: the bulb */
+  X.beginPath();X.moveTo(cx-24,-10);X.bezierCurveTo(cx-24,40,cx-half,30,cx-half,gapY-50);X.quadraticCurveTo(cx-half,gapY,cx-half+40,gapY);X.lineTo(cx+half-40,gapY);X.quadraticCurveTo(cx+half,gapY,cx+half,gapY-50);X.bezierCurveTo(cx+half,30,cx+24,40,cx+24,-10);X.closePath();X.fillStyle=C.send;X.fill();X.strokeStyle=C.nerve;X.lineWidth=4;X.stroke();
+  /* neuron B: the membrane and its gates */
+  const open=k===2?0:k===3?seg(u,4.2,5.2):seg(u,.6,1.2)*(1-seg(u,6.2,7));
+  box(cx-half-50,by,half*2+100,H,[16,16,0,0],C.recv);
+  const G=[-.62,0,.62].map(g=>cx+g*half),gw=14+10*open;let x0=cx-half-46;for(const g of[...G,null]){const e=g===null?cx+half+46:g-gw;line([[x0,by],[e,by]],C.signal,7);x0=g+gw}
+  for(const g of G){for(const s of[-1,1])box(g+s*(gw/2+4)-7+(s*open*3),by-13,14,30,5,C.signal);if(open<.5)line([[g-6,by+2],[g+6,by+2]],C.signal,5)}
+  text("Neuron A",S?10:cx-half-14,S?22:46,{b:1,al:S?"left":"right"});text("Neuron B",cx-half-36,by+(S&&graph?62:H-by>70?H-by-18:32),{b:1,halo:C.recv});
+  /* the action potential arriving */
+  if(k===2)fade(1-seg(u,1.6,2.4),()=>{const y=mix(-10,60,seg(u,0,1.4));for(let i=4;i>=0;i--)fade(.2+.12*(4-i),()=>dot(cx,y-i*7,15,C.na));text("action potential",cx+34,30,{b:1,c:C.na})});
+  /* calcium */
+  if(k===2)fade(seg(u,1.2,1.7)*(1-seg(u,7.5,8.5)),()=>{for(const s of[-1,1])for(let i=0;i<2;i++){const m=seg(u,1.7+i*.4,3+i*.4);ion("Ca",cx+s*mix(half+34,half-(S?20:24),m),gapY-58-i*31,C.ca,13)}});
+  /* packets of messenger */
+  const R=S?13:17,V=[[-.55,-.62],[0,-.72],[.55,-.62],[-.3,-.98],[.3,-.98]],rel=k===2?seg(u,3,4.4):1;
+  V.forEach(([a,b],i)=>{const go=i<3?rel:0,x=cx+a*half*.95,y0=gapY+b*78,y=mix(y0,gapY-6,go);fade(i<3&&k>=2?1-seg(k===2?u:9,4.3,4.9):1,()=>{dot(x,y,R,C.bg,col,3);for(let j=0;j<4;j++)dot(x+Math.cos(j*1.57+.6)*R*.45,y+Math.sin(j*1.57+.6)*R*.45,3.2,col)})});
+  if(k===2)fade(seg(u,2.6,3.2)*(1-seg(u,4.2,4.8)),()=>text("packets of messenger",cx,gapY-(S?98:108),{al:"center",b:1,c:col,halo:C.send}));
+  /* the messenger in the gap */
+  const N=S?24:36;for(let i=0;i<N;i++){const[a,b,c]=seeds[i],from=cx+[-.55,0,.55][i%3]*half*.95,free=[from+(a-.5)*half*.75,gapY+12+b*(gap-34)],g=G[i%3],key=[g+(i%2?1:-1)*(gw/2+4+open*3),by-17];
+    const wob=calm?0:1,j=[Math.sin(u*2.1+i)*5*wob,Math.cos(u*1.7+i*2)*4*wob],docks=i<6;let x,y,al=1;
+    if(k===2){const m=seg(u,4.3+c*.8,6+c);x=mix(from,free[0],m)+j[0]*m;y=mix(gapY-4,free[1],m)+j[1]*m;al=u>4.3+c*.8?1:0}
+    else{const m=docks?(k===3?seg(u,1.4+c,3.4+c*.6):1):0,away=k>3?seg(u,5.6,6.8):0;x=mix(free[0]+j[0],key[0],m);y=mix(free[1]+j[1],key[1],m)-away*14;al=1-away}
+    fade(al,()=>dot(x,y,4.2,col))}
+  if(k===2)fade(seg(u,6,6.8),()=>{text("messenger in the gap",cx,by+(S?34:36),{al:"center",b:1,c:col,halo:C.recv})});
+  if(k===3){fade(seg(u,.4,1)*(1-seg(u,4.2,4.8)),()=>text("receptors: closed gates",cx,by+38,{al:"center",b:1,halo:C.recv}));fade(seg(u,5,5.6),()=>text("gates open",cx,by+38,{al:"center",b:1,c:C.signal,halo:C.recv}))}
+  /* ions going in */
+  if(graph){const nm=inh?"Cl⁻":"Na⁺",ic=inh?C.inh:C.na;for(let i=0;i<9;i++){const st=1+i*.42,m=clamp((u-st)/1.5,0,1),g=G[i%3];if(m<=0){if(i<3)continue;}
+      if(m>0)fade(Math.min(1,m*5)*(1-seg(u,7.6,8.8)),()=>ion(nm,g+[0,-1,1][i/3|0]*(S?21:27)*m*m,mix(by-30,by+(i<3?S?36:62:S?24:36),m),ic,S?11:13))}
+    /* voltage of neuron B */
+    const gx=S?56:W*.7,gy=S?H-150:H*.2,gW=S?W-76:W*.27,gH=S?112:H*.5,mid=gy+gH/2,ms=clamp((u-1)/6.8,0,1);
+    if(S)box(0,gy-34,W,H,0,C.bg);text("Voltage of neuron B",gx,gy-(S?16:22),{b:1});box(gx,gy,gW,gH,6,C.panel);line([[gx,mid],[gx+gW,mid]],C.control,1.5,[5,5]);text("−70 mV",gx-6,mid,{al:"right",z:14,c:C["ink-2"]});
+    const f=x=>(inh?-1:1)*psp(x*70-4)*.36,e=plot(f,gx,mid,gW,gH,140,col,4,ms);if(e)dot(...e,5,col);
+    text("0",gx,gy+gH+14,{z:14,c:C["ink-2"]});text("70 ms",gx+gW,gy+gH+14,{z:14,al:"right",c:C["ink-2"]});
+    fade(seg(u,3.6,4.4),()=>text(inh?"down, less than 1 mV":"up, less than 1 mV",gx+gW/2,inh?gy+(S?20:gH*.22):gy+gH*(S?.84:.78),{al:"center",b:1,c:col,halo:C.panel}))}
+}
+
+/* ---------- step 7: compare ---------- */
+function compare(u){
+  const P=S?[[16,34,W-32,168],[16,250,W-32,168]]:[[W*.04,44,W*.44,H-104],[W*.52,44,W*.44,H-104]];
+  [["Action potential","sender",C.na,x=>spike((x*50-10)),"about 1 ms","about 100 mV"],["Postsynaptic potential","receiver",C.signal,x=>psp(x*50-10),"tens of ms","less than 1 mV"]].forEach(([n,who,col,f,d,a],i)=>{
+    const[x,y,w,h]=P[i],s=seg(u,.5+i*3,3+i*3),base=y+h*.78,hh=h*.6;fade(i?seg(u,2.6,3.2):1,()=>{
+      text(n,x,y-18,{b:1,z:17});text(who,x+w,y-18,{al:"right",c:C["ink-2"]});box(x,y,w,h,8,C.panel);line([[x+8,base],[x+w-8,base]],C.control,1.5,[5,5]);
+      plot(f,x,base,w,hh,600,col,4,s);
+      fade(seg(u,3+i*3,3.6+i*3),()=>{const t0=x+w*.2,t1=i?x+w*.93:x+w*.23;line([[t0,base+18],[t1,base+18]],C.ink,3);text(d,i?(t0+t1)/2:t1+10,base+(i?36:18),{al:i?"center":"left",b:1,halo:C.panel});text(a,x+w*(i?.62:.32),y+h*.2,{b:1,c:col,halo:C.panel})})})});
+  text("same time axis (50 ms), different height scales",W/2,H-(S?14:26),{al:"center",z:14,c:C["ink-2"]})}
+
+/* ---------- step 8: adding up 1,000 neurons ---------- */
+const T0=Array.from({length:1000},()=>35+9*Math.sqrt(-2*Math.log(rnd()+1e-9))*Math.cos(TAU*rnd())),M=360,avg=f=>Array.from({length:M+1},(_,i)=>T0.reduce((s,t)=>s+f(i/M*120-t),0)/T0.length);
+const SUM=[avg(spike),avg(psp)];
+function adding(u){
+  const cw=S?W/2-18:W*.44,rows=6,rh=S?34:35,y0=62;
+  [["Action potentials",C.na,spike],["Postsynaptic potentials",C.signal,psp]].forEach(([n,col,f],i)=>{const x=i?(S?W/2+8:W*.52):(S?10:W*.04);
+    text(S&&i?"Postsynaptic p.":n,x,20,{b:1,z:S?15:17});
+    for(let r=0;r<rows;r++)fade(seg(u,.3+r*.45,.8+r*.45),()=>{const y=y0+r*rh;line([[x,y],[x+cw,y]],C.line,1);plot(q=>f(q*120-T0[r*7+3]),x,y,cw,rh*.72,480,col,2)});
+    fade(seg(u,3.4,4),()=>{const y=y0+rows*rh+8,h=H-y-26;box(x,y,cw,h,8,C.panel);const b=y+h*.86;line([[x+6,b],[x+cw-6,b]],C.control,1.5,[5,5]);const s=SUM[i];plot(q=>s[Math.round(q*M)],x,b,cw,h*.95,M,col,4,seg(u,4,6.6));
+      fade(seg(u,6.6,7.3),()=>text(i?"they add up":"almost flat",x+cw/2,i?b-h*.3:y+h*.4,{al:"center",b:1,halo:C.panel}))})});
+  fade(seg(u,3.4,4),()=>text("average of 1,000 neurons, over 120 ms",W/2,H-10,{al:"center",z:14,c:C["ink-2"]}))}
+
+/* ---------- step 9: distance ---------- */
+function distance(u){
+  const x0=S?44:W*.13,x1=W-(S?34:W*.1),rows=[[H*.3,C.na,3,"Action potential",["100%","13%","4%","2%"]],[H*.72,C.signal,2,"Postsynaptic potential",["100%","25%","11%","6%"]]],R=S?34:52;
+  for(const[y,col,p,n,pc]of rows){text(n,S?12:W*.04,y-R-(S?30:22),{b:1,z:17,c:col});line([[x0,y],[x1,y]],C.line,2);
+    for(let d=1;d<=4;d++){const x=mix(x0,x1,(d-1)/3),a=seg(u,.6+(d-1)*1.3,1.5+(d-1)*1.3);fade(a,()=>{dot(x,y,Math.max(3,R*Math.sqrt(d**-p))*a,col);text(pc[d-1],x,y+(d===1?0:Math.max(20,R*Math.sqrt(d**-p)+16)),{al:"center",b:1,c:d===1?C.bg:C.ink,halo:d===1?0:C.bg})})}}
+  ["at the neuron","2× as far","3× as far","4× as far"].forEach((s,i)=>fade(seg(u,.6+i*1.3,1.5+i*1.3),()=>text(S?["near","2×","3×","4×"][i]:s,mix(x0,x1,i/3),H-(S?18:14),{al:"center",c:C["ink-2"]})));
+  fade(seg(u,5.4,6.2),()=>{X.setLineDash([5,5]);box(x1-(S?28:46),H*.3-44,S?56:92,H*.42+92,12,null,C.ink);X.setLineDash([]);text(S?"electrode":"toward the electrode",x1,H*.3-60,{al:"center",b:1})})}
+
+/* ---------- step 10: the EEG ---------- */
+const wave=t=>.55*Math.sin(t*3.1)+.3*Math.sin(t*5.3+1)+.2*Math.sin(t*1.3+2);
+function eeg(u){
+  const w=S?W:W*.62,ly=S?20:30,ex=w*.5,layers=[["scalp",ly+22,34],["skull",ly+56,34],["cortex",ly+90,S?190:H-ly-104]],amp=calm?.7:.5+.5*wave(u*1.4),on=seg(u,2.2,3.4);
+  layers.forEach(([n,y,h],i)=>{box(S?8:14,y,w-(S?16:20),h,i===2?[0,0,10,10]:i?0:[10,10,0,0],i===1?C["panel-2"]:C.panel);text(n,S?16:24,y+17,{c:C["ink-2"],halo:0})});
+  const cb=layers[2][1]+layers[2][2]-34,n=S?7:9,tall=S?96:H*.4;
+  X.save();X.beginPath();X.rect(8,ly+22,w-16,layers[2][1]+layers[2][2]-ly-22);X.clip();for(let i=0;i<4;i++)fade(on*(.75-i*.16)*(.45+.55*Math.abs(amp)),()=>{X.setLineDash([7,6]);X.beginPath();X.ellipse(ex,cb-tall*.5,w*(.17+i*.085),tall*(.62+i*.27),0,0,TAU);X.strokeStyle=C.signal;X.lineWidth=3;X.stroke();X.setLineDash([])});X.restore();
+  for(let i=0;i<n;i++){const x=ex+(i-(n-1)/2)*(w*.78/n),y=cb;line([[x,y],[x,y-tall]],C.nerve,4);for(const s of[-1,1]){line([[x,y-tall],[x+s*11,y-tall-13]],C.nerve,3);line([[x,y-tall*.7],[x+s*10,y-tall*.7-9]],C.nerve,2.5);line([[x,y],[x+s*13,y+10]],C.nerve,2.5)}line([[x,y],[x,y+24]],C.nerve,2.5);X.beginPath();X.moveTo(x,y-14);X.lineTo(x-11,y+7);X.lineTo(x+11,y+7);X.closePath();X.fillStyle=C.nerve;X.fill();
+    const g=seg(u,.4+i*.12,1+i*.12);fade(g*(.5+.5*Math.abs(amp)),()=>{for(const s of[-1,1])dot(x+s*13,y-tall-15,5.5,C.exc)})}
+  fade(seg(u,.8,1.6),()=>text("messages arrive at many synapses",ex,cb-tall-34,{al:"center",b:1,c:C.exc,halo:C.panel}));
+  box(ex-26,ly+6,52,16,4,C.ink);text("electrode",ex+34,ly+10,{b:1});
+  const gx=S?12:W*.68,gy=S?H-116:H*.3,gw=S?W-24:W*.29,gh=S?92:150;fade(seg(u,3.2,4),()=>{if(!S)line([[ex,ly+6],[ex,10],[gx+gw/2,10],[gx+gw/2,gy-34]],C.ink,2);text("EEG",gx,gy-16,{b:1,z:17});box(gx,gy,gw,gh,8,C.panel);const s=clamp((u-4)/3,0,1);plot(q=>wave((calm?6:u)*1.4-(1-q)*5),gx+4,gy+gh/2,gw-8,gh*.42,160,C.signal,3.5,calm?1:Math.max(.02,s))})}
+
+/* ---------- timeline and controls ---------- */
+const scene=(i,u)=>i<2?neurons(i,u):i<6?closeup(i,u):i===6?compare(u):i===7?adding(u):i===8?distance(u):eeg(u);
+let t=0,playing=false,step=-1,last=0,stop=null;
+function draw(){
+  const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;S=W<560;const w=Math.round(W*d),h=Math.round(H*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  X.setTransform(d,0,0,d,0,0);X.clearRect(0,0,W,H);const i=clamp(Math.floor(t/STEP),0,STEPS.length-1),u=t-i*STEP;
+  if(i!==step){step=i;$("cap").children[0].textContent=STEPS[i].t;$("cap").children[1].textContent=STEPS[i].c;const c=STEPS.slice(0,i+1).findLastIndex(s=>s.chip);for(const b of $("parts").children)b.setAttribute("aria-pressed",+b.dataset.i===c)}
+  const soft=i===1||i===3?1:calm?1:clamp(u/.5,0,1);if(soft<1&&i)fade(1-soft,()=>scene(i-1,STEP));fade(soft,()=>scene(i,u));
+  $("seek").value=t/END;$("seek").setAttribute("aria-valuetext",`Step ${i+1} of ${STEPS.length}: ${STEPS[i].t}`)}
+const label=()=>$("play").textContent=playing?"Pause":t>=END-.1?"Replay":"Play",setPlay=p=>{playing=p;stop=null;label()};
+function go(i){i=clamp(i,0,STEPS.length-1);t=i*STEP;if(!playing){if(calm)t+=STEP-.8;else stop=t+STEP-.8}label();dirty=true}
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing||stop!==null){t+=dt;if(stop!==null&&t>=stop){t=stop;stop=null}if(t>=END-.02){t=END-.02;setPlay(false)}dirty=true}if(dirty){dirty=false;draw()}requestAnimationFrame(frame)}
+$("play").onclick=()=>{if(t>=END-.1)t=0;setPlay(!playing);dirty=true};$("prev").onclick=()=>go(step-1);$("next").onclick=()=>go(step+1);
+$("seek").oninput=e=>{setPlay(false);t=Math.min(END-.02,e.target.value*END);dirty=true};
+$("parts").innerHTML=STEPS.map((s,i)=>s.chip?`<button data-i="${i}" aria-pressed="false">${s.chip}</button>`:"").join("");$("parts").onclick=e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)};
+const sizeWatch=new ResizeObserver(()=>dirty=true);sizeWatch.observe(cv);document.fonts?.ready.then(()=>dirty=true);requestAnimationFrame(n=>{last=n;frame(n)});
+const seen=new IntersectionObserver(e=>{if(e[0].isIntersecting){seen.disconnect();if(!calm&&t===0)setPlay(true)}},{threshold:.5});seen.observe(cv);
+/* inside an iframe on the same site: take exactly the height the content needs */
+if(host&&window.frameElement){const fit=new ResizeObserver(()=>frameElement.style.height=document.querySelector("main").offsetHeight+2+"px");fit.observe(document.querySelector("main"))}
+window.synapse={seek:x=>{setPlay(false);t=x;dirty=true},STEP};
+}
+</script></body></html>

@@ -14,6 +14,8 @@
 
   Bio.quiz = async function (url, onScores) {
     const boxes = [...document.querySelectorAll(".quiz[data-test]")];
+    let moved = false;
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach((k) => addEventListener(k, () => (moved = true), { once: true, passive: true }));
     let data;
     try {
       const r = await fetch(url);
@@ -28,6 +30,7 @@
     const save = () => Bio.store.set(KEY, saved);
     const tests = Object.fromEntries(data.tests.map((t) => [t.id, t]));
     const secName = (id) => tests[id]?.title || id;
+    const slides = (q) => (q.slides.length ? `slide${q.slides.length > 1 ? "s" : ""} ${q.slides.join(", ")}` : "not on the slides");
 
     /* points for one question: 0..1, or null while unanswered */
     function points(q, a) {
@@ -50,7 +53,7 @@
     function feedback(q, a) {
       const box = h("div", { className: "q-fb" });
       const link = () => {
-        const p = h("p", {}, `Slide${q.slides.length > 1 ? "s" : ""} ${q.slides.join(", ")}. `);
+        const w = slides(q), p = h("p", {}, w[0].toUpperCase() + w.slice(1) + ". ");
         p.append(h("a", { href: q.link, textContent: "Go back to this part" }));
         return p;
       };
@@ -76,7 +79,9 @@
       const a = (st[q.id] = st[q.id] || {});
       const fs = h("fieldset", { className: "q" + (a.done ? " q-done" : ""), id: `q-${q.id}` });
       const sec = q.section ? ` <span class="ref">${secName(q.section)}</span>` : "";
-      fs.append(html("legend", "", `${i + 1}. ${q.q}${sec}`));
+      const tag = q.asked ? ' <span class="tag-asked">Asked last year</span>' : "";
+      fs.append(html("legend", "", `${i + 1}. ${q.q}${sec}${tag}`));
+      if (q.fig) fs.append(html("div", "q-fig", q.fig));
       if (q.type === "mc") {
         a.order = a.order && a.order.length === q.options.length ? a.order : shuffle(q.options.map((_, k) => k));
         const check = h("button", { type: "button", className: "primary", textContent: "Check answer", disabled: a.pick == null });
@@ -116,7 +121,7 @@
 
     function reviewList(items) {
       const ul = h("ul");
-      items.forEach((q) => { const li = h("li"); li.append(h("a", { href: q.link, textContent: q.topic }), ` (slide${q.slides.length > 1 ? "s" : ""} ${q.slides.join(", ")})`); ul.append(li); });
+      items.forEach((q) => { const li = h("li"); li.append(h("a", { href: q.link, textContent: q.topic }), ` (${slides(q)})`); ul.append(li); });
       return ul;
     }
     const copyText = (t, r) => `${data.name} | ${t.id === "exam" ? "Final exam" : "Section " + t.id.slice(1) + ": " + t.title} | ${num(r.got)}/${r.max} (${Math.round(r.pct * 100)}%) | Missed: ${r.missed.length ? r.missed.map((q) => q.topic).join("; ") : "nothing"}`;
@@ -190,5 +195,8 @@
     }
     function draw() { boxes.forEach((b) => tests[b.dataset.test] && render(b, tests[b.dataset.test])); announce(); }
     draw();
+    /* the tests make the page longer, so a link such as #s7-rate must be found again */
+    const goal = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (goal && !moved && performance.getEntriesByType("navigation")[0]?.type === "navigate") goal.scrollIntoView();
   };
 })();

@@ -39,6 +39,7 @@
       <p class="toc-group">Before the exam</p>
       <ol>
         <li><a href="#s11"><span class="tick"></span><span class="name">11. One-page summary</span><span class="pct"></span></a></li>
+        <li><a href="#practice"><span></span><span class="name">Exam practice</span><span class="pct" id="practice-toc"></span></a></li>
         <li><a href="#exam"><span class="tick"></span><span class="name">Final exam</span><span class="pct"></span></a></li>
         <li><a href="#progress"><span></span><span class="name">My progress</span><span></span></a></li>
         <li><a href="#extra"><span></span><span class="name">Not on the exam list</span><span></span></a></li>
@@ -53,10 +54,11 @@
   <h1>Magnetic Resonance Imaging (MRI and fMRI)</h1>
   <p class="lead">Notes for the MRI lecture, 93 slides. Read a section, play its figures, then take its test. The section gets its tick when the test is finished.</p>
   <div class="exam"><b>What is on the exam</b><p>The last slide gives the list for 2026–2027: slides <b>1–25, 28–36, 45–48, 55–74 and 77–85</b>. The ten sections and all tests here follow this list. The other slides are short, at the end of the page: <a href="#extra">Not on the exam list</a>. <span class="ref">slide 93</span></p></div>
-  <p>Three kinds of box appear in these notes:</p>
+  <p>Four kinds of box appear in these notes:</p>
   <div class="exam"><b>Say this in the exam</b><p>The wording to learn. It follows the slides.</p></div>
   <div class="beyond"><b>Beyond the slides</b><p>Extra background that helps you understand. The tests never ask about it.</p></div>
   <div class="watch"><b>Watch out</b><p>A place where a slide is wrong, unclear or contradicts another slide.</p></div>
+  <div class="asked"><b>Asked last year</b><p>A kind of question that a former student remembers from last year's exam. It is one person's memory, not an official list. The tests ask about it, also when it is not on the slides.</p></div>
   <p>Colors always mean the same thing:
     <span class="c c-b0">magnetic field</span>, <span class="c c-mag">magnetization M</span>, <span class="c c-rf">RF pulse</span>, <span class="c c-signal">measured signal</span>, <span class="c c-nerve">neurons and stimulus</span>, <span class="c c-o2">blood with oxygen</span>, <span class="c c-noo2">blood without oxygen</span>.</p>
 </header>
@@ -194,6 +196,27 @@
 <tr><th scope="row">3. Frequency encoding</th><td data-l="When">While the coil measures the signal</td><td data-l="Marks">Second direction in the slice, by a different frequency</td></tr>
 </tbody></table></div>
 <div class="watch"><b>Watch out: which axis?</b><p>On slides 24 and 25 the phase encoding is along <b>x</b> and the frequency encoding along <b>y</b>. In the pictures on slides 28 and 30 it is the other way round. Both are possible: you choose the axes. In an answer, say which one you use.</p></div>
+
+<h3 id="s4-order">Choose the right gradients <span class="ref">slides 20–25</span></h3>
+<p>Now use it. You want an image of one plane of the body. Ask three questions, always in this order:</p>
+<ol class="chain">
+  <li><span><b>Which axis goes straight through the plane?</b> This is the slice-selection axis. Its gradient comes <b>first</b>, together with the RF pulse.</span></li>
+  <li><span><b>Which gradient is on only for a short time?</b> This is phase encoding, along one axis of the plane.</span></li>
+  <li><span><b>Which gradient is on during the measurement?</b> This is frequency encoding, along the other axis of the plane.</span></li>
+</ol>
+<div class="asked"><b>Asked last year</b><p>This one was worth 3 points together with the GLM question of section 9. The student expects a very similar one again. You want an image of the part of the body that is cut by plane E. Which combination of gradients can be right, and why?</p>
+<div class="q-fig"><svg viewBox="0 0 360 226" role="img" aria-label="A patient lies on the table along the z axis, head in the scanner. The plane E stands upright and cuts the legs at a right angle to z. y points up, x to the side." style="max-width:480px"><path d="M262 14H352V186H262Z" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><ellipse cx="300" cy="104" rx="26" ry="52" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><path d="M14 150H292L306 128H36Z" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><g fill="var(--bg)" stroke="var(--ink)" stroke-width="2"><rect x="50" y="120" width="112" height="13" rx="6"/><rect x="44" y="129" width="118" height="13" rx="6"/><rect x="152" y="108" width="84" height="33" rx="14"/><rect x="168" y="124" width="58" height="11" rx="5"/><circle cx="254" cy="122" r="15"/></g><path d="M98 166V92L124 66V140Z" fill="var(--c-rf)" fill-opacity=".28" stroke="var(--c-rf)" stroke-width="2.4"/><text x="111" y="56" font-size="17" font-weight="700" text-anchor="middle" fill="var(--ink)">plane E</text><path d="M196 196L252 196" stroke="var(--ink)" stroke-width="2.4" fill="none"/><path d="M252 196L245 199.8L245 192.2Z" fill="var(--ink)"/><path d="M196 196L196 158" stroke="var(--ink)" stroke-width="2.4" fill="none"/><path d="M196 158L199.8 165L192.2 165Z" fill="var(--ink)"/><path d="M196 196L174 216" stroke="var(--ink)" stroke-width="2.4" fill="none"/><path d="M174 216L176.6 208.4L181.8 214.1Z" fill="var(--ink)"/><text x="258" y="201" font-size="17" font-weight="700" fill="var(--ink)">z</text><text x="203" y="168" font-size="17" font-weight="700" fill="var(--ink)">y</text><text x="158" y="221" font-size="17" font-weight="700" fill="var(--ink)">x</text><text x="204" y="216" font-size="14" fill="var(--ink)">(0,0,0)</text><text x="307" y="34" font-size="15" text-anchor="middle" fill="var(--ink)">scanner</text></svg></div>
+<div class="table"><table class="stack">
+<thead><tr><th>Choice</th><th>Right?</th><th>Reason</th></tr></thead>
+<tbody>
+<tr><th scope="row">i. All three at the same time: G<sub>y</sub> &gt; 0, G<sub>x</sub> &gt; 0, G<sub>z</sub> &gt; 0</th><td data-l="Right">No</td><td data-l="Reason">The three gradients have different jobs. They cannot be applied together.</td></tr>
+<tr><th scope="row">ii. G<sub>y</sub> &gt; 0, then G<sub>x</sub> &gt; 0 for a short time, then G<sub>z</sub> &lt; 0</th><td data-l="Right">No</td><td data-l="Reason">The slice must be selected first, and this needs G<sub>z</sub>. Here G<sub>y</sub> comes first.</td></tr>
+<tr><th scope="row">iii. All at the same time: G<sub>z</sub> &lt; 0, G<sub>x</sub> &gt; 0, G<sub>y</sub> = 0</th><td data-l="Right">No</td><td data-l="Reason">Again at the same time. And without G<sub>y</sub> the y direction has no address.</td></tr>
+<tr><th scope="row">iv. G<sub>z</sub> &lt; 0, then G<sub>x</sub> &gt; 0 for a short time, then G<sub>y</sub> &gt; 0</th><td data-l="Right"><b>Yes</b></td><td data-l="Reason">First the slice (z), then phase encoding (x, short), then frequency encoding (y).</td></tr>
+</tbody></table></div>
+<p><b>Model answer.</b> Plane E is at a right angle to the z axis. So the slice-selection gradient is G<sub>z</sub>, applied with the RF pulse, and it must come first. Only the nuclei of plane E then have the Larmor frequency of the pulse. After that, the position inside the plane is encoded: G<sub>x</sub> is applied for a short time (phase encoding), then G<sub>y</sub> during the measurement (frequency encoding). Only iv has this order.</p></div>
+<p><b>Does the minus sign matter?</b> Not for the choice. G<sub>z</sub> &lt; 0 only means that the field gets weaker along +z instead of stronger. Every slice still has its own Larmor frequency, and you choose the RF pulse for it.</p>
+<div class="watch"><b>Watch out: two versions of the formula</b><p>The old exam wrote B(r) = G<sub>x</sub>(x−x₀) x̂ + G<sub>y</sub>(y−y₀) ŷ + [B₀ + G<sub>z</sub>(z−z₀)] ẑ. Slide 20 puts all three gradients on <b>ẑ</b>. The slide is right: the field of every gradient points along z, only its strength changes with x, y or z. The answer to the question is the same with both.</p></div>
 <div class="quiz" data-test="s4"></div>
 </section>
 
@@ -215,6 +238,7 @@
 <tr><th scope="row">Edge (periphery)</th><td data-l="Frequency">High</td><td data-l="Gives">Details, sharp borders</td></tr>
 </tbody></table></div>
 <div class="exam"><b>Say this in the exam</b><p>k-space represents spatial frequency. High frequencies lie toward the periphery, low frequencies toward the center. The inverse 2-D Fourier transform of k-space reconstructs the image. There is <b>no 1-1 correspondence</b> between the points of k-space and the points of the image: each point of k-space contributes to the whole image. k-space can be filled in many ways, depending on the pulse sequence. <span class="ref">slide 29</span></p></div>
+<div class="asked"><b>Asked last year</b><p>A multiple choice question: what is k-space? The short answer: <b>the matrix in which the measured MR signals are stored line by line. It shows the spatial frequencies of the slice, not the image itself.</b> The inverse 2-D Fourier transform turns it into the image. Wrong options often call it an image, a place in the scanner, or say that one point is one voxel.</p></div>
 <div class="watch"><b>Watch out</b><p>Slide 28 says "2-D Fourier transform", slide 29 says "<b>inverse</b> 2-D Fourier transform". They mean the same step, from k-space to the image. The two transforms differ only in a sign and a factor. "Inverse" is the more exact word.</p></div>
 
 <h3 id="s5-3d">From slices to a 3-D image <span class="ref">slide 30</span></h3>
@@ -369,6 +393,19 @@
 <li>In the matrix on slide 67 the first column is only ones, with the coefficient b₀. This is the constant level of the voxel. Equation (1) on slide 66 leaves it out.</li>
 <li>Slide 68 names the hemodynamic response as an example of an EV. The EV is the stimulus <b>convolved with</b> the hemodynamic response, as slide 69 shows.</li></ul></div>
 
+<h3 id="s9-matrix">The same model as matrices <span class="ref">slides 67, 71</span></h3>
+<p>The voxel was measured at n time points. So there is one equation for each time point. Matrices write all n equations at once. Each <b>row</b> is one time point, each <b>column</b> of X is one variable.</p>
+<div class="fig" id="m-glm5"><p class="fig-title">A GLM with 5 independent variables</p><div class="svgs one"><svg viewBox="0 0 364 238" role="img" aria-label="The column y equals the matrix X times the column beta plus the column epsilon. X has a first column of ones and five columns for the five explanatory variables. beta has six rows, from beta 0 to beta 5." style="max-width:560px"><path d="M11 14H4V192H11M29 14H36V192H29" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="20" y="38" font-size="16" text-anchor="middle" fill="var(--ink)">y<tspan font-size="13.5" dy="4">1</tspan></text><text x="20" y="74" font-size="16" text-anchor="middle" fill="var(--ink)">y<tspan font-size="13.5" dy="4">2</tspan></text><text x="20" y="128" font-size="18" text-anchor="middle" fill="var(--ink)">⋮</text><text x="20" y="176" font-size="16" text-anchor="middle" fill="var(--ink)">y<tspan font-size="13.5" dy="4">n</tspan></text><text x="47" y="108" font-size="20" text-anchor="middle" fill="var(--ink)">=</text><path d="M65 14H58V192H65M259 14H266V192H259" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="74" y="38" font-size="16" text-anchor="middle" fill="var(--ink)">1</text><text x="74" y="74" font-size="16" text-anchor="middle" fill="var(--ink)">1</text><text x="74" y="176" font-size="16" text-anchor="middle" fill="var(--ink)">1</text><text x="74" y="128" font-size="18" text-anchor="middle" fill="var(--ink)">⋮</text><text x="108" y="38" font-size="16" text-anchor="middle" fill="var(--ink)">X<tspan font-size="13.5" dy="4">11</tspan></text><text x="108" y="74" font-size="16" text-anchor="middle" fill="var(--ink)">X<tspan font-size="13.5" dy="4">21</tspan></text><text x="108" y="128" font-size="18" text-anchor="middle" fill="var(--ink)">⋮</text><text x="108" y="176" font-size="16" text-anchor="middle" fill="var(--ink)">X<tspan font-size="13.5" dy="4">n1</tspan></text><text x="142" y="38" font-size="16" text-anchor="middle" fill="var(--ink)">X<tspan font-size="13.5" dy="4">12</tspan></text><text x="142" y="74" font-size="16" text-anchor="middle" fill="var(--ink)">X<tspan font-size="13.5" dy="4">22</tspan></text><text x="142" y="128" font-size="18" text-anchor="middle" fill="var(--ink)">⋮</text><text x="142" y="176" font-size="16" text-anchor="middle" fill="var(--ink)">X<tspan font-size="13.5" dy="4">n2</tspan></text><text x="176" y="38" font-size="16" text-anchor="middle" fill="var(--ink)">X<tspan font-size="13.5" dy="4">13</tspan></text><text x="176" y="74" font-size="16" text-anchor="middle" fill="var(--ink)">X<tspan font-size="13.5" dy="4">23</tspan></text><text x="176" y="128" font-size="18" text-anchor="middle" fill="var(--ink)">⋮</text><text x="176" y="176" font-size="16" text-anchor="middle" fill="var(--ink)">X<tspan font-size="13.5" dy="4">n3</tspan></text><text x="210" y="38" font-size="16" text-anchor="middle" fill="var(--ink)">X<tspan font-size="13.5" dy="4">14</tspan></text><text x="210" y="74" font-size="16" text-anchor="middle" fill="var(--ink)">X<tspan font-size="13.5" dy="4">24</tspan></text><text x="210" y="128" font-size="18" text-anchor="middle" fill="var(--ink)">⋮</text><text x="210" y="176" font-size="16" text-anchor="middle" fill="var(--ink)">X<tspan font-size="13.5" dy="4">n4</tspan></text><text x="244" y="38" font-size="16" text-anchor="middle" fill="var(--ink)">X<tspan font-size="13.5" dy="4">15</tspan></text><text x="244" y="74" font-size="16" text-anchor="middle" fill="var(--ink)">X<tspan font-size="13.5" dy="4">25</tspan></text><text x="244" y="128" font-size="18" text-anchor="middle" fill="var(--ink)">⋮</text><text x="244" y="176" font-size="16" text-anchor="middle" fill="var(--ink)">X<tspan font-size="13.5" dy="4">n5</tspan></text><path d="M281 14H274V192H281M299 14H306V192H299" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="290" y="33" font-size="16" text-anchor="middle" fill="var(--ink)">β<tspan font-size="13.5" dy="4">0</tspan></text><text x="290" y="63" font-size="16" text-anchor="middle" fill="var(--ink)">β<tspan font-size="13.5" dy="4">1</tspan></text><text x="290" y="93" font-size="16" text-anchor="middle" fill="var(--ink)">β<tspan font-size="13.5" dy="4">2</tspan></text><text x="290" y="123" font-size="16" text-anchor="middle" fill="var(--ink)">β<tspan font-size="13.5" dy="4">3</tspan></text><text x="290" y="153" font-size="16" text-anchor="middle" fill="var(--ink)">β<tspan font-size="13.5" dy="4">4</tspan></text><text x="290" y="183" font-size="16" text-anchor="middle" fill="var(--ink)">β<tspan font-size="13.5" dy="4">5</tspan></text><text x="317" y="108" font-size="20" text-anchor="middle" fill="var(--ink)">+</text><path d="M335 14H328V192H335M353 14H360V192H353" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="344" y="38" font-size="16" text-anchor="middle" fill="var(--ink)">ε<tspan font-size="13.5" dy="4">1</tspan></text><text x="344" y="74" font-size="16" text-anchor="middle" fill="var(--ink)">ε<tspan font-size="13.5" dy="4">2</tspan></text><text x="344" y="128" font-size="18" text-anchor="middle" fill="var(--ink)">⋮</text><text x="344" y="176" font-size="16" text-anchor="middle" fill="var(--ink)">ε<tspan font-size="13.5" dy="4">n</tspan></text><text x="20" y="214" font-size="17" font-weight="700" text-anchor="middle" fill="var(--ink)">y</text><text x="20" y="233" font-size="15" text-anchor="middle" fill="var(--ink-2)">n × 1</text><text x="162" y="214" font-size="17" font-weight="700" text-anchor="middle" fill="var(--ink)">X</text><text x="162" y="233" font-size="15" text-anchor="middle" fill="var(--ink-2)">n × 6</text><text x="290" y="214" font-size="17" font-weight="700" text-anchor="middle" fill="var(--ink)">β</text><text x="290" y="233" font-size="15" text-anchor="middle" fill="var(--ink-2)">6 × 1</text><text x="344" y="214" font-size="17" font-weight="700" text-anchor="middle" fill="var(--ink)">ε</text><text x="344" y="233" font-size="15" text-anchor="middle" fill="var(--ink-2)">n × 1</text></svg></div><p class="fig-note">X₂₃ means: time point 2, variable 3. Below each matrix: its size, rows × columns.</p></div>
+<div class="asked"><b>Asked last year</b><p>"Write the equation of a GLM with 5 independent variables, using matrices. Explain each quantity." Draw the picture above and write:</p>
+<ul>
+  <li><b>y</b> (n × 1): the data, the measured time series of the voxel. The <b>dependent</b> variable.</li>
+  <li><b>X</b> (n × 6): the design matrix. A column of ones, then the 5 explanatory variables. These are the phenomena that we assume to affect the voxel intensity.</li>
+  <li><b>β</b> (6 × 1): the parameters. β₀ is the constant level. β₁ … β₅ show how much each EV contributes to the signal.</li>
+  <li><b>Xβ</b>: the estimate of the model, ŷ.</li>
+  <li><b>ε</b> (n × 1): the residual, the noise that the explanatory variables cannot explain.</li>
+</ul>
+<p>Five variables, but <b>six</b> columns: do not forget the ones for β₀.</p></div>
+
 <h3 id="s9-ev">How to make an EV: convolution <span class="ref">slides 69, 70</span></h3>
 <div class="fig" id="m-conv"><p class="fig-title">From a stimulus to the expected signal</p><p class="fig-note">Calculated with the times of slide 69. Heights are scaled to 1.</p></div>
 <div class="exam"><b>Say this in the exam</b><p>The stimulus presentation is represented with ones and zeros. It is <b>convolved with the hemodynamic response function</b>. The result is the final EV time series. This is needed because the BOLD signal follows the stimulus slowly and with a delay. <span class="ref">slide 69</span></p></div>
@@ -420,6 +457,26 @@
 <div class="exam"><b>Say this in the exam</b><p>A type I error is a false positive: we reject a true null hypothesis. A type II error is a false negative: we do not reject a false null hypothesis. We never <b>accept</b> the null hypothesis. We only declare that we are unable to reject it. <span class="ref">slide 79</span></p></div>
 <div class="watch"><b>Watch out: β again</b><p>In this table β is the probability of a type II error. It has nothing to do with the coefficients β<sub>k</sub> of the GLM. The same letter is used for two things.</p></div>
 
+<h3 id="s10-sens">Sensitivity, recall and the others <span class="ref">slides 79, 80</span></h3>
+<p>Count the four outcomes over many voxels: <b>TP</b> true positives, <b>FN</b> false negatives, <b>FP</b> false positives, <b>TN</b> true negatives. From these four numbers you get all the others. The slides show the four outcomes, but not the names in this table.</p>
+<div class="table"><table class="stack">
+<thead><tr><th>Name</th><th>In words</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sensitivity = recall</th><td data-l="In words">Of all that are <b>really active</b>, which share did the test find?</td><td data-l="Formula">TP / (TP + FN)</td></tr>
+<tr><th scope="row">Specificity</th><td data-l="In words">Of all that are <b>really not active</b>, which share did the test leave out?</td><td data-l="Formula">TN / (TN + FP)</td></tr>
+<tr><th scope="row">Precision</th><td data-l="In words">Of all that the test <b>calls active</b>, which share is really active?</td><td data-l="Formula">TP / (TP + FP)</td></tr>
+<tr><th scope="row">Accuracy</th><td data-l="In words">Which share of <b>all</b> decisions is correct?</td><td data-l="Formula">(TP + TN) / (TP + TN + FP + FN)</td></tr>
+</tbody></table></div>
+<p>How to keep them apart: look at what you divide by. <b>Sensitivity</b> starts from the truth. <b>Precision</b> starts from what the test says. In the words of slide 80: sensitivity is 1 − β, and specificity is 1 − α.</p>
+<div class="asked"><b>Asked last year</b><p>An exercise gives you some of these numbers and asks for another one. The names may be <b>described in words</b>, so translate them first. Example: "200 voxels are really active. The test finds 90% of them. Of all voxels that it calls active, 75% really are. How many false positives are there?"</p>
+<ol class="chain">
+  <li><span>Translate: recall = 0.90, precision = 0.75, TP + FN = 200.</span></li>
+  <li><span>TP = 0.90 × 200 = <b>180</b>. So FN = 200 − 180 = 20.</span></li>
+  <li><span>Precision = TP / (TP + FP), so TP + FP = 180 / 0.75 = 240.</span></li>
+  <li><span>FP = 240 − 180 = <b>60</b>.</span></li>
+</ol>
+<p>If you are lost, draw the table with four fields and fill in what you know.</p></div>
+
 <h3 id="s10-p">T and the p-value <span class="ref">slides 81, 82</span></h3>
 <p>We compare β with its uncertainty: <b>T = β̂<sub>k</sub> / √var(β̂<sub>k</sub>)</b>. A large T means: the effect is large compared with the noise. T follows a known distribution, so we can look up how rare such a value is.</p>
 <div class="fig" id="m-p"><p class="fig-title">Try it: from T to p</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Calculated with the normal curve. The real T distribution is almost the same when there are many time points.</p></div>
@@ -450,6 +507,14 @@
 <section class="topic" id="s11">
 <h2>11. MRI and fMRI on one page</h2>
 <p class="no-print fig-ctl" style="padding:0"><button type="button" id="print-sum">Print this page</button> <button type="button" id="read-sum">Mark as read</button></p>
+<h3>Asked last year</h3>
+<div class="table"><table class="stack">
+<tbody>
+<tr><th scope="row">GLM with 5 variables</th><td>y = Xβ + ε. y: n × 1, X: n × 6 (ones and 5 EVs), β: 6 × 1 (β₀ … β₅), ε: n × 1. Say what each one means</td></tr>
+<tr><th scope="row">Which gradients, in which order?</th><td>Slice (with RF, axis at a right angle to the plane) → phase (short) → frequency (while measuring). Never all three at once</td></tr>
+<tr><th scope="row">What is k-space?</th><td>The raw signals, line by line, in a matrix of spatial frequencies. Inverse 2-D Fourier transform → image</td></tr>
+<tr><th scope="row">Recall and the others</th><td>Sensitivity = recall = TP/(TP+FN). Specificity = TN/(TN+FP). Precision = TP/(TP+FP). Accuracy = (TP+TN)/all</td></tr>
+</tbody></table></div>
 <h3>The way of the signal</h3>
 <div class="table"><table class="stack">
 <tbody>
@@ -484,6 +549,14 @@
 <tr><th scope="row">Motion correction / normalization</th><td>Same person, rigid / to a template, distorted</td></tr>
 <tr><th scope="row">Type I / type II</th><td>False positive (α) / false negative (β)</td></tr>
 </tbody></table></div>
+</section>
+
+<section class="topic no-print" id="practice">
+<h2>Exam practice</h2>
+<p>Exercises like those in last year's exam: calculate, read a picture, put in order, explain a choice. Take paper and a calculator. The numbers are new each time, so practice the <b>method</b>, not the answer.</p>
+<p>Exercises marked "Asked last year" follow what a former student remembers. The others are a guess at what could be asked in the same style.</p>
+<div id="practice-list" class="ex-list"></div>
+<p>Do you want everything mixed, with a clock? <a href="../mock/index.html">Go to the mock exam</a>.</p>
 </section>
 
 <section class="topic no-print" id="exam">
@@ -553,6 +626,9 @@
 <script src="../assets/js/dsp.js"></script>
 <script src="../assets/js/anim.js"></script>
 <script src="../assets/js/quiz.js"></script>
+<script src="../assets/js/pictures.js"></script>
+<script src="../assets/js/exercises.js"></script>
+<script src="../assets/js/practice.js"></script>
 <script src="physics.js"></script>
 <script src="image.js"></script>
 <script src="fmri.js"></script>
@@ -564,6 +640,7 @@
     const label = () => { const on = Bio.store.get("bio.mri.read11", false); btn.setAttribute("aria-pressed", on); btn.textContent = on ? "✓ Read" : "Mark as read"; paint(); };
     btn.addEventListener("click", () => { Bio.store.set("bio.mri.read11", !Bio.store.get("bio.mri.read11", false)); label(); });
     label();
+    Bio.practice("mri");
     Bio.quiz("../data/mri-questions.json", (s) => { scores = s; paint(); });
     document.getElementById("print-sum").addEventListener("click", () => {
       document.body.classList.add("print-summary"); window.print(); document.body.classList.remove("print-summary");

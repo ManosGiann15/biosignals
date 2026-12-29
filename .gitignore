@@ -1,5 +1,6 @@
 # Lecture slides: never commit
 source/
+*.pdf
 
 .DS_Store
 Thumbs.db

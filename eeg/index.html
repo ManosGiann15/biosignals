@@ -42,6 +42,7 @@
       <p class="toc-group">Before the exam</p>
       <ol>
         <li><a href="#s11"><span class="tick"></span><span class="name">11. One-page summary</span><span class="pct"></span></a></li>
+        <li><a href="#practice"><span></span><span class="name">Exam practice</span><span class="pct" id="practice-toc"></span></a></li>
         <li><a href="#exam"><span class="tick"></span><span class="name">Final exam</span><span class="pct"></span></a></li>
         <li><a href="#progress"><span></span><span class="name">My progress</span><span></span></a></li>
       </ol>
@@ -54,10 +55,11 @@
 <header>
   <h1>Electroencephalography (EEG)</h1>
   <p class="lead">Notes for the EEG lecture, 55 slides. Read a section, play its figures, then take its test. The section gets its tick when the test is finished.</p>
-  <p>Three kinds of box appear in these notes:</p>
+  <p>Four kinds of box appear in these notes:</p>
   <div class="exam"><b>Say this in the exam</b><p>The wording to learn. It follows the slides.</p></div>
   <div class="beyond"><b>Beyond the slides</b><p>Extra background that helps you understand. The tests never ask about it.</p></div>
   <div class="watch"><b>Watch out</b><p>A place where a slide is wrong, unclear or contradicts another slide.</p></div>
+  <div class="asked"><b>Asked last year</b><p>A kind of question that a former student remembers from last year's exam. It is one person's memory, not an official list. The tests ask about it, also when it is not on the slides.</p></div>
   <p>Colors always mean the same thing:
     <span class="c c-nerve">neuron</span>, <span class="c c-na">sodium</span>, <span class="c c-k">potassium</span>, <span class="c c-ach">neurotransmitter</span>, <span class="c c-exc">excitatory</span>, <span class="c c-inh">inhibitory</span>, <span class="c c-signal">EEG signal</span>, <span class="c c-noise">noise</span>.</p>
 </header>
@@ -228,6 +230,7 @@
 <h3 id="s5-why">Why postsynaptic potentials and not action potentials? <span class="ref">slides 20, 24</span></h3>
 <p>Imagine a stadium. If people clap once, each at a slightly different time, you hear only noise. If they hum a long note, the voices overlap and you hear it outside. Action potentials are claps. Postsynaptic potentials are long notes.</p>
 <div class="fig" id="g-time"><p class="fig-title">Try it: 300 neurons, not exactly at the same time</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Calculated with simplified shapes. Gray: five of the 300 neurons. Colored: the average of all.</p></div>
+<iframe class="fig" src="synapse.html" title="From synapse to EEG" loading="lazy" style="display:block;width:100%;height:760px"></iframe>
 <div class="exam"><b>Say this in the exam</b><p>The EEG does not directly record action potentials, for two reasons. They are very short, so they practically do not add up to one electric field. And their field decreases faster with distance than the field of the postsynaptic potentials. The EEG shows the summed postsynaptic potentials of thousands of neurons. <span class="ref">slides 20, 24</span></p></div>
 
 <h3 id="s5-pyr">The right cells: pyramidal neurons <span class="ref">slides 22, 23</span></h3>
@@ -316,6 +319,9 @@
 <h3 id="s7-setup">The set-up of an experiment <span class="ref">slides 32, 33</span></h3>
 <div class="fig" id="g-setup"><p class="fig-title">The recording loop</p><p class="fig-note">Order and numbers from slide 33.</p></div>
 <p>Older systems wrote the signal directly on paper. Modern systems turn it into numbers with an <dfn>analog-to-digital converter</dfn> (A/D). Then the computer can process and show it <dfn>online</dfn> (during the recording) or <dfn>offline</dfn> (afterwards). <span class="ref">slide 32</span></p>
+<h3 id="s7-adc">Resolution of the A/D converter <span class="ref">not on the slides</span></h3>
+<div class="asked"><b>Asked last year</b><p>"A signal in the range ±5 V is digitized with 12 bits. What is the resolution?" Divide the <b>full range</b> by the number of steps: 10 V / (2<sup>12</sup> − 1) = 10 V / 4,095 = <b>2.44 mV</b>. The EMG notes explain it <a href="../emg/index.html#s7-adc">step by step</a>.</p></div>
+<p>An EEG of 50 µV is far smaller than such a step. After an amplification of 10⁵ it is 5 V, and the converter can measure it well.</p>
 <div class="quiz" data-test="s7"></div>
 </section>
 
@@ -353,6 +359,8 @@
 <p><b>V = −dΦ / dt</b>. Φ is the <dfn>magnetic flux</dfn>, the amount of magnetic field passing through the loop. The faster it changes, the larger the voltage.</p>
 <p>Normally this is weak. A power cable contains two wires with equal currents in opposite directions. They lie close together, so their fields almost cancel. Near a high-voltage substation it is different: the large currents and the coils of the transformers make strong magnetic fields.</p>
 <div class="exam"><b>Say this in the exam</b><p>Magnetic interference is induced in the loop of the electrode cables: V = −dΦ/dt. Unlike electric interference it is usually weak, because the two parallel wires of a cable carry opposite currents and their fields almost neutralize each other. It becomes strong next to extra-high-voltage substations. <span class="ref">slide 42</span></p></div>
+
+<div class="asked"><b>Asked last year</b><p>A question about noise: what can disturb the signal? You choose from a list. For the EEG remember four groups: <b>electrodes</b> (position, movement, sweat), <b>the body</b> (heart, eyes), <b>power line fields</b> (electric and magnetic), <b>radio waves</b>. <span class="ref">slide 35</span></p></div>
 
 <h3 id="s8-avoid">How to reduce the noise <span class="ref">slide 43</span></h3>
 <div class="table"><table class="stack">
@@ -459,9 +467,23 @@
 <p>The small colored picture on slide 55 is a <dfn>time-frequency map</dfn>. It shows time from left to right, frequency from bottom to top, and the strength as color.</p>
 <div class="watch"><b>Watch out</b><p>On slide 55 the vertical axis is upside down: −2 is at the top. So the peak that points <b>up</b> is <b>negative</b>. This is an old habit in EEG. Always read the axis first.</p></div>
 
+<h3 id="s10-ep">Averaging: how to find an evoked potential <span class="ref">not on the slides</span></h3>
+<p>An <dfn>evoked potential</dfn> (EP) is the answer of the brain to a stimulus, for example a flash or a tone. It is smaller than the normal EEG, so in one recording you cannot see it.</p>
+<p>Think of a friend who whispers in a noisy room. If your friend repeats the same word 100 times, you will understand it. The word is always the same. The noise is different each time.</p>
+<div class="fig" id="g-avg"><p class="fig-title">Try it: repeat the stimulus and average</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simulated. The evoked potential is the same in every repetition. The background EEG is random.</p></div>
+<div class="asked"><b>Perhaps asked</b><p>Perhaps: "Show how evoked potentials are calculated." Write these steps:</p>
+<ol class="chain">
+  <li><span>Repeat the stimulus M times. Each recording is <b>r<sub>i</sub>(t) = s<sub>i</sub>(t) + n<sub>i</sub>(t)</b>, i = 1 … M. r<sub>i</sub> is the total potential in repetition i, s<sub>i</sub> the wanted signal, n<sub>i</sub> the noise: the normal EEG.</span></li>
+  <li><span>Take the mean: <b>E(r<sub>i</sub>(t)) = (1/M) Σ r<sub>i</sub>(t) = (1/M) [ Σ s<sub>i</sub>(t) + Σ n<sub>i</sub>(t) ]</b>.</span></li>
+  <li><span>Assumption 1: the evoked potential is the same every time, s<sub>i</sub>(t) = s<sub>j</sub>(t) = s(t). So (1/M) Σ s<sub>i</sub>(t) = s(t).</span></li>
+  <li><span>Assumption 2: the noise is independent of the stimulus. It is a random process, uncorrelated from repetition to repetition, with mean 0. So (1/M) Σ n<sub>i</sub>(t) goes to 0 for many repetitions.</span></li>
+  <li><span>Result: <b>E(r<sub>i</sub>(t)) = s(t)</b>. Only the evoked potential is left.</span></li>
+</ol></div>
+<div class="beyond"><b>Beyond the slides: how many repetitions?</b><p>The noise in the mean gets smaller with 1/√M. To make it 10 times smaller, you need 100 repetitions.</p></div>
+
 <h3 id="s10-older">Extra: topics from an older version of this lecture</h3>
 <div class="beyond"><b>Beyond the slides: not in the 55 slides</b>
-<p>An older file of the same lecture goes on after this point. The current slides stop here, so the tests do not ask about it. Read it once in case your professor talked about it.</p>
+<p>An older file of the same lecture goes on after this point. The current slides stop here, so the tests do not ask about it, except for the averaging explained above. Read it once in case your professor talked about it.</p>
 <div class="table"><table class="stack">
 <thead><tr><th>Rhythm</th><th>Frequency</th><th>Typical for</th></tr></thead>
 <tbody>
@@ -482,6 +504,13 @@
 <section class="topic" id="s11">
 <h2>11. EEG on one page</h2>
 <p class="no-print fig-ctl" style="padding:0"><button type="button" id="print-sum">Print this page</button> <button type="button" id="read-sum">Mark as read</button></p>
+<h3>Asked last year</h3>
+<div class="table"><table class="stack">
+<tbody>
+<tr><th scope="row">Average of evoked potentials</th><td>r<sub>i</sub> = s<sub>i</sub> + n<sub>i</sub>, i = 1…M. Mean = (1/M)(Σs<sub>i</sub> + Σn<sub>i</sub>). Same response each time: s<sub>i</sub> = s. Noise random, independent of the stimulus, mean 0. So E(r<sub>i</sub>) = s(t)</td></tr>
+<tr><th scope="row">Resolution of an A/D converter</th><td>Step = full range / (2<sup>bits</sup> − 1). ±5 V, 12 bits: 10 V / 4,095 = 2.44 mV</td></tr>
+<tr><th scope="row">What disturbs the signal?</th><td>Electrodes, movement, sweat; heart and eyes; electric, magnetic and radio fields</td></tr>
+</tbody></table></div>
 <h3>Six questions</h3>
 <div class="table"><table class="stack">
 <tbody>
@@ -516,6 +545,14 @@
 </tbody></table></div>
 </section>
 
+<section class="topic no-print" id="practice">
+<h2>Exam practice</h2>
+<p>Exercises like those in last year's exam: calculate, read a picture, put in order, explain a choice. Take paper and a calculator. The numbers are new each time, so practice the <b>method</b>, not the answer.</p>
+<p>Exercises marked "Asked last year" follow what a former student remembers. The others are a guess at what could be asked in the same style.</p>
+<div id="practice-list" class="ex-list"></div>
+<p>Do you want everything mixed, with a clock? <a href="../mock/index.html">Go to the mock exam</a>.</p>
+</section>
+
 <section class="topic no-print" id="exam">
 <h2>Final exam</h2>
 <p>20 multiple choice and 6 open questions from all ten sections. All of them are new. Do it without looking back. Each question is worth one point.</p>
@@ -533,6 +570,9 @@
 <script src="../assets/js/dsp.js"></script>
 <script src="../assets/js/anim.js"></script>
 <script src="../assets/js/quiz.js"></script>
+<script src="../assets/js/pictures.js"></script>
+<script src="../assets/js/exercises.js"></script>
+<script src="../assets/js/practice.js"></script>
 <script src="cells.js"></script>
 <script src="recording.js"></script>
 <script src="processing.js"></script>
@@ -544,6 +584,7 @@
     const label = () => { const on = Bio.store.get("bio.eeg.read11", false); btn.setAttribute("aria-pressed", on); btn.textContent = on ? "✓ Read" : "Mark as read"; paint(); };
     btn.addEventListener("click", () => { Bio.store.set("bio.eeg.read11", !Bio.store.get("bio.eeg.read11", false)); label(); });
     label();
+    Bio.practice("eeg");
     Bio.quiz("../data/eeg-questions.json", (s) => { scores = s; paint(); });
     document.getElementById("print-sum").addEventListener("click", () => {
       document.body.classList.add("print-summary"); window.print(); document.body.classList.remove("print-summary");

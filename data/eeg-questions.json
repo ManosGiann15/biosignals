@@ -1001,6 +1001,33 @@
       31
      ],
      "link": "#s7-mont"
+    },
+    {
+     "id": "s7-6",
+     "type": "mc",
+     "topic": "resolution of an A/D converter",
+     "asked": true,
+     "q": "An A/D converter has 16 bits and a range of ±2.5 V. How large is one step?",
+     "options": [
+      {
+       "t": "About 76 µV"
+      },
+      {
+       "t": "About 38 µV",
+       "why": "This uses 2.5 V as the range. From −2.5 V to +2.5 V is 5 V."
+      },
+      {
+       "t": "About 153 µV",
+       "why": "This is the step with 15 bits. 16 bits give 65,536 levels."
+      },
+      {
+       "t": "About 0.31 V",
+       "why": "This divides 5 V by 16. The number of levels is 2 to the power of 16."
+      }
+     ],
+     "why": "The full range is 5 V. 16 bits give 65,536 levels and 65,535 steps. 5 V / 65,535 = 76 µV.",
+     "slides": [],
+     "link": "#s7-adc"
     }
    ]
   },
@@ -1034,7 +1061,8 @@
      "slides": [
       36
      ],
-     "link": "#s8-four"
+     "link": "#s8-four",
+     "asked": true
     },
     {
      "id": "s8-2",
@@ -1136,7 +1164,8 @@
      "slides": [
       43
      ],
-     "link": "#s8-avoid"
+     "link": "#s8-avoid",
+     "asked": true
     },
     {
      "id": "s8-6",
@@ -1382,32 +1411,21 @@
      "link": "#s10-ica"
     },
     {
-     "id": "s10-3",
-     "type": "mc",
-     "topic": "choosing the components to remove",
-     "q": "Which ICA component would you remove?",
-     "options": [
-      {
-       "t": "One that is highly correlated with the EOG"
-      },
-      {
-       "t": "One that comes from the occipital cortex",
-       "why": "This is brain activity. You want to keep it."
-      },
-      {
-       "t": "One that has the smallest amplitude",
-       "why": "Small does not mean artifact."
-      },
-      {
-       "t": "One that was found first by the program",
-       "why": "The order of the components has no meaning."
-      }
+     "id": "s10-7",
+     "type": "open",
+     "topic": "averaging of evoked potentials",
+     "asked": true,
+     "q": "Show how an evoked potential is calculated from M repetitions of a stimulus. Write the model of one recording, the average, the assumptions and the result.",
+     "model": "One recording: r<sub>i</sub>(t) = s<sub>i</sub>(t) + n<sub>i</sub>(t), i = 1 … M, with the wanted signal s<sub>i</sub> and the noise n<sub>i</sub>, the normal EEG. Average: E(r<sub>i</sub>(t)) = (1/M) [Σ s<sub>i</sub>(t) + Σ n<sub>i</sub>(t)]. We assume that the evoked potential is the same in each repetition: s<sub>i</sub>(t) = s(t). We also assume that the noise is independent of the stimulus and is a random process with mean 0, uncorrelated from repetition to repetition. So its average goes to 0, and E(r<sub>i</sub>(t)) = s(t).",
+     "points": [
+      "r<sub>i</sub>(t) = s<sub>i</sub>(t) + n<sub>i</sub>(t), and what each symbol means",
+      "Average = (1/M) times the sum over all recordings, split into signal and noise",
+      "Assumption: the evoked potential is identical in every repetition",
+      "Assumption: the noise is random, independent of the stimulus and uncorrelated between repetitions",
+      "Result: E(r<sub>i</sub>(t)) = s(t)"
      ],
-     "why": "The EOG records the eyes. A component that follows it is an eye artifact.",
-     "slides": [
-      52
-     ],
-     "link": "#s10-ica"
+     "slides": [],
+     "link": "#s10-ep"
     },
     {
      "id": "s10-4",
@@ -1914,7 +1932,8 @@
       40
      ],
      "link": "#s8-four",
-     "section": "s8"
+     "section": "s8",
+     "asked": true
     },
     {
      "id": "exam-16",
@@ -2034,32 +2053,31 @@
      "section": "s10"
     },
     {
-     "id": "exam-20",
+     "id": "exam-27",
      "type": "mc",
-     "topic": "noisy time windows",
-     "q": "A person moved the jaw for one second, and all channels show EMG. What do the slides suggest?",
+     "topic": "why averaging shows the evoked potential",
+     "asked": true,
+     "q": "A tone is played 100 times. Why does the average of the 100 recordings show the evoked potential?",
      "options": [
       {
-       "t": "Remove this time window from the data"
+       "t": "The response repeats, but the random noise cancels out"
       },
       {
-       "t": "Interpolate all channels from their neighbors",
-       "why": "This works for a single bad channel. Here the neighbors are bad too."
+       "t": "The response of the brain grows with every repetition",
+       "why": "We assume that the response is identical each time. It does not grow."
       },
       {
-       "t": "Subtract the baseline from all channels",
-       "why": "This does not remove fast muscle activity."
+       "t": "The noise repeats, so the average can subtract it",
+       "why": "It is the other way round. The response repeats and the noise is different each time."
       },
       {
-       "t": "Record all channels with a lower gain",
-       "why": "The muscle signal would shrink together with the EEG."
+       "t": "The average removes all frequencies above 50 Hz",
+       "why": "Averaging over repetitions is not a filter for certain frequencies."
       }
      ],
-     "why": "Removing noisy windows is one of the additional steps, for example for EMG.",
-     "slides": [
-      53
-     ],
-     "link": "#s10-more",
+     "why": "s(t) is the same in every repetition and stays in the mean. The noise is random and uncorrelated between the repetitions, so its mean goes to zero.",
+     "slides": [],
+     "link": "#s10-ep",
      "section": "s10"
     },
     {
@@ -2159,7 +2177,8 @@
       41
      ],
      "link": "#s8-four",
-     "section": "s8"
+     "section": "s8",
+     "asked": true
     },
     {
      "id": "exam-26",

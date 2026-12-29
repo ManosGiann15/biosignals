@@ -162,6 +162,25 @@
   });
   if (har) for (const [k, i, v] of [["a", 0, 6], ["b", 1, 16], ["d", 2, 4]]) Bio.slider(har, { key: k, label: `Size of the ${HF[i][0]} Hz wave`, min: 0, max: 20, value: v, fmt: (q) => q + " µV" });
 
+  /* ---------- 10. averaging of evoked potentials ---------- */
+  const EP = Array.from({ length: 128 }, (_, i) => { const t = i / 128, b = (m, w) => Math.exp(-0.5 * ((t - m) / w) ** 2); return -11 * b(0.12, 0.025) + 14 * b(0.32, 0.055); });
+  const TRY = [1, 2, 4, 9, 16, 36, 64, 100, 200], TRIAL = Array.from({ length: 200 }, (_, k) => D.eeg(128, 1, 300 + k, { delta: 4, theta: 4, alpha: 8, beta: 3 }).map((v, i) => v + EP[i]));
+  const MEAN = TRY.map((M) => EP.map((_, i) => TRIAL.slice(0, M).reduce((a, r) => a + r[i], 0) / M));
+  const avg = Bio.figure("g-avg", {
+    height: 366,
+    draw(P, s) {
+      const { c, W } = P, M = TRY[s.m], w = W - 28, R = [-36, 36];
+      P.text(P.small ? "Three single recordings" : "Three single recordings r₁, r₂, r₃", 14, 20, { bold: true, size: 15 });
+      [0, 1, 2].forEach((k) => { const b = { x: 14, y: 30 + k * 50, w, h: 44 }; P.rect(b.x, b.y, b.w, b.h, c("panel"), null, 5); P.clip(b.x, b.y, b.w, b.h, () => P.plot(b, TRIAL[k], R, c("c-noise"), { w: 1.8 })); });
+      const b = { x: 14, y: 218, w, h: 116 }; P.text(`Mean of ${M} recording${M > 1 ? "s" : ""}`, 14, 206, { bold: true, size: 15 }); P.rect(b.x, b.y, b.w, b.h, c("panel"), null, 5);
+      let q; P.clip(b.x, b.y, b.w, b.h, () => { q = P.plot(b, MEAN[s.m], [-32, 32], c("c-signal"), { w: 2.8 }); }); const E1 = EP.map((v, i) => [b.x + (i / 127) * w, q.Y(v)]); for (let i = 0; i < 126; i += 4) P.path(E1.slice(i, i + 3), c("ink"), 2);
+      P.text("dashed: the true evoked potential", W - 22, b.y + b.h - 8, { size: 14, align: "right" }); P.text("stimulus", 14, 354, { size: 14, color: c("ink-2") }); P.text("1 s", W - 14, 354, { size: 14, align: "right", color: c("ink-2") });
+      const e = D.rms(MEAN[s.m].map((v, i) => v - EP[i]));
+      Bio.caption(this.f, `<strong>M = ${M}: ${e.toFixed(1)} µV of noise ${e < 1.5 ? "are left" : "are still in the mean"}</strong>${M === 1 ? "One recording is mostly background EEG. You cannot see the answer to the stimulus." : e > 1.5 ? "The random part gets smaller. The answer to the stimulus begins to show." : "The random part has almost gone. The mean is nearly equal to s(t)."}`);
+    },
+  });
+  if (avg) Bio.slider(avg, { key: "m", label: "Repetitions M", min: 0, max: TRY.length - 1, value: 0, fmt: (i) => String(TRY[i]) });
+
   /* ---------- 10. three ways to look ---------- */
   const ERP = D.curve([[-100, 0.32], [-70, -0.2], [-20, 0.1], [25, -0.22], [50, 0.16], [64, 0], [88, 0.42], [110, 0.14], [138, 0.3], [150, -0.1], [168, -1.05], [186, -0.4], [200, 0.2], [225, 1], [255, 1.92], [285, 0.9], [300, 0.36], [330, 0.32], [365, 0.52], [395, 0.26], [440, 0.4], [475, 0.2], [520, 0.55], [560, 0.6], [600, 0.55]]);
   const fea = Bio.figure("g-feat", {

@@ -34,9 +34,10 @@ for (const t of data.tests) {
   for (const q of t.questions) {
     ok(!seen.has(q.q), "repeated question " + q.id); seen.add(q.q);
     ok(ids.includes(q.link.slice(1)), `${q.id}: link ${q.link} not on the page`);
-    ok(q.slides.length && q.slides.every((s) => s >= 1 && s <= S.slides), q.id + ": slides");
+    ok((q.slides.length || q.asked) && q.slides.every((s) => s >= 1 && s <= S.slides), q.id + ": slides");
     ok(!S.exam || q.slides.every((s) => S.exam.some(([a, b]) => s >= a && s <= b)), q.id + ": asks about a slide that is not on the exam list");
     ok(q.topic, q.id + ": topic");
+    ok(!q.fig || /<svg[^>]+aria-label="[^"]+"/.test(q.fig), q.id + ": the picture needs a description");
     if (q.type === "mc") {
       mcs++;
       ok(q.options.length === 4 && new Set(q.options.map((o) => o.t)).size === 4, q.id + ": 4 different options");
@@ -61,7 +62,7 @@ ok(!missing.length, S.dir + ": slides never cited: " + missing);
 /* pages outside the site that we link to on purpose */
 const OUTSIDE = ["https://claude.ai/artifact/Hsy5PxVuv3nSCncbpbe4x4"];
 /* ---- links: relative, and the target exists ---- */
-for (const f of ["ecg/pump.html", "ecg/leads.html"]) idsOf[f] = [...read(f).matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+for (const f of ["ecg/pump.html", "ecg/leads.html", "mock/index.html"]) idsOf[f] = [...read(f).matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
 for (const f of ["index.html", ...Object.keys(idsOf)]) for (const m of read(f).matchAll(/(?:href|src)="([^"]+)"/g)) {
   const u = m[1]; if (u.startsWith("data:")) continue;
   if (u.startsWith("#")) { ok((idsOf[f] || []).includes(u.slice(1)), `${f}: ${u}`); continue; }
@@ -114,5 +115,87 @@ near(D.tail(1.96) * 2, 0.05, 1e-4, "two-tailed p at 1.96"); near(D.tail(1.6449),
 { const r = D.rng(4), x = [0, 0], y = [0, 0]; for (let t = 2; t < 2000; t++) { x.push(0.5 * x[t - 1] - 0.8 * x[t - 2] + 0.2 * y[t - 1] - 0.1 * y[t - 2] + r.normal()); y.push(0.5 * y[t - 1] - 0.8 * y[t - 2] + r.normal()); } const X = [x, y], B = X.map((v) => v.slice().reverse());
   ok(D.granger(X, 1, 0, 2) > 10 * D.granger(X, 0, 1, 2), "slide 45: channel 2 drives channel 1"); ok(D.granger(B, 0, 1, 2) > 10 * D.granger(B, 1, 0, 2), "slide 45: the direction turns around with time reversal"); }
 { const r = D.rng(6), x = Array.from({ length: 128 }, () => r.normal()), s = D.surrogate(x, r), P = (z) => { const re = z.slice(), im = z.map(() => 0); D.fft(re, im); return re.map((v, k) => Math.hypot(v, im[k])); }, a = P(x), b = P(s); near(Math.max(...a.map((v, k) => Math.abs(v - b[k]))), 0, 1e-9, "surrogate data: same spectrum"); ok(Math.abs(D.corr(x, s)) < 0.3, "surrogate data: relation destroyed"); }
+/* the exercises like last year's exam */
+{ const w = D.limbLeads(-0.3, 0.1, 0.5); near(w.I, 0.4, 1e-9, "ECG s8-6: I"); near(w.II, 0.8, 1e-9, "ECG s8-6: II"); near(w.III, 0.4, 1e-9, "ECG s8-6: III"); near(w.aVR, -0.6, 1e-9, "ECG s8-6: aVR"); near(w.aVL, 0, 1e-9, "ECG s8-6: aVL"); near(w.aVF, 0.6, 1e-9, "ECG s8-6: aVF");
+  near(L.aVL, -0.1, 1e-9, "slide 50: aVL"); near(L.aVF, 0.95, 1e-9, "slide 50: aVF"); }
+{ const step = (range, bits) => range / (2 ** bits - 1); near(step(10, 12) * 1e3, 2.44, 0.005, "12 bits, ±5 V: mV"); near(step(10, 10) * 1e3, 9.8, 0.05, "10 bits, ±5 V: mV"); near(step(5, 16) * 1e6, 76, 0.5, "16 bits, ±2.5 V: µV"); near(60 / (18 * 0.04), 83, 0.5, "18 squares"); near(60 / (22 * 0.04), 68, 0.5, "22 squares"); near(60 / (24 * 0.04), 63, 0.51, "24 squares"); near(80 / 170, 0.47, 0.001, "precision"); near(180 / 0.75 - 180, 60, 1e-9, "false positives"); }
+/* ---- exercises (practice parts and mock exam): many versions of each, solved again from the given numbers ---- */
+const X = require("../assets/js/exercises.js"), sum = (a) => a.reduce((x, v) => x + v, 0);
+/* the right values of the number fields, calculated in another way than in exercises.js where possible */
+const SOLVE = {
+  "emg-adc": (d) => [1 << d.bits, (d.U + d.U) / ((1 << d.bits) - 1) * 1e3],
+  "emg-gain": (d) => [d.U / (d.A * 1e-3), d.x * 1e-3 * d.U / (d.A * 1e-3)],
+  "emg-rate": (d) => [d.f + d.f, (d.f + d.f) * d.c, (d.f + d.f) * d.c * d.s],
+  "emg-speed": (d) => [d.dist / ((d.l2 - d.l1) * 1e-3)],
+  "emg-rect": (d) => [D.mean(d.x), D.mean(D.fullWave(d.x)), D.mean(D.halfWave(d.x)), D.rms(d.x)],
+  "ecg-strip": (d) => [(d.pos[1] - d.pos[0]) / 25, 1500 / (d.pos[1] - d.pos[0]), d.h / 10],
+  "ecg-leads": (d) => { const w = D.limbLeads(d.ra, d.la, d.ll); return [w.I, w.II, w.III, w.W, w.aVR, w.aVL, w.aVF]; },
+  "ecg-back": (d) => { const w = D.limbLeads(d.ra, d.la, d.ll); return [[w.I, w.II, w.III][d.k], d.ll - w.II, d.ll - w.III]; },
+  "ecg-pump": (d) => [d.full - d.left, 100 - (100 * d.left) / d.full, ((d.full - d.left) / 1000) * d.hr],
+  "eeg-adc": (d) => { const v = (2 * d.U) / (2 ** d.bits - 1); return [v * 1e3, (v / d.g) * 1e6]; },
+  "eeg-amp": (d) => [(d.a1 - d.a2) * 1e-6 * d.g, d.a1 * 1e-6 * d.g],
+  "eeg-rate": (d) => [d.f / 0.5, d.s * 0.5, d.a / d.b],
+  "eeg-montage": (d) => [d.x[0] - d.x[1], d.x[1] - d.x[2], d.x[2] - d.x[3], d.x[d.k] - D.mean(d.x)],
+  "mri-glm": (d) => [d.n, d.k + 1, d.k + 1],
+  "mri-recall": (d) => d.k === 0 ? [100 * d.TP / (d.TP + d.FN), 100 * d.TN / (d.TN + d.FP), 100 * d.TP / (d.TP + d.FP), 100 * (d.TP + d.TN) / (d.TP + d.TN + d.FP + d.FN)] : d.k === 1 ? [d.pos * d.rec / 100, d.pos * (1 - d.rec / 100), d.pos * d.rec / d.pre - d.pos * d.rec / 100] : [d.rec, d.pre],
+  "mri-many": (d) => [d.n * d.a, d.a / d.n * 1e6],
+  "mri-relax": (d) => [d.T],
+  "connectivity-lag": (d) => [d.c],
+  "connectivity-phase": (d) => [1, 2].map((m) => (2 * Math.PI * m * d.f * d.t * 1e-3 * 180) / Math.PI),
+  "connectivity-window": (d) => [d.fs / d.f, 1000 / d.f],
+  "connectivity-gc": (d) => [Math.log(d.A[0]) - Math.log(d.A[1]), Math.log(d.A[2]) - Math.log(d.A[3])],
+  "connectivity-graph": (d) => [D.net.degree(d.A)[d.v], D.net.density(d.A), D.net.local(d.A, d.v), D.net.dist(d.A)[d.s][d.t]],
+  "connectivity-matrix": (d) => [D.net.degree(d.A)[d.v], D.net.strength(d.A)[d.v], D.net.density(d.A)],
+};
+ok(new Set(X.list.map((e) => e.id)).size === X.list.length, "exercise ids are unique");
+for (const S of SIGNALS) ok(X.list.filter((e) => e.lec === S.dir).length >= 6, S.dir + ": at least six exercises");
+for (const e of X.list) {
+  const S = SIGNALS.find((s) => s.dir === e.lec), versions = new Set(), fail = new Set(), chk = (c, m) => { if (!c) fail.add(m); };
+  chk(idsOf[e.lec + "/index.html"].includes(e.link.slice(1)), "link " + e.link);
+  chk(e.slides.length || e.asked, "slides"); chk(e.slides.every((n) => n <= S.slides && (!S.exam || S.exam.some(([a, b]) => n >= a && n <= b))), "slide numbers");
+  for (let seed = 1; seed <= 400; seed++) {
+    const x = X.make(e.id, seed), text = JSON.stringify(x), at = ` (seed ${seed})`; versions.add(text);
+    if (seed < 9) chk(text === JSON.stringify(X.make(e.id, seed)), "same seed, same exercise" + at);
+    chk(!/NaN|undefined|Infinity|\[object|--|−−|- −/.test(text.replace(/<svg.*?<\/svg>|style=\\"[^"]*"/g, "")) && !/NaN|undefined|Infinity/.test(text), "text" + at);
+    for (const m of text.matchAll(/<svg[^>]*>/g)) chk(/aria-label=/.test(m[0]), "picture description");
+    const nums = x.parts.filter((p) => p.t === "num").flatMap((p) => p.f);
+    if (nums.length) {
+      const want = SOLVE[e.id]?.(x.d); chk(want && want.length === nums.length, "no second calculation");
+      const bold = [...x.sol.join(" ").matchAll(/<b>([^<]*)<\/b>/g)].map((m) => m[1]);
+      nums.forEach((f, i) => {
+        chk(want && Math.abs(want[i] - f.v) <= 1e-6 * Math.max(1, Math.abs(f.v)), `${f.l}: ${f.v}, second calculation ${want?.[i]}` + at);
+        const r3 = Number.isInteger(+f.v.toFixed(6)) ? +f.v.toFixed(6) : +f.v.toPrecision(3), typed = String(r3);
+        chk(X.right(f, typed) && X.right(f, typed.replace(".", ",")) && X.right(f, typed.replace("-", "−") + " " + (f.u || "")), `${f.l}: ${typed} is not accepted` + at);
+        chk(e.id === "mri-glm" || bold.some((b) => X.right(f, b)), `${f.l}: ${f.v} is not in the solution` + at);
+        chk(!X.right(f, "") && !X.right(f, "abc") && (Math.abs(f.v) < 1e-9 || (!X.right(f, String(f.v * 1.25 + (f.v > 0 ? 1 : -1) * f.tol)) && !X.right(f, String(-f.v)))), `${f.l}: a wrong number is accepted` + at);
+      });
+    }
+    const best = x.parts.map((p) => {
+      if (p.t === "mc") { chk(p.o.filter((o) => o.ok).length === 1 && new Set(p.o.map((o) => o.h)).size === p.o.length && p.o.length >= 3, "options" + at); chk(p.o.every((o) => o.ok || o.why), "explanations" + at); return { pick: p.o.findIndex((o) => o.ok) }; }
+      if (p.t === "multi") { chk(p.o.length === 6 && p.o.every((o) => o.why), "list" + at); return { set: p.o.map((o, i) => (o.ok ? i : -1)).filter((i) => i >= 0) }; }
+      if (p.t === "order") { chk([...p.right].sort().join() === p.cards.map((_, i) => i).join(), "order" + at); return { seq: p.right }; }
+      if (p.t === "open") { chk(p.model && p.pts.length >= 3, "model answer" + at); return { ticks: p.pts.map(() => true) }; }
+      return { v: p.f.map((f) => String(f.v)) };
+    });
+    chk(Math.abs(X.total(x, best) - 1) < 1e-9, "the right answers do not give 100%" + at); chk(X.total(x, []) === 0, "no answer gives points" + at);
+    const all = x.parts.find((p) => p.t === "multi"); if (all) chk(X.score(all, { set: [0, 1, 2, 3, 4, 5] }) < 0.7, "ticking everything" + at);
+  }
+  chk(versions.size >= (e.id === "eeg-ep" || e.id === "ecg-part" ? 4 : 10), "only " + versions.size + " versions");
+  [...fail].slice(0, 4).forEach((m) => ok(false, `exercise ${e.id}: ${m}`));
+}
+/* what is right in the choices, checked against the given data */
+for (let s = 1; s <= 300; s++) {
+  const good = (x, i = 0) => x.parts.filter((p) => p.t === "mc")[i].o.find((o) => o.ok).h;
+  let x = X.make("mri-grad", s); ok(good(x).startsWith(`G<sub>${x.d.s}</sub>`) && good(x).split("then").length === 3, "gradients, seed " + s);
+  x = X.make("connectivity-lag", s); ok(good(x) === (x.d.c > 0 ? "x<sub>i</sub> precedes" : x.d.c < 0 ? "x<sub>j</sub> precedes" : "They are synchronized"), "lag, seed " + s);
+  x = X.make("connectivity-granger", s); ok(good(x).startsWith(x.d.k === "strong" ? "Strong" : "Weak") && (x.d.k === "weak" || good(x).endsWith(x.d.d)), "Granger, seed " + s);
+  x = X.make("connectivity-gc", s); ok(good(x) === (x.d.A[0] / x.d.A[1] > x.d.A[2] / x.d.A[3] ? "Mainly j influences i" : "Mainly i influences j"), "GC, seed " + s);
+  x = X.make("mri-beta", s); ok(good(x, 0) === "Voxel " + "ABC"[x.d.be.indexOf(-1)] && good(x, 1) === "Voxel " + "ABC"[x.d.be.indexOf(0)], "beta, seed " + s);
+  x = X.make("emg-fatigue", s); ok(good(x)[0] === (x.d.M[0] < x.d.M[1] ? "A" : "B"), "fatigue, seed " + s);
+  x = X.make("ecg-six", s); ok(x.parts[0].right.map((c) => x.d.st[c]).join("") === "123456", "hearts, seed " + s);
+  x = X.make("ecg-pump", s); { const f = (100 * (x.d.full - x.d.left)) / x.d.full; ok(good(x) === (f > 70 ? "High function" : f >= 55 ? "Normal function" : f >= 40 ? "Low function" : "Possible heart failure"), "ejection fraction, seed " + s); }
+  for (const mode of ["last", "mix"]) { const q = X.plan(mode, s), l = new Set(q.map((v) => X.byId[v.id].lec)); near(sum(q.map((v) => v.pts)), 10, 1e-9, "mock exam: points"); ok(q.length === 12 && new Set(q.map((v) => v.id)).size === 12 && l.size === 5, `mock exam ${mode}, seed ${s}: ${q.length} exercises, ${l.size} lectures`); }
+}
+console.log(`exercises: ${X.list.length}, 400 versions of each; mock exam: 300 versions of both kinds`);
 console.log(bad ? bad + " problem(s)" : "All content checks passed");
 process.exitCode = bad ? 1 : 0;

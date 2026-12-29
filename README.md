@@ -59,9 +59,15 @@ repository name works.
 | `assets/js/core.js` | Theme, table of contents, saving |
 | `assets/js/anim.js` | Figures: Play, Pause, Step, Restart, sliders, drawing |
 | `assets/js/quiz.js` | Tests, scores, review list |
+| `assets/js/exercises.js` | The exam-style exercises, with new numbers each time |
+| `assets/js/practice.js` | Shows and marks them: the part "Exam practice" on each page |
+| `assets/js/pictures.js` | The drawings in the exercises |
+| `mock/index.html`, `mock/mock.js` | The mock exam: timer, marking, results |
 | `assets/js/dsp.js` | Signal math: filters, spectrum, ICA, simulated signals, MRI, connectivity, networks |
 | `tests/check.js` | Content checks: `node tests/check.js` |
 | `source/` | The lecture slides. Not in git |
+
+The boxes "Asked last year" (class `asked`) follow what one former student remembers from the exam. It is not an official list.
 
 ## Change a question
 
@@ -82,9 +88,21 @@ Each test in the JSON file has an `id` that matches `<div class="quiz" data-test
 - Open questions use `"type": "open"` with `"model"` (the model answer) and `"points"` (a list to tick)
   instead of `options` and `why`.
 - Exam questions also have `"section"`, from which section they come.
+- `"asked": true` marks a question with "Asked last year". Only these may have an empty list of `slides`.
+- `"fig"` is an optional picture above the answers, written as SVG. Give it an `aria-label`.
 - Answers are saved by `id`. If you change a question a lot, give it a new `id`.
 
 Run `node tests/check.js` afterwards.
+
+## Change an exercise
+
+The exercises are in `assets/js/exercises.js`. Each `add(...)` has: lecture, id, title, kind, asked last year or not,
+link to the notes, slides, and a function that makes the question, the answers and the solution from random numbers.
+The kinds of answers are explained at the top of the file. `d` holds the given numbers. If an exercise has number
+fields, add a second calculation of them to `SOLVE` in `tests/check.js`; the check compares both for 400 versions.
+
+The mock exam takes its exercises from the function `plan` in the same file. There you can also change the points.
+Results are saved in the browser: `bio.practice.v1` and `bio.mock.v1`.
 
 ## Add another page
 
@@ -97,6 +115,7 @@ Example: a page called `next`.
 3. Write the figures in `next/*.js`. `Bio.stepper` makes a figure with steps, `Bio.figure` one with sliders or
    buttons. The files of the other pages are examples. A figure needs `<div class="fig" id="...">` with a title and a note on the page.
 4. Create `data/next-questions.json` with `"signal": "next"`. This keeps its scores apart from the others.
+   For exam practice, add exercises for `next` in `exercises.js`, and its name to `names`.
 5. In the home page `index.html`, add a row like the others.
 6. In `tests/check.js`, add a line to `SIGNALS`: folder, number of slides, and the slides without content.
 

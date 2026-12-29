@@ -532,7 +532,8 @@
      "slides": [
       27
      ],
-     "link": "#s4-dir"
+     "link": "#s4-dir",
+     "asked": true
     },
     {
      "id": "s4-4",
@@ -580,6 +581,36 @@
       27
      ],
      "link": "#s4-idea"
+    },
+    {
+     "id": "s4-6",
+     "type": "mc",
+     "topic": "lag and which signal precedes",
+     "asked": true,
+     "q": "x<sub>i</sub> has a peak at 100 ms. x<sub>j</sub> has the same peak at 130 ms. At which lag is C<sub>ij</sub>(τ) largest, and which signal precedes?",
+     "options": [
+      {
+       "t": "At τ = +30 ms; x<sub>i</sub> precedes"
+      },
+      {
+       "t": "At τ = −30 ms; x<sub>j</sub> precedes",
+       "why": "The peak of x<sub>j</sub> comes later, so x<sub>j</sub> cannot precede."
+      },
+      {
+       "t": "At τ = +30 ms; x<sub>j</sub> precedes",
+       "why": "The lag is right. But a positive lag means that x<sub>i</sub> precedes."
+      },
+      {
+       "t": "At τ = 0 ms; they are synchronized",
+       "why": "The peaks are 30 ms apart, so the signals are not synchronized."
+      }
+     ],
+     "why": "C<sub>ij</sub>(τ) compares x<sub>i</sub>(t) with x<sub>j</sub>(t + τ). They fit when we read x<sub>j</sub> 30 ms later. A positive lag means that x<sub>i</sub> precedes.",
+     "slides": [
+      26,
+      27
+     ],
+     "link": "#s4-dir"
     }
    ]
   },
@@ -1024,6 +1055,26 @@
       44
      ],
      "link": "#s7-zero"
+    },
+    {
+     "id": "s7-6",
+     "type": "open",
+     "topic": "reading forward and reversed Granger plots",
+     "asked": true,
+     "fig": "<div class=\"svgs two\"><figure><svg viewBox=\"0 0 300 198\" role=\"img\" aria-label=\"Granger causality over frequency, forward time: A → B has a high peak near 40 Hz, B → A is almost zero\"><path d=\"M46 158L282 158\" stroke=\"var(--line)\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"163\" font-size=\"13\" text-anchor=\"end\" fill=\"var(--ink-2)\">0</text><path d=\"M46 104L282 104\" stroke=\"var(--line)\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"109\" font-size=\"13\" text-anchor=\"end\" fill=\"var(--ink-2)\">0.05</text><path d=\"M46 50L282 50\" stroke=\"var(--line)\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"55\" font-size=\"13\" text-anchor=\"end\" fill=\"var(--ink-2)\">0.1</text><text x=\"46\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">0</text><text x=\"93.2\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">20</text><text x=\"140.4\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">40</text><text x=\"187.6\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">60</text><text x=\"234.8\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">80</text><text x=\"282\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">100</text><path d=\"M46 158L282 158\" stroke=\"var(--ink)\" stroke-width=\"2\" fill=\"none\"/><path d=\"M46 50L46 158\" stroke=\"var(--ink)\" stroke-width=\"2\" fill=\"none\"/><text x=\"164\" y=\"194\" font-size=\"14\" text-anchor=\"middle\" fill=\"var(--ink)\">frequency (Hz)</text><path d=\"M46 153.7L50.7 153.5L55.4 153.8L60.2 153.8L64.9 153.4L69.6 153.7L74.3 153.8L79 153.2L83.8 152.8L88.5 152.8L93.2 151.3L97.9 148L102.6 145.6L107.4 141.8L112.1 130.6L116.8 119.5L121.5 116.3L126.2 102.3L131 78.3L135.7 79L140.4 86.6L145.1 70L149.8 68.8L154.6 95.2L159.3 104.8L164 104.6L168.7 121L173.4 136.4L178.2 139.7L182.9 143.4L187.6 149.5L192.3 152L197 151.8L201.8 152.7L206.5 154L211.2 153.7L215.9 153L220.6 153.8L225.4 154.2L230.1 153.4L234.8 153.3L239.5 154.1L244.2 153.9L249 153.3L253.7 153.7L258.4 154L263.1 153.5L267.8 153.4L272.6 153.9L277.3 153.8L282 153.5\" fill=\"none\" stroke=\"var(--c-xi)\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-dasharray=\"7 4\"/><path d=\"M46 155.5L50.7 155.9L55.4 156.1L60.2 155.7L64.9 155.7L69.6 156.1L74.3 155.9L79 155.6L83.8 155.9L88.5 156L93.2 155.7L97.9 155.7L102.6 156L107.4 155.9L112.1 155.7L116.8 155.9L121.5 155.9L126.2 155.8L131 155.8L135.7 155.9L140.4 155.8L145.1 155.8L149.8 155.9L154.6 155.9L159.3 155.7L164 155.9L168.7 156L173.4 155.7L178.2 155.8L182.9 156L187.6 155.8L192.3 155.6L197 156L201.8 156L206.5 155.6L211.2 155.7L215.9 156.1L220.6 155.9L225.4 155.5L230.1 155.9L234.8 156.1L239.5 155.6L244.2 155.6L249 156.1L253.7 156L258.4 155.5L263.1 155.8L267.8 156.2L272.6 155.7L277.3 155.5L282 156.1\" fill=\"none\" stroke=\"var(--c-xj)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><text x=\"6\" y=\"18\" font-size=\"16\" font-weight=\"700\" fill=\"var(--ink)\">Forward time</text><path d=\"M130 13L154 13\" stroke=\"var(--c-xi)\" stroke-width=\"3\" fill=\"none\" stroke-dasharray=\"7 4\"/><text x=\"159\" y=\"18\" font-size=\"14\" fill=\"var(--ink)\">A → B</text><path d=\"M214 13L238 13\" stroke=\"var(--c-xj)\" stroke-width=\"3\" fill=\"none\"/><text x=\"243\" y=\"18\" font-size=\"14\" fill=\"var(--ink)\">B → A</text></svg></figure><figure><svg viewBox=\"0 0 300 198\" role=\"img\" aria-label=\"Granger causality over frequency, time reversed: B → A has a high peak near 40 Hz, A → B is almost zero\"><path d=\"M46 158L282 158\" stroke=\"var(--line)\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"163\" font-size=\"13\" text-anchor=\"end\" fill=\"var(--ink-2)\">0</text><path d=\"M46 104L282 104\" stroke=\"var(--line)\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"109\" font-size=\"13\" text-anchor=\"end\" fill=\"var(--ink-2)\">0.075</text><path d=\"M46 50L282 50\" stroke=\"var(--line)\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"55\" font-size=\"13\" text-anchor=\"end\" fill=\"var(--ink-2)\">0.15</text><text x=\"46\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">0</text><text x=\"93.2\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">20</text><text x=\"140.4\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">40</text><text x=\"187.6\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">60</text><text x=\"234.8\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">80</text><text x=\"282\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">100</text><path d=\"M46 158L282 158\" stroke=\"var(--ink)\" stroke-width=\"2\" fill=\"none\"/><path d=\"M46 50L46 158\" stroke=\"var(--ink)\" stroke-width=\"2\" fill=\"none\"/><text x=\"164\" y=\"194\" font-size=\"14\" text-anchor=\"middle\" fill=\"var(--ink)\">frequency (Hz)</text><path d=\"M46 156.4L50.7 156.6L55.4 156.8L60.2 156.5L64.9 156.4L69.6 156.7L74.3 156.7L79 156.4L83.8 156.5L88.5 156.8L93.2 156.5L97.9 156.3L102.6 156.7L107.4 156.7L112.1 156.4L116.8 156.5L121.5 156.8L126.2 156.6L131 156.4L135.7 156.6L140.4 156.7L145.1 156.4L149.8 156.4L154.6 156.7L159.3 156.6L164 156.4L168.7 156.6L173.4 156.7L178.2 156.5L182.9 156.5L187.6 156.6L192.3 156.6L197 156.5L201.8 156.6L206.5 156.6L211.2 156.5L215.9 156.5L220.6 156.6L225.4 156.5L230.1 156.5L234.8 156.6L239.5 156.6L244.2 156.5L249 156.6L253.7 156.6L258.4 156.5L263.1 156.5L267.8 156.7L272.6 156.6L277.3 156.4L282 156.6\" fill=\"none\" stroke=\"var(--c-xi)\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-dasharray=\"7 4\"/><path d=\"M46 155.1L50.7 155.2L55.4 155.1L60.2 155L64.9 155.2L69.6 155.1L74.3 154.9L79 154.9L83.8 154.7L88.5 153.6L93.2 152.4L97.9 151L102.6 146.6L107.4 139.6L112.1 134.9L116.8 126.6L121.5 108L126.2 97L131 97.4L135.7 80.7L140.4 63.7L145.1 78.8L149.8 90L154.6 82.2L159.3 94.5L164 118.5L168.7 125.5L173.4 129.7L178.2 141.4L182.9 148.4L187.6 149.8L192.3 151.8L197 154.3L201.8 154.8L206.5 154.4L211.2 154.9L215.9 155.5L220.6 155L225.4 154.7L230.1 155.3L234.8 155.4L239.5 154.8L244.2 155L249 155.4L253.7 155.1L258.4 154.8L263.1 155.2L267.8 155.3L272.6 155L277.3 155L282 155.3\" fill=\"none\" stroke=\"var(--c-xj)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><text x=\"6\" y=\"18\" font-size=\"16\" font-weight=\"700\" fill=\"var(--ink)\">Time reversed</text><path d=\"M130 13L154 13\" stroke=\"var(--c-xi)\" stroke-width=\"3\" fill=\"none\" stroke-dasharray=\"7 4\"/><text x=\"159\" y=\"18\" font-size=\"14\" fill=\"var(--ink)\">A → B</text><path d=\"M214 13L238 13\" stroke=\"var(--c-xj)\" stroke-width=\"3\" fill=\"none\"/><text x=\"243\" y=\"18\" font-size=\"14\" fill=\"var(--ink)\">B → A</text></svg></figure></div>",
+     "q": "The plots show the Granger causality of two electrodes A and B, for forward and for reversed time. Describe the relation of A and B.",
+     "model": "In forward time A → B is large and B → A is almost zero. In reversed time it is the opposite: B → A is large. So time reversal turns the direction around. This is a strong asymmetry between the two signals. The direction is not caused by a difference in noise. The true direction is the one in forward time: A influences B, A → B.",
+     "points": [
+      "Forward: A → B is large, B → A almost zero",
+      "Reversed: the direction turns around, B → A is large",
+      "This is called strong asymmetry",
+      "The estimated direction is true: A → B, not caused by noise"
+     ],
+     "slides": [
+      44,
+      45
+     ],
+     "link": "#s7-read"
     }
    ]
   },
@@ -1706,32 +1757,34 @@
      "section": "s4"
     },
     {
-     "id": "exam-8",
+     "id": "exam-27",
      "type": "mc",
-     "topic": "normalization of the cross-correlation",
-     "q": "Why is each signal divided by its standard deviation in the cross-correlation?",
+     "topic": "negative lag",
+     "asked": true,
+     "q": "C<sub>ij</sub>(τ) has its maximum, 0.9, at τ = −8 ms. What does this mean?",
      "options": [
       {
-       "t": "So that the size of the signals does not matter"
+       "t": "x<sub>j</sub> comes 8 ms before x<sub>i</sub>"
       },
       {
-       "t": "So that the signals become stationary",
-       "why": "Dividing by a number does not do this."
+       "t": "x<sub>i</sub> comes 8 ms before x<sub>j</sub>",
+       "why": "This would be the case for a positive lag, τ = +8 ms."
       },
       {
-       "t": "So that the lag becomes positive",
-       "why": "The lag is chosen, not calculated here."
+       "t": "The signals move in opposite directions",
+       "why": "This would need a negative value of C. Here only the lag is negative."
       },
       {
-       "t": "So that the noise is filtered out",
-       "why": "The noise is scaled too, not removed."
+       "t": "The signals are synchronized",
+       "why": "Synchronized signals have their maximum near τ = 0."
       }
      ],
-     "why": "After that, the result always lies between −1 and 1.",
+     "why": "A negative lag means that x<sub>j</sub> precedes. The value 0.9 shows a strong positive correlation.",
      "slides": [
-      26
+      26,
+      27
      ],
-     "link": "#s4-form",
+     "link": "#s4-dir",
      "section": "s4"
     },
     {
@@ -1853,32 +1906,34 @@
      "section": "s6"
     },
     {
-     "id": "exam-13",
+     "id": "exam-28",
      "type": "mc",
-     "topic": "time reversal test",
-     "q": "After time reversal, Granger causality still shows the same direction. What does this mean?",
+     "topic": "reading forward and reversed Granger plots",
+     "asked": true,
+     "fig": "<div class=\"svgs two\"><figure><svg viewBox=\"0 0 300 198\" role=\"img\" aria-label=\"Granger causality over frequency, forward time: A → B has a high peak near 40 Hz, B → A has a lower peak at the same place\"><path d=\"M46 158L282 158\" stroke=\"var(--line)\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"163\" font-size=\"13\" text-anchor=\"end\" fill=\"var(--ink-2)\">0</text><path d=\"M46 104L282 104\" stroke=\"var(--line)\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"109\" font-size=\"13\" text-anchor=\"end\" fill=\"var(--ink-2)\">0.125</text><path d=\"M46 50L282 50\" stroke=\"var(--line)\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"55\" font-size=\"13\" text-anchor=\"end\" fill=\"var(--ink-2)\">0.25</text><text x=\"46\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">0</text><text x=\"93.2\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">20</text><text x=\"140.4\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">40</text><text x=\"187.6\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">60</text><text x=\"234.8\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">80</text><text x=\"282\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">100</text><path d=\"M46 158L282 158\" stroke=\"var(--ink)\" stroke-width=\"2\" fill=\"none\"/><path d=\"M46 50L46 158\" stroke=\"var(--ink)\" stroke-width=\"2\" fill=\"none\"/><text x=\"164\" y=\"194\" font-size=\"14\" text-anchor=\"middle\" fill=\"var(--ink)\">frequency (Hz)</text><path d=\"M46 152L50.7 151.7L55.4 152.1L60.2 152.1L64.9 151.6L69.6 152L74.3 152.2L79 151.4L83.8 151L88.5 151.2L93.2 149.6L97.9 146.1L102.6 143.9L107.4 140.3L112.1 128.8L116.8 117.6L121.5 114.8L126.2 100.7L131 76.4L135.7 77.2L140.4 85.1L145.1 68.2L149.8 66.8L154.6 93.7L159.3 103.3L164 102.6L168.7 119.2L173.4 135L178.2 137.9L182.9 141.4L187.6 147.9L192.3 150.5L197 149.8L201.8 150.8L206.5 152.6L211.2 152L215.9 151.1L220.6 152.1L225.4 152.7L230.1 151.5L234.8 151.4L239.5 152.5L244.2 152.2L249 151.4L253.7 152L258.4 152.5L263.1 151.7L267.8 151.6L272.6 152.3L277.3 152.1L282 151.6\" fill=\"none\" stroke=\"var(--c-xi)\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-dasharray=\"7 4\"/><path d=\"M46 155L50.7 155.5L55.4 155.7L60.2 155.2L64.9 155.2L69.6 155.7L74.3 155.5L79 155L83.8 155.2L88.5 155.2L93.2 154.2L97.9 153.2L102.6 152.4L107.4 150L112.1 146L116.8 143L121.5 139.1L126.2 132.5L131 128.3L135.7 126.5L140.4 122.7L145.1 122.2L149.8 126.6L154.6 128.9L159.3 131.9L164 138.8L168.7 143.6L173.4 146L178.2 149.6L182.9 152.6L187.6 153.4L192.3 154L197 155L201.8 155.4L206.5 155L211.2 155.2L215.9 155.7L220.6 155.4L225.4 155L230.1 155.5L234.8 155.8L239.5 155.2L244.2 155.1L249 155.8L253.7 155.6L258.4 155L263.1 155.4L267.8 155.8L272.6 155.3L277.3 155.1L282 155.7\" fill=\"none\" stroke=\"var(--c-xj)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><text x=\"6\" y=\"18\" font-size=\"16\" font-weight=\"700\" fill=\"var(--ink)\">Forward time</text><path d=\"M130 13L154 13\" stroke=\"var(--c-xi)\" stroke-width=\"3\" fill=\"none\" stroke-dasharray=\"7 4\"/><text x=\"159\" y=\"18\" font-size=\"14\" fill=\"var(--ink)\">A → B</text><path d=\"M214 13L238 13\" stroke=\"var(--c-xj)\" stroke-width=\"3\" fill=\"none\"/><text x=\"243\" y=\"18\" font-size=\"14\" fill=\"var(--ink)\">B → A</text></svg></figure><figure><svg viewBox=\"0 0 300 198\" role=\"img\" aria-label=\"Granger causality over frequency, time reversed: A → B has a high peak near 40 Hz, B → A has a lower peak at the same place\"><path d=\"M46 158L282 158\" stroke=\"var(--line)\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"163\" font-size=\"13\" text-anchor=\"end\" fill=\"var(--ink-2)\">0</text><path d=\"M46 104L282 104\" stroke=\"var(--line)\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"109\" font-size=\"13\" text-anchor=\"end\" fill=\"var(--ink-2)\">0.125</text><path d=\"M46 50L282 50\" stroke=\"var(--line)\" stroke-width=\"1\" fill=\"none\"/><text x=\"40\" y=\"55\" font-size=\"13\" text-anchor=\"end\" fill=\"var(--ink-2)\">0.25</text><text x=\"46\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">0</text><text x=\"93.2\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">20</text><text x=\"140.4\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">40</text><text x=\"187.6\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">60</text><text x=\"234.8\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">80</text><text x=\"282\" y=\"175\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink-2)\">100</text><path d=\"M46 158L282 158\" stroke=\"var(--ink)\" stroke-width=\"2\" fill=\"none\"/><path d=\"M46 50L46 158\" stroke=\"var(--ink)\" stroke-width=\"2\" fill=\"none\"/><text x=\"164\" y=\"194\" font-size=\"14\" text-anchor=\"middle\" fill=\"var(--ink)\">frequency (Hz)</text><path d=\"M46 151.1L50.7 152L55.4 152.8L60.2 151.6L64.9 151.2L69.6 152.6L74.3 152.4L79 150.8L83.8 151.1L88.5 151.8L93.2 149.2L97.9 145.6L102.6 144.7L107.4 140.6L112.1 127.3L116.8 118.2L121.5 116.4L126.2 98.6L131 76L135.7 80.2L140.4 83L145.1 66.1L149.8 70.7L154.6 93.5L159.3 99.7L164 104.4L168.7 121.1L173.4 133L178.2 137.4L182.9 142.7L187.6 147.8L192.3 149.6L197 150.2L201.8 151.4L206.5 151.9L211.2 151.6L215.9 151.8L220.6 152.2L225.4 151.8L230.1 151.8L234.8 152.2L239.5 152L244.2 151.6L249 152.1L253.7 152.3L258.4 151.5L263.1 151.7L267.8 152.5L272.6 151.9L277.3 151.3L282 152.2\" fill=\"none\" stroke=\"var(--c-xi)\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-dasharray=\"7 4\"/><path d=\"M46 155.3L50.7 155.5L55.4 155.4L60.2 155.3L64.9 155.5L69.6 155.4L74.3 155.2L79 155.4L83.8 155.3L88.5 154.7L93.2 154.3L97.9 153.9L102.6 152L107.4 149.1L112.1 147.3L116.8 144.1L121.5 136.4L126.2 132L131 132.4L135.7 125.5L140.4 118.5L145.1 124.8L149.8 129.4L154.6 126L159.3 130.9L164 140.9L168.7 143.6L173.4 145L178.2 149.9L182.9 152.9L187.6 153.2L192.3 153.9L197 155.2L201.8 155.4L206.5 154.9L211.2 155.3L215.9 155.8L220.6 155.3L225.4 155.1L230.1 155.6L234.8 155.7L239.5 155.1L244.2 155.3L249 155.7L253.7 155.4L258.4 155.1L263.1 155.5L267.8 155.6L272.6 155.3L277.3 155.3L282 155.6\" fill=\"none\" stroke=\"var(--c-xj)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><text x=\"6\" y=\"18\" font-size=\"16\" font-weight=\"700\" fill=\"var(--ink)\">Time reversed</text><path d=\"M130 13L154 13\" stroke=\"var(--c-xi)\" stroke-width=\"3\" fill=\"none\" stroke-dasharray=\"7 4\"/><text x=\"159\" y=\"18\" font-size=\"14\" fill=\"var(--ink)\">A → B</text><path d=\"M214 13L238 13\" stroke=\"var(--c-xj)\" stroke-width=\"3\" fill=\"none\"/><text x=\"243\" y=\"18\" font-size=\"14\" fill=\"var(--ink)\">B → A</text></svg></figure></div>",
+     "q": "The plots show the Granger causality of the electrodes A and B, for forward and for reversed time. What is their relation?",
      "options": [
       {
-       "t": "The estimated direction is false"
+       "t": "Weak asymmetry: in truth A ↔ B, with unequal noise"
       },
       {
-       "t": "The estimated direction is confirmed",
-       "why": "A true direction turns around."
+       "t": "Strong asymmetry: the true direction is A → B",
+       "why": "For a true direction, the higher curve must change after time reversal. Here it stays."
       },
       {
-       "t": "The window was much too short",
-       "why": "The test does not check the window."
+       "t": "Strong asymmetry: the true direction is B → A",
+       "why": "B → A is the lower curve in both plots, and nothing turns around."
       },
       {
-       "t": "The signals have no noise at all",
-       "why": "It is the unequal noise that causes this."
+       "t": "Weak asymmetry: A and B have no connection at all",
+       "why": "Both curves have a clear peak. Both directions exist; only the difference is false."
       }
      ],
-     "why": "The asymmetry comes from the noise, not from the order in time.",
+     "why": "A → B is higher in both plots. The direction stays after time reversal, so it is a false estimate caused by a difference in noise. The electrodes influence each other.",
      "slides": [
       44
      ],
-     "link": "#s7-snr",
+     "link": "#s7-read",
      "section": "s7"
     },
     {

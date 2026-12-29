@@ -39,6 +39,7 @@
       <p class="toc-group">Before the exam</p>
       <ol>
         <li><a href="#s11"><span class="tick"></span><span class="name">11. One-page summary</span><span class="pct"></span></a></li>
+        <li><a href="#practice"><span></span><span class="name">Exam practice</span><span class="pct" id="practice-toc"></span></a></li>
         <li><a href="#exam"><span class="tick"></span><span class="name">Final exam</span><span class="pct"></span></a></li>
         <li><a href="#progress"><span></span><span class="name">My progress</span><span></span></a></li>
       </ol>
@@ -51,10 +52,11 @@
 <header>
   <h1>Electromyography (EMG)</h1>
   <p class="lead">Notes for the EMG lecture, 50 slides. Read a section, play its figures, then take its test. The section gets its tick when the test is finished.</p>
-  <p>Three kinds of box appear in these notes:</p>
+  <p>Four kinds of box appear in these notes:</p>
   <div class="exam"><b>Say this in the exam</b><p>The wording to learn. It follows the slides.</p></div>
   <div class="beyond"><b>Beyond the slides</b><p>Extra background that helps you understand. The tests never ask about it.</p></div>
   <div class="watch"><b>Watch out</b><p>A place where a slide is wrong, unclear or contradicts another slide.</p></div>
+  <div class="asked"><b>Asked last year</b><p>A kind of question that a former student remembers from last year's exam. It is one person's memory, not an official list. The tests ask about it, also when it is not on the slides.</p></div>
   <p>Colors always mean the same thing:
     <span class="c c-na">sodium</span>, <span class="c c-k">potassium</span>, <span class="c c-ca">calcium</span>, <span class="c c-ach">acetylcholine</span>, <span class="c c-actin">actin</span>, <span class="c c-myosin">myosin</span>, <span class="c c-nerve">nerve</span>, <span class="c c-muscle">muscle</span>, <span class="c c-signal">EMG signal</span>.</p>
 </header>
@@ -405,6 +407,18 @@
 <p>With several channels: <b>total frequency = sampling frequency per channel × number of channels</b>. Four channels at 2,000 Hz give 8,000 samples per second. So a high rate needs a lot of storage.</p>
 <div class="exam"><b>Say this in the exam</b><p>The sampling rate is the number of samples taken from the analog signal per unit of time. It must be at least twice the maximum frequency of the signal. A higher rate needs more storage space. <span class="ref">slide 33</span></p></div>
 
+<h3 id="s7-adc">Resolution: how fine are the steps? <span class="ref">not on the slides</span></h3>
+<p>Sampling decides <b>when</b> we measure. The second question is <b>how exactly</b> each value is stored. An A/D converter works like a ruler: it can only write down the marks it has. Rounding to the nearest mark is called <dfn>quantization</dfn>.</p>
+<p>A converter with N <dfn>bits</dfn> has <b>2<sup>N</sup> levels</b> (marks). Between them are <b>2<sup>N</sup> − 1 steps</b>, just as five fingers have four gaps. The size of one step is the <dfn>resolution</dfn>. Its unit is volt per <dfn>LSB</dfn>, least significant bit: the smallest change the converter can show.</p>
+<div class="asked"><b>Asked last year</b><p>"A signal in the range ±5 V is digitized with a 12-bit converter. What is the resolution?"</p>
+<ol class="chain">
+  <li><span>Full range: from −5 V to +5 V is <b>10 V</b>, not 5 V.</span></li>
+  <li><span>Levels: 2<sup>12</sup> = 4,096. Steps: 4,096 − 1 = <b>4,095</b>.</span></li>
+  <li><span>Resolution = 10 V / 4,095 = 0.00244 V = <b>2.44 mV per LSB</b>.</span></li>
+</ol></div>
+<p>Some books divide by 2<sup>N</sup> = 4,096 instead of 4,095. With 12 bits both give 2.44 mV. Write down which one you use.</p>
+<p>This is why the amplifier matters. A surface EMG has at most 5 mV. Without gain, it would be only about two steps high.</p>
+
 <h3 id="s7-numbers">Numbers to know <span class="ref">slides 26, 28, 30, 33</span></h3>
 <div class="table"><table class="stack">
 <thead><tr><th></th><th>Surface electrodes</th><th>Needle (depth) electrodes</th></tr></thead>
@@ -436,6 +450,8 @@
 </tbody></table></div>
 <p>Some words from the table. <dfn>Detrending</dfn> removes a slow trend from the signal. The <dfn>QRS</dfn> is the tall spike of each heartbeat in the ECG. <dfn>Resampling</dfn>, also on slide 37, changes the sampling rate after recording.</p>
 <div class="watch"><b>Watch out: slide 34</b><p>The slide says biological noise "is observed when recording the ECG occurs with the electrodes placed on the chest". The meaning: when EMG electrodes are on the chest, they <b>also pick up the ECG</b>.</p><p>"Man-mode noise" is a typing error for <b>man-made</b> noise: power lines, machinery, or the layout of the equipment.</p></div>
+<div class="asked"><b>Asked last year</b><p>A question about noise: what can disturb the signal? You choose from a list. Learn the five sources in the table. The trap is an item that changes the EMG but belongs to the <b>muscle itself</b>: recruitment, firing rate, fatigue. That is signal, not noise.</p></div>
+
 <h3 id="s8-ica">ICA in two sentences <span class="ref">slide 37</span></h3>
 <p>Several electrodes each record a mixture of the same sources, like several microphones in a room with several speakers. <dfn>Independent component analysis</dfn> (ICA) splits the mixtures back into separate sources, so you can delete the noisy ones and keep the muscle.</p>
 <div class="exam"><b>Say this in the exam</b><p>The main sources of noise are instrumentation noise, electrode–skin contact, powerline interference (50/60 Hz), physiological noise such as the ECG artifact, and crosstalk from nearby muscles. Crosstalk is reduced by using more electrodes, adjusting the distance and direction of the electrode pairs, and splitting the signal into components with ICA. <span class="ref">slides 35, 37</span></p></div>
@@ -579,6 +595,12 @@
 <section class="topic" id="s11">
 <h2>11. EMG on one page</h2>
 <p class="no-print fig-ctl" style="padding:0"><button type="button" id="print-sum">Print this page</button> <button type="button" id="read-sum">Mark as read</button></p>
+<h3>Asked last year</h3>
+<div class="table"><table class="stack">
+<tbody>
+<tr><th scope="row">Resolution of an A/D converter</th><td>Step = full range / (2<sup>bits</sup> − 1). ±5 V and 12 bits: 10 V / 4,095 = 2.44 mV</td></tr>
+<tr><th scope="row">What disturbs the signal?</th><td>Cables and amplifier, skin contact, 50/60 Hz, the heart, nearby muscles. <b>Not</b> noise: recruitment, firing rate</td></tr>
+</tbody></table></div>
 <h3>Six questions</h3>
 <div class="table"><table class="stack">
 <tbody>
@@ -610,6 +632,14 @@
 </tbody></table></div>
 </section>
 
+<section class="topic no-print" id="practice">
+<h2>Exam practice</h2>
+<p>Exercises like those in last year's exam: calculate, read a picture, put in order, explain a choice. Take paper and a calculator. The numbers are new each time, so practice the <b>method</b>, not the answer.</p>
+<p>Exercises marked "Asked last year" follow what a former student remembers. The others are a guess at what could be asked in the same style.</p>
+<div id="practice-list" class="ex-list"></div>
+<p>Do you want everything mixed, with a clock? <a href="../mock/index.html">Go to the mock exam</a>.</p>
+</section>
+
 <section class="topic no-print" id="exam">
 <h2>Final exam</h2>
 <p>20 multiple choice and 6 open questions from all ten sections. All of them are new. Do it without looking back. Each question is worth one point.</p>
@@ -627,6 +657,9 @@
 <script src="../assets/js/dsp.js"></script>
 <script src="../assets/js/anim.js"></script>
 <script src="../assets/js/quiz.js"></script>
+<script src="../assets/js/pictures.js"></script>
+<script src="../assets/js/exercises.js"></script>
+<script src="../assets/js/practice.js"></script>
 <script src="generation.js"></script>
 <script src="recording.js"></script>
 <script src="processing.js"></script>
@@ -638,6 +671,7 @@
     const label = () => { const on = Bio.store.get("bio.emg.read11", false); btn.setAttribute("aria-pressed", on); btn.textContent = on ? "✓ Read" : "Mark as read"; paint(); };
     btn.addEventListener("click", () => { Bio.store.set("bio.emg.read11", !Bio.store.get("bio.emg.read11", false)); label(); });
     label();
+    Bio.practice("emg");
     Bio.quiz("../data/emg-questions.json", (s) => { scores = s; paint(); });
     document.getElementById("print-sum").addEventListener("click", () => {
       document.body.classList.add("print-summary"); window.print(); document.body.classList.remove("print-summary");

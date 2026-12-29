@@ -846,6 +846,37 @@
       44
      ],
      "link": "#s6-pqrst"
+    },
+    {
+     "id": "s6-6",
+     "type": "mc",
+     "topic": "order of the six heart pictures",
+     "asked": true,
+     "fig": "<div class=\"svgs\"><figure><svg viewBox=\"0 0 160 146\" role=\"img\" aria-label=\"Heart A: the ventricles are completely depolarized\"><path d=\"M30 62L29.7 69.7L30.6 77.2L32.5 84.6L35.4 91.8L39.1 98.6L43.6 105.1L48.8 111.3L54.5 116.9L60.7 122L67.3 126.6L74.3 130.5L81.4 133.8L88.7 136.3L96 138L96 138L102.2 135.1L107.7 131.6L112.8 127.5L117.3 122.9L121.2 117.9L124.5 112.5L127.3 106.8L129.4 100.7L131 94.5L132 88.1L132.4 81.6L132.2 75L131.4 68.5L130 62Z\" fill=\"var(--c-depol)\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M44 70L44.2 74.7L44.9 79.2L46.1 83.6L47.6 87.8L49.6 91.9L51.9 95.9L54.5 99.8L57.4 103.4L60.6 106.9L64.1 110.3L67.8 113.5L71.7 116.5L75.8 119.3L80 122L80 122L79.2 117.4L78.3 113L77.6 108.9L76.8 104.9L76.1 101L75.5 97.3L74.9 93.8L74.3 90.3L73.8 86.8L73.3 83.5L72.9 80.1L72.5 76.8L72.2 73.4L72 70Z\" fill=\"var(--bg)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><path d=\"M90 70L90 74.7L90.1 79.2L90.3 83.6L90.6 87.8L90.9 91.9L91.3 95.9L91.9 99.8L92.5 103.4L93.3 106.9L94.2 110.3L95.2 113.5L96.3 116.5L97.6 119.3L99 122L99 122L101.9 119.7L104.5 117.1L106.8 114.3L108.8 111.2L110.6 107.8L112.1 104.3L113.4 100.5L114.4 96.6L115.1 92.4L115.6 88.2L115.8 83.8L115.8 79.3L115.5 74.7L115 70Z\" fill=\"var(--bg)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><path d=\"M30 62L29.7 69.7L30.6 77.2L32.5 84.6L35.4 91.8L39.1 98.6L43.6 105.1L48.8 111.3L54.5 116.9L60.7 122L67.3 126.6L74.3 130.5L81.4 133.8L88.7 136.3L96 138L96 138L102.2 135.1L107.7 131.6L112.8 127.5L117.3 122.9L121.2 117.9L124.5 112.5L127.3 106.8L129.4 100.7L131 94.5L132 88.1L132.4 81.6L132.2 75L131.4 68.5L130 62Z\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M30 58L27.9 52.2L26.8 46.8L26.6 41.8L27.2 37.2L28.4 33.1L30.3 29.5L32.8 26.4L35.6 23.8L38.9 21.8L42.5 20.4L46.3 19.6L50.2 19.4L54.1 19.8L58 21L58 21L61.2 22.4L64.1 24.2L66.7 26.2L68.9 28.5L70.8 31L72.4 33.7L73.8 36.5L74.8 39.4L75.6 42.5L76.1 45.6L76.4 48.7L76.5 51.9L76.3 55L76 58Z\" fill=\"var(--panel)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M82 58L81.7 54.2L81.8 50.4L82.1 46.8L82.7 43.3L83.7 40L84.9 36.8L86.5 33.9L88.4 31.2L90.5 28.7L93 26.5L95.8 24.6L98.9 23L102.3 21.8L106 21L106 21L110.5 20.7L114.7 21.2L118.4 22.2L121.8 23.9L124.7 26L127.2 28.6L129.3 31.6L130.8 34.9L132 38.5L132.6 42.3L132.7 46.2L132.3 50.1L131.4 54.1L130 58Z\" fill=\"var(--panel)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"6\" y=\"24\" font-size=\"21\" font-weight=\"700\" fill=\"var(--ink)\">A</text></svg></figure><figure><svg viewBox=\"0 0 160 146\" role=\"img\" aria-label=\"Heart B: only the right atrium is depolarized, starting at the SA node\"><path d=\"M30 62L29.7 69.7L30.6 77.2L32.5 84.6L35.4 91.8L39.1 98.6L43.6 105.1L48.8 111.3L54.5 116.9L60.7 122L67.3 126.6L74.3 130.5L81.4 133.8L88.7 136.3L96 138L96 138L102.2 135.1L107.7 131.6L112.8 127.5L117.3 122.9L121.2 117.9L124.5 112.5L127.3 106.8L129.4 100.7L131 94.5L132 88.1L132.4 81.6L132.2 75L131.4 68.5L130 62Z\" fill=\"var(--panel)\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M44 70L44.2 74.7L44.9 79.2L46.1 83.6L47.6 87.8L49.6 91.9L51.9 95.9L54.5 99.8L57.4 103.4L60.6 106.9L64.1 110.3L67.8 113.5L71.7 116.5L75.8 119.3L80 122L80 122L79.2 117.4L78.3 113L77.6 108.9L76.8 104.9L76.1 101L75.5 97.3L74.9 93.8L74.3 90.3L73.8 86.8L73.3 83.5L72.9 80.1L72.5 76.8L72.2 73.4L72 70Z\" fill=\"var(--bg)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><path d=\"M90 70L90 74.7L90.1 79.2L90.3 83.6L90.6 87.8L90.9 91.9L91.3 95.9L91.9 99.8L92.5 103.4L93.3 106.9L94.2 110.3L95.2 113.5L96.3 116.5L97.6 119.3L99 122L99 122L101.9 119.7L104.5 117.1L106.8 114.3L108.8 111.2L110.6 107.8L112.1 104.3L113.4 100.5L114.4 96.6L115.1 92.4L115.6 88.2L115.8 83.8L115.8 79.3L115.5 74.7L115 70Z\" fill=\"var(--bg)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><path d=\"M30 62L29.7 69.7L30.6 77.2L32.5 84.6L35.4 91.8L39.1 98.6L43.6 105.1L48.8 111.3L54.5 116.9L60.7 122L67.3 126.6L74.3 130.5L81.4 133.8L88.7 136.3L96 138L96 138L102.2 135.1L107.7 131.6L112.8 127.5L117.3 122.9L121.2 117.9L124.5 112.5L127.3 106.8L129.4 100.7L131 94.5L132 88.1L132.4 81.6L132.2 75L131.4 68.5L130 62Z\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M30 58L27.9 52.2L26.8 46.8L26.6 41.8L27.2 37.2L28.4 33.1L30.3 29.5L32.8 26.4L35.6 23.8L38.9 21.8L42.5 20.4L46.3 19.6L50.2 19.4L54.1 19.8L58 21L58 21L61.2 22.4L64.1 24.2L66.7 26.2L68.9 28.5L70.8 31L72.4 33.7L73.8 36.5L74.8 39.4L75.6 42.5L76.1 45.6L76.4 48.7L76.5 51.9L76.3 55L76 58Z\" fill=\"var(--c-depol)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M82 58L81.7 54.2L81.8 50.4L82.1 46.8L82.7 43.3L83.7 40L84.9 36.8L86.5 33.9L88.4 31.2L90.5 28.7L93 26.5L95.8 24.6L98.9 23L102.3 21.8L106 21L106 21L110.5 20.7L114.7 21.2L118.4 22.2L121.8 23.9L124.7 26L127.2 28.6L129.3 31.6L130.8 34.9L132 38.5L132.6 42.3L132.7 46.2L132.3 50.1L131.4 54.1L130 58Z\" fill=\"var(--panel)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M42 32L66 40\" stroke=\"var(--ink)\" stroke-width=\"2\" fill=\"none\"/><path d=\"M66 40L58.1 41.4L60.6 34.1Z\" fill=\"var(--ink)\"/><path d=\"M39 35L46 51\" stroke=\"var(--ink)\" stroke-width=\"2\" fill=\"none\"/><path d=\"M46 51L39.7 46.1L46.7 43Z\" fill=\"var(--ink)\"/><circle cx=\"38\" cy=\"30\" r=\"4.5\" fill=\"var(--c-nerve)\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/><text x=\"6\" y=\"24\" font-size=\"21\" font-weight=\"700\" fill=\"var(--ink)\">B</text></svg></figure><figure><svg viewBox=\"0 0 160 146\" role=\"img\" aria-label=\"Heart C: the apex repolarizes, the rest of the ventricles is still depolarized\"><path d=\"M30 62L29.7 69.7L30.6 77.2L32.5 84.6L35.4 91.8L39.1 98.6L43.6 105.1L48.8 111.3L54.5 116.9L60.7 122L67.3 126.6L74.3 130.5L81.4 133.8L88.7 136.3L96 138L96 138L102.2 135.1L107.7 131.6L112.8 127.5L117.3 122.9L121.2 117.9L124.5 112.5L127.3 106.8L129.4 100.7L131 94.5L132 88.1L132.4 81.6L132.2 75L131.4 68.5L130 62Z\" fill=\"var(--c-depol)\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M43.6 105.1L48.8 111.3L54.5 116.9L60.7 122L67.3 126.6L74.3 130.5L81.4 133.8L88.7 136.3L96 138L96 138L102.2 135.1L107.7 131.6L112.8 127.5L117.3 122.9L121.2 117.9L124.5 112.5L127.3 106.8Z\" fill=\"var(--c-repol)\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M44 70L44.2 74.7L44.9 79.2L46.1 83.6L47.6 87.8L49.6 91.9L51.9 95.9L54.5 99.8L57.4 103.4L60.6 106.9L64.1 110.3L67.8 113.5L71.7 116.5L75.8 119.3L80 122L80 122L79.2 117.4L78.3 113L77.6 108.9L76.8 104.9L76.1 101L75.5 97.3L74.9 93.8L74.3 90.3L73.8 86.8L73.3 83.5L72.9 80.1L72.5 76.8L72.2 73.4L72 70Z\" fill=\"var(--bg)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><path d=\"M90 70L90 74.7L90.1 79.2L90.3 83.6L90.6 87.8L90.9 91.9L91.3 95.9L91.9 99.8L92.5 103.4L93.3 106.9L94.2 110.3L95.2 113.5L96.3 116.5L97.6 119.3L99 122L99 122L101.9 119.7L104.5 117.1L106.8 114.3L108.8 111.2L110.6 107.8L112.1 104.3L113.4 100.5L114.4 96.6L115.1 92.4L115.6 88.2L115.8 83.8L115.8 79.3L115.5 74.7L115 70Z\" fill=\"var(--bg)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><path d=\"M30 62L29.7 69.7L30.6 77.2L32.5 84.6L35.4 91.8L39.1 98.6L43.6 105.1L48.8 111.3L54.5 116.9L60.7 122L67.3 126.6L74.3 130.5L81.4 133.8L88.7 136.3L96 138L96 138L102.2 135.1L107.7 131.6L112.8 127.5L117.3 122.9L121.2 117.9L124.5 112.5L127.3 106.8L129.4 100.7L131 94.5L132 88.1L132.4 81.6L132.2 75L131.4 68.5L130 62Z\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M30 58L27.9 52.2L26.8 46.8L26.6 41.8L27.2 37.2L28.4 33.1L30.3 29.5L32.8 26.4L35.6 23.8L38.9 21.8L42.5 20.4L46.3 19.6L50.2 19.4L54.1 19.8L58 21L58 21L61.2 22.4L64.1 24.2L66.7 26.2L68.9 28.5L70.8 31L72.4 33.7L73.8 36.5L74.8 39.4L75.6 42.5L76.1 45.6L76.4 48.7L76.5 51.9L76.3 55L76 58Z\" fill=\"var(--panel)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M82 58L81.7 54.2L81.8 50.4L82.1 46.8L82.7 43.3L83.7 40L84.9 36.8L86.5 33.9L88.4 31.2L90.5 28.7L93 26.5L95.8 24.6L98.9 23L102.3 21.8L106 21L106 21L110.5 20.7L114.7 21.2L118.4 22.2L121.8 23.9L124.7 26L127.2 28.6L129.3 31.6L130.8 34.9L132 38.5L132.6 42.3L132.7 46.2L132.3 50.1L131.4 54.1L130 58Z\" fill=\"var(--panel)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"6\" y=\"24\" font-size=\"21\" font-weight=\"700\" fill=\"var(--ink)\">C</text></svg></figure><figure><svg viewBox=\"0 0 160 146\" role=\"img\" aria-label=\"Heart D: the atria repolarize, the septum and the apex are depolarized\"><path d=\"M30 62L29.7 69.7L30.6 77.2L32.5 84.6L35.4 91.8L39.1 98.6L43.6 105.1L48.8 111.3L54.5 116.9L60.7 122L67.3 126.6L74.3 130.5L81.4 133.8L88.7 136.3L96 138L96 138L102.2 135.1L107.7 131.6L112.8 127.5L117.3 122.9L121.2 117.9L124.5 112.5L127.3 106.8L129.4 100.7L131 94.5L132 88.1L132.4 81.6L132.2 75L131.4 68.5L130 62Z\" fill=\"var(--panel)\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M72 62L90 62L93 104L117.3 122.9L112.8 127.5L107.7 131.6L102.2 135.1L96 138L96 138L88.7 136.3L81.4 133.8L74.3 130.5L67.3 126.6L60.7 122L74 104Z\" fill=\"var(--c-depol)\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M44 70L44.2 74.7L44.9 79.2L46.1 83.6L47.6 87.8L49.6 91.9L51.9 95.9L54.5 99.8L57.4 103.4L60.6 106.9L64.1 110.3L67.8 113.5L71.7 116.5L75.8 119.3L80 122L80 122L79.2 117.4L78.3 113L77.6 108.9L76.8 104.9L76.1 101L75.5 97.3L74.9 93.8L74.3 90.3L73.8 86.8L73.3 83.5L72.9 80.1L72.5 76.8L72.2 73.4L72 70Z\" fill=\"var(--bg)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><path d=\"M90 70L90 74.7L90.1 79.2L90.3 83.6L90.6 87.8L90.9 91.9L91.3 95.9L91.9 99.8L92.5 103.4L93.3 106.9L94.2 110.3L95.2 113.5L96.3 116.5L97.6 119.3L99 122L99 122L101.9 119.7L104.5 117.1L106.8 114.3L108.8 111.2L110.6 107.8L112.1 104.3L113.4 100.5L114.4 96.6L115.1 92.4L115.6 88.2L115.8 83.8L115.8 79.3L115.5 74.7L115 70Z\" fill=\"var(--bg)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><path d=\"M30 62L29.7 69.7L30.6 77.2L32.5 84.6L35.4 91.8L39.1 98.6L43.6 105.1L48.8 111.3L54.5 116.9L60.7 122L67.3 126.6L74.3 130.5L81.4 133.8L88.7 136.3L96 138L96 138L102.2 135.1L107.7 131.6L112.8 127.5L117.3 122.9L121.2 117.9L124.5 112.5L127.3 106.8L129.4 100.7L131 94.5L132 88.1L132.4 81.6L132.2 75L131.4 68.5L130 62Z\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M30 58L27.9 52.2L26.8 46.8L26.6 41.8L27.2 37.2L28.4 33.1L30.3 29.5L32.8 26.4L35.6 23.8L38.9 21.8L42.5 20.4L46.3 19.6L50.2 19.4L54.1 19.8L58 21L58 21L61.2 22.4L64.1 24.2L66.7 26.2L68.9 28.5L70.8 31L72.4 33.7L73.8 36.5L74.8 39.4L75.6 42.5L76.1 45.6L76.4 48.7L76.5 51.9L76.3 55L76 58Z\" fill=\"var(--c-repol)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M82 58L81.7 54.2L81.8 50.4L82.1 46.8L82.7 43.3L83.7 40L84.9 36.8L86.5 33.9L88.4 31.2L90.5 28.7L93 26.5L95.8 24.6L98.9 23L102.3 21.8L106 21L106 21L110.5 20.7L114.7 21.2L118.4 22.2L121.8 23.9L124.7 26L127.2 28.6L129.3 31.6L130.8 34.9L132 38.5L132.6 42.3L132.7 46.2L132.3 50.1L131.4 54.1L130 58Z\" fill=\"var(--c-repol)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M81 68L85 116\" stroke=\"var(--ink)\" stroke-width=\"2\" fill=\"none\"/><path d=\"M85 116L80.6 109.3L88.2 108.7Z\" fill=\"var(--ink)\"/><text x=\"6\" y=\"24\" font-size=\"21\" font-weight=\"700\" fill=\"var(--ink)\">D</text></svg></figure><figure><svg viewBox=\"0 0 160 146\" role=\"img\" aria-label=\"Heart E: the ventricles are completely repolarized\"><path d=\"M30 62L29.7 69.7L30.6 77.2L32.5 84.6L35.4 91.8L39.1 98.6L43.6 105.1L48.8 111.3L54.5 116.9L60.7 122L67.3 126.6L74.3 130.5L81.4 133.8L88.7 136.3L96 138L96 138L102.2 135.1L107.7 131.6L112.8 127.5L117.3 122.9L121.2 117.9L124.5 112.5L127.3 106.8L129.4 100.7L131 94.5L132 88.1L132.4 81.6L132.2 75L131.4 68.5L130 62Z\" fill=\"var(--c-repol)\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M44 70L44.2 74.7L44.9 79.2L46.1 83.6L47.6 87.8L49.6 91.9L51.9 95.9L54.5 99.8L57.4 103.4L60.6 106.9L64.1 110.3L67.8 113.5L71.7 116.5L75.8 119.3L80 122L80 122L79.2 117.4L78.3 113L77.6 108.9L76.8 104.9L76.1 101L75.5 97.3L74.9 93.8L74.3 90.3L73.8 86.8L73.3 83.5L72.9 80.1L72.5 76.8L72.2 73.4L72 70Z\" fill=\"var(--bg)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><path d=\"M90 70L90 74.7L90.1 79.2L90.3 83.6L90.6 87.8L90.9 91.9L91.3 95.9L91.9 99.8L92.5 103.4L93.3 106.9L94.2 110.3L95.2 113.5L96.3 116.5L97.6 119.3L99 122L99 122L101.9 119.7L104.5 117.1L106.8 114.3L108.8 111.2L110.6 107.8L112.1 104.3L113.4 100.5L114.4 96.6L115.1 92.4L115.6 88.2L115.8 83.8L115.8 79.3L115.5 74.7L115 70Z\" fill=\"var(--bg)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><path d=\"M30 62L29.7 69.7L30.6 77.2L32.5 84.6L35.4 91.8L39.1 98.6L43.6 105.1L48.8 111.3L54.5 116.9L60.7 122L67.3 126.6L74.3 130.5L81.4 133.8L88.7 136.3L96 138L96 138L102.2 135.1L107.7 131.6L112.8 127.5L117.3 122.9L121.2 117.9L124.5 112.5L127.3 106.8L129.4 100.7L131 94.5L132 88.1L132.4 81.6L132.2 75L131.4 68.5L130 62Z\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M30 58L27.9 52.2L26.8 46.8L26.6 41.8L27.2 37.2L28.4 33.1L30.3 29.5L32.8 26.4L35.6 23.8L38.9 21.8L42.5 20.4L46.3 19.6L50.2 19.4L54.1 19.8L58 21L58 21L61.2 22.4L64.1 24.2L66.7 26.2L68.9 28.5L70.8 31L72.4 33.7L73.8 36.5L74.8 39.4L75.6 42.5L76.1 45.6L76.4 48.7L76.5 51.9L76.3 55L76 58Z\" fill=\"var(--panel)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M82 58L81.7 54.2L81.8 50.4L82.1 46.8L82.7 43.3L83.7 40L84.9 36.8L86.5 33.9L88.4 31.2L90.5 28.7L93 26.5L95.8 24.6L98.9 23L102.3 21.8L106 21L106 21L110.5 20.7L114.7 21.2L118.4 22.2L121.8 23.9L124.7 26L127.2 28.6L129.3 31.6L130.8 34.9L132 38.5L132.6 42.3L132.7 46.2L132.3 50.1L131.4 54.1L130 58Z\" fill=\"var(--panel)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"6\" y=\"24\" font-size=\"21\" font-weight=\"700\" fill=\"var(--ink)\">E</text></svg></figure><figure><svg viewBox=\"0 0 160 146\" role=\"img\" aria-label=\"Heart F: both atria are depolarized, the ventricles are at rest\"><path d=\"M30 62L29.7 69.7L30.6 77.2L32.5 84.6L35.4 91.8L39.1 98.6L43.6 105.1L48.8 111.3L54.5 116.9L60.7 122L67.3 126.6L74.3 130.5L81.4 133.8L88.7 136.3L96 138L96 138L102.2 135.1L107.7 131.6L112.8 127.5L117.3 122.9L121.2 117.9L124.5 112.5L127.3 106.8L129.4 100.7L131 94.5L132 88.1L132.4 81.6L132.2 75L131.4 68.5L130 62Z\" fill=\"var(--panel)\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M44 70L44.2 74.7L44.9 79.2L46.1 83.6L47.6 87.8L49.6 91.9L51.9 95.9L54.5 99.8L57.4 103.4L60.6 106.9L64.1 110.3L67.8 113.5L71.7 116.5L75.8 119.3L80 122L80 122L79.2 117.4L78.3 113L77.6 108.9L76.8 104.9L76.1 101L75.5 97.3L74.9 93.8L74.3 90.3L73.8 86.8L73.3 83.5L72.9 80.1L72.5 76.8L72.2 73.4L72 70Z\" fill=\"var(--bg)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><path d=\"M90 70L90 74.7L90.1 79.2L90.3 83.6L90.6 87.8L90.9 91.9L91.3 95.9L91.9 99.8L92.5 103.4L93.3 106.9L94.2 110.3L95.2 113.5L96.3 116.5L97.6 119.3L99 122L99 122L101.9 119.7L104.5 117.1L106.8 114.3L108.8 111.2L110.6 107.8L112.1 104.3L113.4 100.5L114.4 96.6L115.1 92.4L115.6 88.2L115.8 83.8L115.8 79.3L115.5 74.7L115 70Z\" fill=\"var(--bg)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><path d=\"M30 62L29.7 69.7L30.6 77.2L32.5 84.6L35.4 91.8L39.1 98.6L43.6 105.1L48.8 111.3L54.5 116.9L60.7 122L67.3 126.6L74.3 130.5L81.4 133.8L88.7 136.3L96 138L96 138L102.2 135.1L107.7 131.6L112.8 127.5L117.3 122.9L121.2 117.9L124.5 112.5L127.3 106.8L129.4 100.7L131 94.5L132 88.1L132.4 81.6L132.2 75L131.4 68.5L130 62Z\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M30 58L27.9 52.2L26.8 46.8L26.6 41.8L27.2 37.2L28.4 33.1L30.3 29.5L32.8 26.4L35.6 23.8L38.9 21.8L42.5 20.4L46.3 19.6L50.2 19.4L54.1 19.8L58 21L58 21L61.2 22.4L64.1 24.2L66.7 26.2L68.9 28.5L70.8 31L72.4 33.7L73.8 36.5L74.8 39.4L75.6 42.5L76.1 45.6L76.4 48.7L76.5 51.9L76.3 55L76 58Z\" fill=\"var(--c-depol)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M82 58L81.7 54.2L81.8 50.4L82.1 46.8L82.7 43.3L83.7 40L84.9 36.8L86.5 33.9L88.4 31.2L90.5 28.7L93 26.5L95.8 24.6L98.9 23L102.3 21.8L106 21L106 21L110.5 20.7L114.7 21.2L118.4 22.2L121.8 23.9L124.7 26L127.2 28.6L129.3 31.6L130.8 34.9L132 38.5L132.6 42.3L132.7 46.2L132.3 50.1L131.4 54.1L130 58Z\" fill=\"var(--c-depol)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><circle cx=\"79\" cy=\"60\" r=\"5.5\" fill=\"var(--c-nerve)\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/><text x=\"6\" y=\"24\" font-size=\"21\" font-weight=\"700\" fill=\"var(--ink)\">F</text></svg></figure></div><p class=\"svg-key\"><span><i style=\"background:var(--panel)\"></i>at rest</span> <span><i style=\"background:var(--c-depol)\"></i>depolarized</span> <span><i style=\"background:var(--c-repol)\"></i>repolarizing or just repolarized</span></p>",
+     "q": "The six pictures show one heartbeat in the wrong order. Which order is correct?",
+     "options": [
+      {
+       "t": "B, F, D, A, C, E"
+      },
+      {
+       "t": "B, D, F, A, C, E",
+       "why": "F must come before D. The atria are completely depolarized and the pulse waits at the AV node before the ventricles start."
+      },
+      {
+       "t": "B, F, D, C, A, E",
+       "why": "A must come before C. The ventricles are first completely depolarized. Only then the repolarization starts."
+      },
+      {
+       "t": "D, A, B, F, C, E",
+       "why": "The beat starts in the atria, at the SA node. So B comes first."
+      }
+     ],
+     "why": "Atria start (B), atria complete with the delay at the AV node (F), ventricles start while the atria repolarize (D), ventricles complete (A), repolarization starts at the apex (C), ventricles repolarized (E).",
+     "slides": [
+      43,
+      44
+     ],
+     "link": "#s6-six"
     }
    ]
   },
@@ -879,7 +910,8 @@
      "slides": [
       46
      ],
-     "link": "#s7-rate"
+     "link": "#s7-rate",
+     "asked": true
     },
     {
      "id": "s7-2",
@@ -982,6 +1014,38 @@
       46,
       78
      ],
+     "link": "#s7-rate",
+     "asked": true
+    },
+    {
+     "id": "s7-6",
+     "type": "mc",
+     "topic": "heart rate from millimeter paper",
+     "asked": true,
+     "fig": "<svg viewBox=\"0 0 336 144\" role=\"img\" aria-label=\"ECG on millimeter paper. The R peaks are 18 small squares apart.\" style=\"max-width:620px\"><path d=\"M6 0V144M12 0V144M18 0V144M24 0V144M36 0V144M42 0V144M48 0V144M54 0V144M66 0V144M72 0V144M78 0V144M84 0V144M96 0V144M102 0V144M108 0V144M114 0V144M126 0V144M132 0V144M138 0V144M144 0V144M156 0V144M162 0V144M168 0V144M174 0V144M186 0V144M192 0V144M198 0V144M204 0V144M216 0V144M222 0V144M228 0V144M234 0V144M246 0V144M252 0V144M258 0V144M264 0V144M276 0V144M282 0V144M288 0V144M294 0V144M306 0V144M312 0V144M318 0V144M324 0V144M336 0V144M0 0H336M0 6H336M0 12H336M0 24H336M0 30H336M0 36H336M0 42H336M0 54H336M0 60H336M0 66H336M0 72H336M0 84H336M0 90H336M0 96H336M0 102H336M0 114H336M0 120H336M0 126H336M0 132H336M0 144H336\" stroke=\"var(--line)\" stroke-width=\".8\" fill=\"none\"/><path d=\"M0 0V144M30 0V144M60 0V144M90 0V144M120 0V144M150 0V144M180 0V144M210 0V144M240 0V144M270 0V144M300 0V144M330 0V144M0 18H336M0 48H336M0 78H336M0 108H336M0 138H336\" stroke=\"var(--control)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M0 108L1.2 108L2.4 108L3.6 108L4.8 108L6 108L7.2 108L8.4 108L9.6 107.9L10.8 107.9L12 107.7L13.2 107.4L14.4 106.9L15.6 106.1L16.8 105L18 103.6L19.2 102.2L20.4 100.9L21.6 99.9L22.8 99.6L24 99.9L25.2 100.9L26.4 102.2L27.6 103.6L28.8 105L30 106.1L31.2 106.9L32.4 107.4L33.6 107.7L34.8 107.9L36 107.9L37.2 108L38.4 108.3L39.6 109.7L40.8 112.4L42 114L43.2 112.4L48 42L52.8 119.5L54 122.4L55.2 119.5L56.4 113.9L57.6 109.9L58.8 108.4L60 108.1L61.2 108L62.4 108L63.6 108L64.8 108L66 107.9L67.2 107.9L68.4 107.8L69.6 107.7L70.8 107.5L72 107.3L73.2 106.9L74.4 106.4L75.6 105.7L76.8 104.9L78 103.8L79.2 102.5L80.4 101.1L81.6 99.5L82.8 97.8L84 96.1L85.2 94.5L86.4 93.2L87.6 92.1L88.8 91.4L90 91.2L91.2 91.4L92.4 92.1L93.6 93.2L94.8 94.5L96 96.1L97.2 97.8L98.4 99.5L99.6 101.1L100.8 102.5L102 103.8L103.2 104.9L104.4 105.7L105.6 106.4L106.8 106.9L108 107.3L109.2 107.5L110.4 107.7L111.6 107.8L112.8 107.9L114 107.9L115.2 108L116.4 108L117.6 107.9L118.8 107.9L120 107.7L121.2 107.4L122.4 106.9L123.6 106.1L124.8 105L126 103.6L127.2 102.2L128.4 100.9L129.6 99.9L130.8 99.6L132 99.9L133.2 100.9L134.4 102.2L135.6 103.6L136.8 105L138 106.1L139.2 106.9L140.4 107.4L141.6 107.7L142.8 107.9L144 107.9L145.2 108L146.4 108.3L147.6 109.7L148.8 112.4L150 114L151.2 112.4L156 42L160.8 119.5L162 122.4L163.2 119.5L164.4 113.9L165.6 109.9L166.8 108.4L168 108.1L169.2 108L170.4 108L171.6 108L172.8 108L174 107.9L175.2 107.9L176.4 107.8L177.6 107.7L178.8 107.5L180 107.3L181.2 106.9L182.4 106.4L183.6 105.7L184.8 104.9L186 103.8L187.2 102.5L188.4 101.1L189.6 99.5L190.8 97.8L192 96.1L193.2 94.5L194.4 93.2L195.6 92.1L196.8 91.4L198 91.2L199.2 91.4L200.4 92.1L201.6 93.2L202.8 94.5L204 96.1L205.2 97.8L206.4 99.5L207.6 101.1L208.8 102.5L210 103.8L211.2 104.9L212.4 105.7L213.6 106.4L214.8 106.9L216 107.3L217.2 107.5L218.4 107.7L219.6 107.8L220.8 107.9L222 107.9L223.2 108L224.4 108L225.6 107.9L226.8 107.9L228 107.7L229.2 107.4L230.4 106.9L231.6 106.1L232.8 105L234 103.6L235.2 102.2L236.4 100.9L237.6 99.9L238.8 99.6L240 99.9L241.2 100.9L242.4 102.2L243.6 103.6L244.8 105L246 106.1L247.2 106.9L248.4 107.4L249.6 107.7L250.8 107.9L252 107.9L253.2 108L254.4 108.3L255.6 109.7L256.8 112.4L258 114L259.2 112.4L264 42L268.8 119.5L270 122.4L271.2 119.5L272.4 113.9L273.6 109.9L274.8 108.4L276 108.1L277.2 108L278.4 108L279.6 108L280.8 108L282 107.9L283.2 107.9L284.4 107.8L285.6 107.7L286.8 107.5L288 107.3L289.2 106.9L290.4 106.4L291.6 105.7L292.8 104.9L294 103.8L295.2 102.5L296.4 101.1L297.6 99.5L298.8 97.8L300 96.1L301.2 94.5L302.4 93.2L303.6 92.1L304.8 91.4L306 91.2L307.2 91.4L308.4 92.1L309.6 93.2L310.8 94.5L312 96.1L313.2 97.8L314.4 99.5L315.6 101.1L316.8 102.5L318 103.8L319.2 104.9L320.4 105.7L321.6 106.4L322.8 106.9L324 107.3L325.2 107.5L326.4 107.7L327.6 107.8L328.8 107.9L330 107.9L331.2 108L332.4 108L333.6 108L334.8 108\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/></svg>",
+     "q": "This ECG was recorded at 25 mm/s. Count the small squares between two R peaks. What is the heart rate?",
+     "options": [
+      {
+       "t": "About 83 beats per minute"
+      },
+      {
+       "t": "About 72 beats per minute",
+       "why": "0.72 s is the RR interval. The heart rate is 60 divided by it."
+      },
+      {
+       "t": "About 17 beats per minute",
+       "why": "This counts 0.20 s for each small square. A small square is 0.04 s, a large one is 0.20 s."
+      },
+      {
+       "t": "About 139 beats per minute",
+       "why": "This is 100 / 0.72. One minute has 60 seconds."
+      }
+     ],
+     "why": "18 small squares × 0.04 s = 0.72 s. 60 / 0.72 = 83 beats per minute.",
+     "slides": [
+      46,
+      78
+     ],
      "link": "#s7-rate"
     }
    ]
@@ -1073,7 +1137,8 @@
      "slides": [
       49
      ],
-     "link": "#s8-bip"
+     "link": "#s8-bip",
+     "asked": true
     },
     {
      "id": "s8-4",
@@ -1122,6 +1187,27 @@
       62
      ],
      "link": "#s8-12"
+    },
+    {
+     "id": "s8-6",
+     "type": "open",
+     "topic": "calculating all six limb leads",
+     "asked": true,
+     "q": "At one moment: V<sub>RA</sub> = −0.3 mV, V<sub>LA</sub> = +0.1 mV, V<sub>LL</sub> = +0.5 mV. Calculate leads I, II, III, the Wilson terminal, aVR, aVL and aVF. Check your results.",
+     "model": "I = 0.1 − (−0.3) = +0.4 mV. II = 0.5 − (−0.3) = +0.8 mV. III = 0.5 − 0.1 = +0.4 mV. V<sub>W</sub> = (−0.3 + 0.1 + 0.5)/3 = +0.1 mV. aVR = 3/2 (−0.3 − 0.1) = −0.6 mV. aVL = 3/2 (0.1 − 0.1) = 0 mV. aVF = 3/2 (0.5 − 0.1) = +0.6 mV. Checks: I + III = 0.8 = II, and aVR + aVL + aVF = 0.",
+     "points": [
+      "I = +0.4 mV, II = +0.8 mV, III = +0.4 mV",
+      "V<sub>W</sub> = +0.1 mV, the mean of the three limbs",
+      "aVR = −0.6 mV, aVL = 0 mV, aVF = +0.6 mV, with the factor 3/2",
+      "A check: I + III = II, or the augmented leads add up to 0"
+     ],
+     "slides": [
+      49,
+      50,
+      53,
+      60
+     ],
+     "link": "#s8-aug"
     }
    ]
   },
@@ -1155,7 +1241,8 @@
      "slides": [
       81
      ],
-     "link": "#s9-noise"
+     "link": "#s9-noise",
+     "asked": true
     },
     {
      "id": "s9-2",
@@ -1184,7 +1271,8 @@
       79,
       80
      ],
-     "link": "#s9-noise"
+     "link": "#s9-noise",
+     "asked": true
     },
     {
      "id": "s9-3",
@@ -1254,6 +1342,38 @@
       "Muscle activity (EMG): fast, irregular fuzz",
       "Notch for 50 Hz, high-pass for the drift"
      ],
+     "slides": [
+      79,
+      80,
+      81
+     ],
+     "link": "#s9-noise",
+     "asked": true
+    },
+    {
+     "id": "s9-6",
+     "type": "mc",
+     "topic": "what is noise in an ECG",
+     "asked": true,
+     "q": "Which list contains only sources of <b>noise</b> in an ECG recording?",
+     "options": [
+      {
+       "t": "Power line, muscle activity, movement of the patient"
+      },
+      {
+       "t": "Power line, muscle activity, delay at the AV node",
+       "why": "The delay at the AV node is part of the normal heartbeat."
+      },
+      {
+       "t": "Power line, atrial repolarization, muscle activity",
+       "why": "The repolarization of the atria comes from the heart. It is hidden in the QRS, but it is not noise."
+      },
+      {
+       "t": "Movement of the patient, power line, plateau phase",
+       "why": "The plateau belongs to the action potential of the ventricle cells."
+      }
+     ],
+     "why": "All three add voltages that do not come from the heart.",
      "slides": [
       79,
       80,
@@ -1725,62 +1845,68 @@
      "section": "s6"
     },
     {
-     "id": "exam-12",
+     "id": "exam-27",
      "type": "mc",
-     "topic": "largest wave",
-     "q": "Why is the QRS complex much larger than the P wave?",
+     "topic": "which ECG part belongs to a heart picture",
+     "asked": true,
+     "fig": "<div class=\"svgs one\"><figure><svg viewBox=\"0 0 160 146\" role=\"img\" aria-label=\"Heart: the ventricles are completely depolarized\"><path d=\"M30 62L29.7 69.7L30.6 77.2L32.5 84.6L35.4 91.8L39.1 98.6L43.6 105.1L48.8 111.3L54.5 116.9L60.7 122L67.3 126.6L74.3 130.5L81.4 133.8L88.7 136.3L96 138L96 138L102.2 135.1L107.7 131.6L112.8 127.5L117.3 122.9L121.2 117.9L124.5 112.5L127.3 106.8L129.4 100.7L131 94.5L132 88.1L132.4 81.6L132.2 75L131.4 68.5L130 62Z\" fill=\"var(--c-depol)\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M44 70L44.2 74.7L44.9 79.2L46.1 83.6L47.6 87.8L49.6 91.9L51.9 95.9L54.5 99.8L57.4 103.4L60.6 106.9L64.1 110.3L67.8 113.5L71.7 116.5L75.8 119.3L80 122L80 122L79.2 117.4L78.3 113L77.6 108.9L76.8 104.9L76.1 101L75.5 97.3L74.9 93.8L74.3 90.3L73.8 86.8L73.3 83.5L72.9 80.1L72.5 76.8L72.2 73.4L72 70Z\" fill=\"var(--bg)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><path d=\"M90 70L90 74.7L90.1 79.2L90.3 83.6L90.6 87.8L90.9 91.9L91.3 95.9L91.9 99.8L92.5 103.4L93.3 106.9L94.2 110.3L95.2 113.5L96.3 116.5L97.6 119.3L99 122L99 122L101.9 119.7L104.5 117.1L106.8 114.3L108.8 111.2L110.6 107.8L112.1 104.3L113.4 100.5L114.4 96.6L115.1 92.4L115.6 88.2L115.8 83.8L115.8 79.3L115.5 74.7L115 70Z\" fill=\"var(--bg)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><path d=\"M30 62L29.7 69.7L30.6 77.2L32.5 84.6L35.4 91.8L39.1 98.6L43.6 105.1L48.8 111.3L54.5 116.9L60.7 122L67.3 126.6L74.3 130.5L81.4 133.8L88.7 136.3L96 138L96 138L102.2 135.1L107.7 131.6L112.8 127.5L117.3 122.9L121.2 117.9L124.5 112.5L127.3 106.8L129.4 100.7L131 94.5L132 88.1L132.4 81.6L132.2 75L131.4 68.5L130 62Z\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M30 58L27.9 52.2L26.8 46.8L26.6 41.8L27.2 37.2L28.4 33.1L30.3 29.5L32.8 26.4L35.6 23.8L38.9 21.8L42.5 20.4L46.3 19.6L50.2 19.4L54.1 19.8L58 21L58 21L61.2 22.4L64.1 24.2L66.7 26.2L68.9 28.5L70.8 31L72.4 33.7L73.8 36.5L74.8 39.4L75.6 42.5L76.1 45.6L76.4 48.7L76.5 51.9L76.3 55L76 58Z\" fill=\"var(--panel)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M82 58L81.7 54.2L81.8 50.4L82.1 46.8L82.7 43.3L83.7 40L84.9 36.8L86.5 33.9L88.4 31.2L90.5 28.7L93 26.5L95.8 24.6L98.9 23L102.3 21.8L106 21L106 21L110.5 20.7L114.7 21.2L118.4 22.2L121.8 23.9L124.7 26L127.2 28.6L129.3 31.6L130.8 34.9L132 38.5L132.6 42.3L132.7 46.2L132.3 50.1L131.4 54.1L130 58Z\" fill=\"var(--panel)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"6\" y=\"24\" font-size=\"21\" font-weight=\"700\" fill=\"var(--ink)\"></text></svg></figure></div><p class=\"svg-key\"><span><i style=\"background:var(--panel)\"></i>at rest</span> <span><i style=\"background:var(--c-depol)\"></i>depolarized</span> <span><i style=\"background:var(--c-repol)\"></i>repolarizing or just repolarized</span></p>",
+     "q": "Which part of the ECG belongs to this picture?",
      "options": [
       {
-       "t": "The ventricles have much more muscle"
+       "t": "The ST segment"
       },
       {
-       "t": "The ventricles hold much more blood",
-       "why": "The ECG shows the electricity of muscle, not the amount of blood."
+       "t": "The PR segment",
+       "why": "During the PR segment the atria are depolarized and the ventricles still rest."
       },
       {
-       "t": "The atria do not depolarize fully",
-       "why": "They do. They are only small."
+       "t": "The QRS complex",
+       "why": "During the QRS the depolarization still spreads through the ventricles. Here it is complete."
       },
       {
-       "t": "The ventricles depolarize twice",
-       "why": "They depolarize once per beat."
+       "t": "The T wave",
+       "why": "During the T wave a part of the ventricles is already repolarizing."
       }
      ],
-     "why": "More muscle that depolarizes gives a larger voltage at the skin.",
+     "why": "The ventricles are completely depolarized and nothing changes at this moment. So the line is flat: the ST segment.",
      "slides": [
-      43
+      43,
+      44
      ],
-     "link": "#s6-pqrst",
+     "link": "#s6-six",
      "section": "s6"
     },
     {
-     "id": "exam-13",
+     "id": "exam-28",
      "type": "mc",
-     "topic": "reading amplitude",
-     "q": "An R wave is 15 mm high on standard paper. What is its voltage?",
+     "topic": "reading rate and voltage from the paper",
+     "asked": true,
+     "fig": "<svg viewBox=\"0 0 336 144\" role=\"img\" aria-label=\"ECG on millimeter paper. The R peaks are 24 small squares apart and 12 small squares high.\" style=\"max-width:620px\"><path d=\"M6 0V144M12 0V144M18 0V144M24 0V144M36 0V144M42 0V144M48 0V144M54 0V144M66 0V144M72 0V144M78 0V144M84 0V144M96 0V144M102 0V144M108 0V144M114 0V144M126 0V144M132 0V144M138 0V144M144 0V144M156 0V144M162 0V144M168 0V144M174 0V144M186 0V144M192 0V144M198 0V144M204 0V144M216 0V144M222 0V144M228 0V144M234 0V144M246 0V144M252 0V144M258 0V144M264 0V144M276 0V144M282 0V144M288 0V144M294 0V144M306 0V144M312 0V144M318 0V144M324 0V144M336 0V144M0 0H336M0 6H336M0 12H336M0 24H336M0 30H336M0 36H336M0 42H336M0 54H336M0 60H336M0 66H336M0 72H336M0 84H336M0 90H336M0 96H336M0 102H336M0 114H336M0 120H336M0 126H336M0 132H336M0 144H336\" stroke=\"var(--line)\" stroke-width=\".8\" fill=\"none\"/><path d=\"M0 0V144M30 0V144M60 0V144M90 0V144M120 0V144M150 0V144M180 0V144M210 0V144M240 0V144M270 0V144M300 0V144M330 0V144M0 18H336M0 48H336M0 78H336M0 108H336M0 138H336\" stroke=\"var(--control)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M0 108L1.2 108L2.4 108L3.6 108L4.8 108L6 108L7.2 108L8.4 108L9.6 108L10.8 108L12 108L13.2 108L14.4 108L15.6 108L16.8 108L18 108L19.2 108L20.4 108L21.6 107.9L22.8 107.9L24 107.7L25.2 107.4L26.4 106.9L27.6 106.1L28.8 105L30 103.6L31.2 102.2L32.4 100.9L33.6 99.9L34.8 99.6L36 99.9L37.2 100.9L38.4 102.2L39.6 103.6L40.8 105L42 106.1L43.2 106.9L44.4 107.4L45.6 107.7L46.8 107.9L48 107.9L49.2 108L50.4 108.3L51.6 109.7L52.8 112.4L54 114L55.2 112.4L60 36L64.8 119.5L66 122.4L67.2 119.5L68.4 113.9L69.6 109.9L70.8 108.4L72 108.1L73.2 108L74.4 108L75.6 108L76.8 108L78 107.9L79.2 107.9L80.4 107.8L81.6 107.7L82.8 107.5L84 107.3L85.2 106.9L86.4 106.4L87.6 105.7L88.8 104.9L90 103.8L91.2 102.5L92.4 101.1L93.6 99.5L94.8 97.8L96 96.1L97.2 94.5L98.4 93.2L99.6 92.1L100.8 91.4L102 91.2L103.2 91.4L104.4 92.1L105.6 93.2L106.8 94.5L108 96.1L109.2 97.8L110.4 99.5L111.6 101.1L112.8 102.5L114 103.8L115.2 104.9L116.4 105.7L117.6 106.4L118.8 106.9L120 107.3L121.2 107.5L122.4 107.7L123.6 107.8L124.8 107.9L126 107.9L127.2 108L128.4 108L129.6 108L130.8 108L132 108L133.2 108L134.4 108L135.6 108L136.8 108L138 108L139.2 108L140.4 108L141.6 108L142.8 108L144 108L145.2 108L146.4 108L147.6 108L148.8 108L150 108L151.2 108L152.4 108L153.6 108L154.8 108L156 108L157.2 108L158.4 108L159.6 108L160.8 108L162 108L163.2 108L164.4 108L165.6 107.9L166.8 107.9L168 107.7L169.2 107.4L170.4 106.9L171.6 106.1L172.8 105L174 103.6L175.2 102.2L176.4 100.9L177.6 99.9L178.8 99.6L180 99.9L181.2 100.9L182.4 102.2L183.6 103.6L184.8 105L186 106.1L187.2 106.9L188.4 107.4L189.6 107.7L190.8 107.9L192 107.9L193.2 108L194.4 108.3L195.6 109.7L196.8 112.4L198 114L199.2 112.4L204 36L208.8 119.5L210 122.4L211.2 119.5L212.4 113.9L213.6 109.9L214.8 108.4L216 108.1L217.2 108L218.4 108L219.6 108L220.8 108L222 107.9L223.2 107.9L224.4 107.8L225.6 107.7L226.8 107.5L228 107.3L229.2 106.9L230.4 106.4L231.6 105.7L232.8 104.9L234 103.8L235.2 102.5L236.4 101.1L237.6 99.5L238.8 97.8L240 96.1L241.2 94.5L242.4 93.2L243.6 92.1L244.8 91.4L246 91.2L247.2 91.4L248.4 92.1L249.6 93.2L250.8 94.5L252 96.1L253.2 97.8L254.4 99.5L255.6 101.1L256.8 102.5L258 103.8L259.2 104.9L260.4 105.7L261.6 106.4L262.8 106.9L264 107.3L265.2 107.5L266.4 107.7L267.6 107.8L268.8 107.9L270 107.9L271.2 108L272.4 108L273.6 108L274.8 108L276 108L277.2 108L278.4 108L279.6 108L280.8 108L282 108L283.2 108L284.4 108L285.6 108L286.8 108L288 108L289.2 108L290.4 108L291.6 108L292.8 108L294 108L295.2 108L296.4 108L297.6 108L298.8 108L300 108L301.2 108L302.4 108L303.6 108L304.8 108L306 108L307.2 108L308.4 108L309.6 108L310.8 108L312 108L313.2 108L314.4 108L315.6 108L316.8 108L318 108L319.2 108L320.4 108L321.6 108L322.8 108L324 108L325.2 108L326.4 108L327.6 108L328.8 108L330 108L331.2 108L332.4 108L333.6 108L334.8 108\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/></svg>",
+     "q": "Standard ECG paper: 25 mm/s and 10 mm/mV. Read the heart rate and the height of the R wave from the baseline.",
      "options": [
       {
-       "t": "1.5 mV"
+       "t": "About 63 per minute and 1.2 mV"
       },
       {
-       "t": "15 mV",
-       "why": "10 mm are 1 mV, not 10 mV."
+       "t": "About 96 per minute and 1.2 mV",
+       "why": "0.96 s is the RR interval. The heart rate is 60 divided by it."
       },
       {
-       "t": "0.6 mV",
-       "why": "This is 15 × 0.04. The 0.04 belongs to time, in seconds."
+       "t": "About 63 per minute and 12 mV",
+       "why": "One small square is 0.1 mV, not 1 mV."
       },
       {
-       "t": "3.0 mV",
-       "why": "This would need 30 mm."
+       "t": "About 125 per minute and 0.6 mV",
+       "why": "This is half of the RR interval and half of the height. Count the small squares again."
       }
      ],
-     "why": "10 mm = 1 mV, so 15 mm = 1.5 mV.",
+     "why": "RR = 24 small squares × 0.04 s = 0.96 s. 60 / 0.96 = 62.5. The R wave is 12 small squares high, and each is 0.1 mV: 1.2 mV.",
      "slides": [
       45,
+      46,
       78
      ],
-     "link": "#s7-paper",
+     "link": "#s7-rate",
      "section": "s7"
     },
     {
@@ -1899,7 +2025,8 @@
       79
      ],
      "link": "#s9-noise",
-     "section": "s9"
+     "section": "s9",
+     "asked": true
     },
     {
      "id": "exam-18",
@@ -2086,7 +2213,8 @@
       60
      ],
      "link": "#s8-aug",
-     "section": "s8"
+     "section": "s8",
+     "asked": true
     },
     {
      "id": "exam-26",

@@ -612,6 +612,40 @@
       21
      ],
      "link": "#s4-pf"
+    },
+    {
+     "id": "s4-6",
+     "type": "mc",
+     "topic": "choosing the gradients for a plane",
+     "asked": true,
+     "fig": "<svg viewBox=\"0 0 360 226\" role=\"img\" aria-label=\"A patient lies on the table along the z axis, head in the scanner. The plane E stands upright and cuts the legs at a right angle to z. y points up, x to the side.\" style=\"max-width:480px\"><path d=\"M262 14H352V186H262Z\" fill=\"var(--panel)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><ellipse cx=\"300\" cy=\"104\" rx=\"26\" ry=\"52\" fill=\"var(--bg)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M14 150H292L306 128H36Z\" fill=\"var(--panel)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><g fill=\"var(--bg)\" stroke=\"var(--ink)\" stroke-width=\"2\"><rect x=\"50\" y=\"120\" width=\"112\" height=\"13\" rx=\"6\"/><rect x=\"44\" y=\"129\" width=\"118\" height=\"13\" rx=\"6\"/><rect x=\"152\" y=\"108\" width=\"84\" height=\"33\" rx=\"14\"/><rect x=\"168\" y=\"124\" width=\"58\" height=\"11\" rx=\"5\"/><circle cx=\"254\" cy=\"122\" r=\"15\"/></g><path d=\"M98 166V92L124 66V140Z\" fill=\"var(--c-rf)\" fill-opacity=\".28\" stroke=\"var(--c-rf)\" stroke-width=\"2.4\"/><text x=\"111\" y=\"56\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"var(--ink)\">plane E</text><path d=\"M196 196L252 196\" stroke=\"var(--ink)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M252 196L245 199.8L245 192.2Z\" fill=\"var(--ink)\"/><path d=\"M196 196L196 158\" stroke=\"var(--ink)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M196 158L199.8 165L192.2 165Z\" fill=\"var(--ink)\"/><path d=\"M196 196L174 216\" stroke=\"var(--ink)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M174 216L176.6 208.4L181.8 214.1Z\" fill=\"var(--ink)\"/><text x=\"258\" y=\"201\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink)\">z</text><text x=\"203\" y=\"168\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink)\">y</text><text x=\"158\" y=\"221\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink)\">x</text><text x=\"204\" y=\"216\" font-size=\"14\" fill=\"var(--ink)\">(0,0,0)</text><text x=\"307\" y=\"34\" font-size=\"15\" text-anchor=\"middle\" fill=\"var(--ink)\">scanner</text></svg>",
+     "q": "You want an image of the part of the body that is cut by plane E. Which combination of gradients can be right?",
+     "options": [
+      {
+       "t": "G<sub>z</sub> &lt; 0, then briefly G<sub>x</sub> &gt; 0, then G<sub>y</sub> &gt; 0"
+      },
+      {
+       "t": "All three at once: G<sub>y</sub> &gt; 0, G<sub>x</sub> &gt; 0, G<sub>z</sub> &gt; 0",
+       "why": "The gradients have different jobs and are not applied at the same time."
+      },
+      {
+       "t": "G<sub>y</sub> &gt; 0, then briefly G<sub>x</sub> &gt; 0, then G<sub>z</sub> &lt; 0",
+       "why": "The slice must be selected first. Plane E needs G<sub>z</sub> for this, and here it comes last."
+      },
+      {
+       "t": "All at once: G<sub>z</sub> &lt; 0, G<sub>x</sub> &gt; 0, G<sub>y</sub> = 0",
+       "why": "They are not applied at the same time. And without G<sub>y</sub> the y direction is not encoded."
+      }
+     ],
+     "why": "Plane E is at a right angle to z. So G<sub>z</sub> selects the slice first, together with the RF pulse. Then G<sub>x</sub> encodes the phase for a short time, and G<sub>y</sub> encodes the frequency during the measurement.",
+     "slides": [
+      20,
+      21,
+      22,
+      24,
+      25
+     ],
+     "link": "#s4-order"
     }
    ]
   },
@@ -749,7 +783,38 @@
       28,
       29
      ],
-     "link": "#s5-fill"
+     "link": "#s5-fill",
+     "asked": true
+    },
+    {
+     "id": "s5-6",
+     "type": "mc",
+     "topic": "what k-space is",
+     "asked": true,
+     "q": "What is k-space?",
+     "options": [
+      {
+       "t": "A matrix of the measured signals that shows spatial frequencies"
+      },
+      {
+       "t": "The image of the slice before the contrast is adjusted",
+       "why": "k-space is not an image. It becomes one only through the inverse Fourier transform."
+      },
+      {
+       "t": "The space inside the scanner in which the field is even",
+       "why": "k-space is not a place. It is a matrix of data."
+      },
+      {
+       "t": "A matrix in which each point is one voxel of the slice",
+       "why": "There is no 1-1 correspondence. Each point of k-space affects the whole image."
+      }
+     ],
+     "why": "The signals are stored line by line in a 2-D matrix. It represents spatial frequency information. The inverse 2-D Fourier transform turns it into the image.",
+     "slides": [
+      28,
+      29
+     ],
+     "link": "#s5-k"
     }
    ]
   },
@@ -1373,25 +1438,27 @@
      "link": "#s9-base"
     },
     {
-     "id": "s9-6",
+     "id": "s9-7",
      "type": "open",
-     "topic": "General Linear Model",
-     "q": "Write down the equation of the GLM and explain each symbol. How is β found?",
-     "model": "y = β₁X₁ + β₂X₂ + … + β<sub>k</sub>X<sub>k</sub> + ε, or y = Xβ + ε. y is the measured time series of the voxel (dependent variable). The X are the explanatory variables, the time series of the phenomena that are assumed to affect the activity; together they form the design matrix. β are the parameters: the strength and the direction of the effect of each EV. ε is the error, the difference between the model and reality. β is estimated with the least-squares method, which minimizes the sum of the squared residuals.",
+     "topic": "the GLM with 5 variables as matrices",
+     "asked": true,
+     "q": "Write the equation of a General Linear Model with 5 independent variables, using matrices. Give the size of each matrix and explain each quantity. How is β found?",
+     "model": "y = Xβ + ε. y (n × 1) is the data: the measured time series of the voxel, the dependent variable. X (n × 6) is the design matrix: a column of ones and one column for each of the 5 explanatory variables, the phenomena that we assume to affect the voxel intensity. β (6 × 1) holds β₀, the constant, and β₁ … β₅, the contribution of each EV. Xβ is the estimate of the model. ε (n × 1) is the residual, the noise that the EVs cannot explain. β is found with the least-squares method: it makes the sum of the squared residuals as small as possible.",
      "points": [
-      "Equation y = Xβ + ε",
-      "y: measured time series of the voxel",
-      "X: explanatory variables, the design matrix",
-      "β: strength and sign of the effects",
-      "ε: error, not explained by the model",
-      "Least squares: smallest sum of squared residuals"
+      "y = Xβ + ε, written with columns and a matrix",
+      "y: measured time series of the voxel, dependent variable, n × 1",
+      "X: design matrix with a column of ones and the 5 EVs, n × 6",
+      "β: β₀ … β₅, the contribution of each EV, 6 × 1",
+      "ε: residual or noise that the EVs cannot explain, n × 1",
+      "β is found with least squares"
      ],
      "slides": [
       66,
       67,
+      71,
       74
      ],
-     "link": "#s9-glm"
+     "link": "#s9-matrix"
     }
    ]
   },
@@ -1512,32 +1579,22 @@
      "link": "#s10-multi"
     },
     {
-     "id": "s10-5",
-     "type": "mc",
-     "topic": "Bonferroni",
-     "q": "How does the Bonferroni correction work?",
-     "options": [
-      {
-       "t": "Divide α by the number of tests"
-      },
-      {
-       "t": "Multiply α by the number of tests",
-       "why": "This would make the test much weaker."
-      },
-      {
-       "t": "Test only the brightest voxels",
-       "why": "All voxels are still tested."
-      },
-      {
-       "t": "Repeat every test two times",
-       "why": "Nothing is repeated."
-      }
+     "id": "s10-7",
+     "type": "open",
+     "topic": "sensitivity, specificity and precision",
+     "asked": true,
+     "q": "A test checks 1,000 voxels. 100 of them are really active. The test finds 80 of these, but it also calls 90 inactive voxels active. Calculate sensitivity, specificity and precision. Say in words what each one means.",
+     "model": "TP = 80, FN = 20, FP = 90, TN = 900 − 90 = 810. Sensitivity (recall) = 80 / 100 = 0.80: the share of the really active voxels that the test finds. Specificity = 810 / 900 = 0.90: the share of the inactive voxels that the test correctly leaves out. Precision = 80 / 170 = 0.47: the share of the voxels called active that really are active.",
+     "points": [
+      "TP = 80, FN = 20, FP = 90, TN = 810",
+      "Sensitivity = TP / (TP + FN) = 0.80, with its meaning",
+      "Specificity = TN / (TN + FP) = 0.90, with its meaning",
+      "Precision = TP / (TP + FP) = 0.47, with its meaning"
      ],
-     "why": "With 100,000 voxels each voxel needs p &lt; 0.05 / 100,000.",
      "slides": [
-      85
+      79
      ],
-     "link": "#s10-multi"
+     "link": "#s10-sens"
     },
     {
      "id": "s10-6",
@@ -1741,33 +1798,36 @@
      "section": "s3"
     },
     {
-     "id": "exam-7",
+     "id": "exam-27",
      "type": "mc",
-     "topic": "order of the encoding steps",
-     "q": "Which gradient acts at the same time as the RF pulse?",
+     "topic": "gradients for a slice across the x axis",
+     "asked": true,
+     "q": "You want a slice at a right angle to the <b>x</b> axis. Which order of gradients fits?",
      "options": [
       {
-       "t": "The slice selection gradient"
+       "t": "G<sub>x</sub> with the RF pulse, briefly G<sub>y</sub>, then G<sub>z</sub>"
       },
       {
-       "t": "The phase encoding gradient",
-       "why": "It comes after the slice is excited."
+       "t": "G<sub>z</sub> with the RF pulse, briefly G<sub>x</sub>, then G<sub>y</sub>",
+       "why": "This selects a slice at a right angle to z."
       },
       {
-       "t": "The frequency encoding gradient",
-       "why": "It is on during the measurement."
+       "t": "Briefly G<sub>y</sub>, then G<sub>z</sub>, last G<sub>x</sub> with the RF pulse",
+       "why": "The slice must be selected first. Before that, there is no signal to encode."
       },
       {
-       "t": "None of the three gradients",
-       "why": "Without a gradient the whole volume would be excited."
+       "t": "G<sub>x</sub>, G<sub>y</sub> and G<sub>z</sub> together with the RF pulse",
+       "why": "Then nothing is left to encode the position inside the slice."
       }
      ],
-     "why": "The pulse can only choose a plane if the frequencies differ at this moment.",
+     "why": "The gradient at a right angle to the plane selects the slice, together with the RF pulse. Here this is G<sub>x</sub>. The other two then encode phase and frequency.",
      "slides": [
       21,
-      22
+      22,
+      24,
+      25
      ],
-     "link": "#s4-ss",
+     "link": "#s4-order",
      "section": "s4"
     },
     {
@@ -1829,32 +1889,33 @@
      "section": "s5"
     },
     {
-     "id": "exam-10",
+     "id": "exam-28",
      "type": "mc",
-     "topic": "3-D image",
-     "q": "How does the lecture describe the way to a 3-D image?",
+     "topic": "what a point of k-space contains",
+     "asked": true,
+     "q": "What does one single point of k-space tell you?",
      "options": [
       {
-       "t": "The 2-D slices of multiple scans are combined"
+       "t": "How strong one spatial frequency is in the whole slice"
       },
       {
-       "t": "One FID signal gives the complete 3-D image",
-       "why": "One FID alone contains no position."
+       "t": "How bright one voxel of the slice is in the image",
+       "why": "This is a point of the image. There is no 1-1 correspondence between the two."
       },
       {
-       "t": "The patient is turned around during the scan",
-       "why": "The patient lies still."
+       "t": "How fast the nuclei of one voxel relax after the pulse",
+       "why": "This is described by T1 and T2, not by a point of k-space."
       },
       {
-       "t": "A 2-D slice is stretched along the third axis",
-       "why": "Then the third axis would contain nothing new."
+       "t": "Which Larmor frequency one voxel has during the scan",
+       "why": "k-space holds spatial frequencies, not the Larmor frequency of a voxel."
       }
      ],
-     "why": "Slice after slice is measured and put together.",
+     "why": "Each point stands for one stripe pattern, one spatial frequency. It contributes to the whole image.",
      "slides": [
-      30
+      29
      ],
-     "link": "#s5-3d",
+     "link": "#s5-k",
      "section": "s5"
     },
     {
@@ -2061,32 +2122,34 @@
      "section": "s9"
     },
     {
-     "id": "exam-18",
+     "id": "exam-29",
      "type": "mc",
-     "topic": "role of the error term",
-     "q": "Why does the GLM need the error ε?",
+     "topic": "size of the design matrix",
+     "asked": true,
+     "q": "A voxel is measured at 200 time points. The GLM has 5 explanatory variables and a constant. What is the size of the design matrix X?",
      "options": [
       {
-       "t": "Our EVs never explain the voxel completely"
+       "t": "200 rows and 6 columns"
       },
       {
-       "t": "The β coefficients are always equal to zero",
-       "why": "Then no voxel would ever be active."
+       "t": "6 rows and 200 columns",
+       "why": "Rows and columns are exchanged. Each row is one time point."
       },
       {
-       "t": "The stimulus is written with ones and zeros",
-       "why": "This is only the first step to an EV."
+       "t": "200 rows and 5 columns",
+       "why": "The column of ones for the constant β₀ is missing."
       },
       {
-       "t": "The scanner measures only one voxel at once",
-       "why": "It measures all voxels of the volume."
+       "t": "200 rows and 200 columns",
+       "why": "The columns are the variables, not the time points."
       }
      ],
-     "why": "Other processes and noise also affect the voxel.",
+     "why": "One row for each time point. One column of ones for the constant and one column for each of the 5 EVs.",
      "slides": [
-      66
+      67,
+      71
      ],
-     "link": "#s9-glm",
+     "link": "#s9-matrix",
      "section": "s9"
     },
     {
@@ -2120,32 +2183,33 @@
      "section": "s10"
     },
     {
-     "id": "exam-20",
+     "id": "exam-30",
      "type": "mc",
-     "topic": "one-tailed test",
-     "q": "Which null hypothesis belongs to a one-tailed test for activation?",
+     "topic": "sensitivity described in words",
+     "asked": true,
+     "q": "A test calls 80 voxels active. 60 of them really are. It misses 40 active voxels. Which share of the really active voxels did it find?",
      "options": [
       {
-       "t": "H₀: β<sub>k</sub> ≤ 0"
+       "t": "60%"
       },
       {
-       "t": "H₀: β<sub>k</sub> = 0",
-       "why": "This belongs to the two-tailed test."
+       "t": "75%",
+       "why": "60 / 80 is the precision: the share of the voxels called active that really are."
       },
       {
-       "t": "H₀: β<sub>k</sub> ≠ 0",
-       "why": "This is an alternative hypothesis."
+       "t": "50%",
+       "why": "60 / (80 + 40) mixes the two. Divide by the really active voxels only: 60 + 40."
       },
       {
-       "t": "H₀: β<sub>k</sub> &gt; 0",
-       "why": "This is what we want to show, so it is the alternative."
+       "t": "40%",
+       "why": "This is the share of the active voxels that the test missed."
       }
      ],
-     "why": "Only positive effects count against this null hypothesis.",
+     "why": "The question describes the sensitivity (recall). TP = 60, FN = 40. 60 / (60 + 40) = 60%.",
      "slides": [
-      83
+      79
      ],
-     "link": "#s10-tail",
+     "link": "#s10-sens",
      "section": "s10"
     },
     {

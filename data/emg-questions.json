@@ -980,6 +980,33 @@
       32
      ],
      "link": "#s7-amp"
+    },
+    {
+     "id": "s7-6",
+     "type": "mc",
+     "topic": "resolution of an A/D converter",
+     "asked": true,
+     "q": "An EMG system uses a 10-bit A/D converter with a range of ±5 V. What is its resolution?",
+     "options": [
+      {
+       "t": "About 9.8 mV"
+      },
+      {
+       "t": "About 4.9 mV",
+       "why": "This uses 5 V as the range. From −5 V to +5 V is 10 V."
+      },
+      {
+       "t": "About 2.4 mV",
+       "why": "This is the step of a 12-bit converter. 10 bits give fewer and larger steps."
+      },
+      {
+       "t": "1 V",
+       "why": "This divides 10 V by the number of bits. The number of levels is 2 to the power of the bits."
+      }
+     ],
+     "why": "The full range is 10 V. 10 bits give 2<sup>10</sup> = 1,024 levels and 1,023 steps. 10 V / 1,023 = 9.8 mV.",
+     "slides": [],
+     "link": "#s7-adc"
     }
    ]
   },
@@ -1013,7 +1040,8 @@
      "slides": [
       35
      ],
-     "link": "#s8-try"
+     "link": "#s8-try",
+     "asked": true
     },
     {
      "id": "s8-2",
@@ -1111,6 +1139,37 @@
       "A third source with a suitable fix",
       "A fourth source with a suitable fix"
      ],
+     "slides": [
+      35,
+      37
+     ],
+     "link": "#s8-table",
+     "asked": true
+    },
+    {
+     "id": "s8-6",
+     "type": "mc",
+     "topic": "what is noise and what is signal",
+     "asked": true,
+     "q": "Which list contains only sources of <b>noise</b> in an EMG recording?",
+     "options": [
+      {
+       "t": "Power line, skin contact, heartbeat, nearby muscles"
+      },
+      {
+       "t": "Power line, recruitment, heartbeat, nearby muscles",
+       "why": "Recruitment means that more motor units join. This is part of the signal you want."
+      },
+      {
+       "t": "Moving cables, skin contact, firing rate, heartbeat",
+       "why": "The firing rate of the motor units is part of the signal you want."
+      },
+      {
+       "t": "Moving cables, power line, muscle fatigue, skin contact",
+       "why": "Fatigue changes the EMG of the muscle itself. It is information, not noise."
+      }
+     ],
+     "why": "All four add voltages that do not come from the muscle you study.",
      "slides": [
       35,
       37
@@ -1747,34 +1806,32 @@
      "link": "#s6-types"
     },
     {
-     "id": "exam-13",
+     "id": "exam-27",
      "type": "mc",
-     "topic": "bandwidth",
-     "section": "s7",
-     "q": "A filter lets through 20 to 450 Hz. What is its bandwidth?",
+     "topic": "resolution of an A/D converter",
+     "asked": true,
+     "q": "An electrophysiological signal in the range ±5 V is digitized with 12 bits. What is the resolution of the quantization?",
      "options": [
       {
-       "t": "430 Hz"
+       "t": "2.44 mV"
       },
       {
-       "t": "470 Hz",
-       "why": "You added the two frequencies. Subtract them."
+       "t": "1.22 mV",
+       "why": "This uses 5 V as the range. From −5 V to +5 V is 10 V."
       },
       {
-       "t": "450 Hz",
-       "why": "This is only the upper cut-off frequency."
+       "t": "4.88 mV",
+       "why": "This is the step with 11 bits. 12 bits give 4,096 levels."
       },
       {
-       "t": "20 Hz",
-       "why": "This is only the lower cut-off frequency."
+       "t": "0.83 V",
+       "why": "This divides 10 V by 12. The number of levels is 2 to the power of 12."
       }
      ],
-     "why": "Bandwidth = upper minus lower cut-off frequency = 450 − 20.",
-     "slides": [
-      30,
-      31
-     ],
-     "link": "#s7-band"
+     "why": "10 V / (2<sup>12</sup> − 1) = 10 V / 4,095 = 2.44 mV per LSB.",
+     "slides": [],
+     "link": "#s7-adc",
+     "section": "s7"
     },
     {
      "id": "exam-14",
@@ -1833,7 +1890,8 @@
       35,
       37
      ],
-     "link": "#s8-table"
+     "link": "#s8-table",
+     "asked": true
     },
     {
      "id": "exam-16",
