@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The brain in 3D</title>
+<meta name="claude:search" content="Interactive 3D animation of the human brain. A guided tour with captions takes the brain apart into cerebrum, cerebellum and brainstem, then lights up each lobe, the motor cortex and the sensory cortex. Drag to turn it, tap a part to jump to it. Anatomy explainer, brain lobes model.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap">
+<style>
+/* Same look as the Biosignals site: the interface is neutral, colour belongs to the parts. */
+:root{color-scheme:light;--bg:#fff;--panel:#f1f4f6;--panel-2:#e3e8ec;--line:#c3ccd3;--control:#6f7d88;--ink:#12202b;--ink-2:#44545f;
+ --frontal:#2f74c9;--motor:#d9432f;--sensory:#c58a00;--parietal:#2b8a4b;--temporal:#7b4fc4;--occipital:#c2418a;--cerebellum:#0f8a86;--midbrain:#b8552a;--pons:#d9822b;--medulla:#8f5a2e;--plain:#cfc6c1}
+:root[data-mode=dark]{color-scheme:dark;--bg:#13191e;--panel:#1d262d;--panel-2:#2a353e;--line:#40505c;--control:#8d9ca8;--ink:#eef3f6;--ink-2:#b4c1ca;
+ --frontal:#5b9df0;--motor:#ff7361;--sensory:#e8b43a;--parietal:#55bd78;--temporal:#a985f0;--occipital:#ee7ab8;--cerebellum:#3cc4be;--midbrain:#e08458;--pons:#f5a856;--medulla:#c08a5c;--plain:#8d8b8c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible Next","Segoe UI",system-ui,sans-serif}
+main{max-width:920px;margin:auto}
+h1{font-size:1.25rem;line-height:1.3;margin:0;padding:14px 16px 0}
+#stage{position:relative;height:clamp(300px,58vw,500px);touch-action:pan-y;cursor:grab;overflow:hidden;user-select:none;-webkit-user-select:none}
+#stage:active{cursor:grabbing}
+#gl,#lines{position:absolute;inset:0;width:100%;height:100%}#lines{pointer-events:none}
+.lab{position:absolute;left:0;top:0;pointer-events:none;font-weight:700;white-space:nowrap;padding:1px 8px;border-radius:6px;background:var(--bg);will-change:transform}
+.lab.dir{font-weight:400;font-size:15px;color:var(--ink-2);background:none;padding:0}
+#cap{background:var(--panel);padding:12px 16px;min-height:6.6rem}
+#cap b{display:block}#cap p{margin:0;max-width:66ch}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px 4px}
+#seek{flex:1;min-height:44px;margin:0;accent-color:var(--ink)}
+#parts{display:flex;flex-wrap:wrap;gap:8px;padding:6px 16px 12px}
+button{font:inherit;font-size:16px;line-height:1.2;min-height:44px;padding:6px 13px;border:1.5px solid var(--control);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--panel-2)}button[aria-pressed=true],#play{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#play{min-width:88px;font-weight:700}
+#parts i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+:focus-visible{outline:3px solid var(--frontal);outline-offset:2px}
+small{display:block;font-size:14px;line-height:1.45;color:var(--ink-2);padding:0 16px 14px}
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink-2);text-align:center;padding:20px}
+</style></head><body><main>
+<h1>The brain in 3D: three parts, four lobes</h1>
+<div id="stage"><canvas id="gl" role="img" aria-label="3D model of the human brain. The caption below describes each step."></canvas><svg id="lines" aria-hidden="true"></svg><div id="msg">Loading the brain…</div></div>
+<div id="cap" aria-live="polite"><b></b><p></p></div>
+<div class="bar"><button id="prev" aria-label="Previous step">←</button><button id="play">Play</button><button id="next" aria-label="Next step">→</button><input id="seek" type="range" min="0" max="1" step="0.001" value="0" aria-label="Position in the animation"></div>
+<div id="parts"></div>
+<small>Drag to turn, tap a part to jump to it. Surfaces come from averaged MRI scans of real people. The lobe borders are simplified. Plain areas are not one of the parts on the slides, such as the insula and the cingulate cortex. Data: FreeSurfer fsaverage5, Desikan–Killiany atlas, ICBM 152 template, Diedrichsen cerebellar atlas.</small>
+</main>
+<script>
+{
+/* ---------- content: edit the text here ----------
+   yaw 0 = left side, 90 = from the front, 180 = right side, 270 = from behind; pitch = from above.
+   apart: cerebrum / cerebellum / brainstem pulled apart. split: hemispheres pulled apart.
+   on: parts in colour. lab: [text, x, y, z, mesh] in mm (x right, y front, z up). */
+const LOBES=["frontal","motor","sensory","parietal","temporal","occipital"],STEM=["midbrain","pons","medulla"];
+const L={frontal:["Frontal lobe",-44,30,18,0],parietal:["Parietal lobe",-42,-60,50,0],temporal:["Temporal lobe",-62,-18,-18,0],occipital:["Occipital lobe",-38,-84,2,0],
+ motor:["Motor cortex",-44,-6,54,0],sensory:["Sensory cortex",-46,-28,56,0],cerebellum:["Cerebellum",-42,-70,-42,2],stem:["Brainstem",-15,-26,-38,3],
+ midbrain:["Midbrain",-14,-20,-12,3],pons:["Pons",-15,-22,-34,3],medulla:["Medulla oblongata",-8,-40,-60,3]};
+const STEPS=[
+ {t:"The brain",c:"The main organ of the central nervous system. The other part of that system is the spinal cord. The brain weighs about 1.4 kg, about 2% of the body.",yaw:28,pitch:12,on:[],lab:[]},
+ {t:"Three basic parts",c:"The cerebrum is the largest part. The cerebellum sits below it at the back. The brainstem connects the brain to the spinal cord.",yaw:8,pitch:4,apart:1,on:["cerebrum","cerebellum",...STEM],lab:[["Cerebrum",-52,8,40,0],L.cerebellum,L.stem]},
+ {t:"Two hemispheres",c:"The cerebrum has a left and a right half. A thick bundle of nerve fibers connects them (not shown here).",yaw:90,pitch:38,split:1,on:["cerebrum"],lab:[["Right hemisphere",40,40,45,1],["Left hemisphere",-40,40,45,0]]},
+ {t:"The cortex and its four lobes",c:"The cortex is the thin, folded outer layer of the cerebrum. Each hemisphere has four lobes: frontal, parietal, temporal and occipital.",yaw:-3,pitch:8,on:LOBES,merge:1,lab:[L.frontal,L.parietal,L.temporal,L.occipital]},
+ {id:"frontal",t:"Frontal lobe",c:"At the front. Thinking, planning, problem solving, emotions, behavior and personality. The motor cortex at its back edge belongs to it too.",yaw:35,pitch:12,on:["frontal","motor"],merge:1,lab:[L.frontal]},
+ {id:"motor",t:"Motor cortex",c:"The strip at the back edge of the frontal lobe. It controls movement.",yaw:-4,pitch:34,on:["motor"],lab:[L.motor]},
+ {id:"sensory",t:"Sensory cortex",c:"The strip right behind the motor cortex, at the front edge of the parietal lobe. It receives sensations. A deep groove separates the two strips.",yaw:-10,pitch:34,on:["motor","sensory"],lab:[L.motor,L.sensory]},
+ {id:"parietal",t:"Parietal lobe",c:"At the top, behind the frontal lobe. Perception, making sense of the world, arithmetic and spelling. The sensory cortex belongs to it too.",yaw:-28,pitch:30,on:["parietal","sensory"],merge:1,lab:[L.parietal]},
+ {id:"temporal",t:"Temporal lobe",c:"At the side, behind the temple and near the ear. Memory, understanding and language.",yaw:8,pitch:-6,on:["temporal"],lab:[L.temporal]},
+ {id:"occipital",t:"Occipital lobe",c:"At the back of the head. Vision.",yaw:-52,pitch:8,on:["occipital"],lab:[L.occipital]},
+ {id:"cerebellum",t:"Cerebellum",c:"Fine movements, posture and balance. It uses information from the senses, the spinal cord and other brain areas to control movement precisely.",yaw:-42,pitch:-4,apart:.8,on:["cerebellum"],lab:[L.cerebellum]},
+ {id:"stem",t:"Brainstem",c:"Everything automatic: heartbeat, breathing, bladder. It consists of the midbrain, the pons and the medulla oblongata. Pons is Latin for bridge.",yaw:22,pitch:-2,apart:1,zoom:1.45,cy:-45,on:STEM,lab:[L.midbrain,L.pons,L.medulla]},
+ {t:"Everything together",c:"Three parts: cerebrum, cerebellum, brainstem. Four lobes: frontal, parietal, temporal, occipital. Now turn the brain and tap a part to test yourself.",yaw:0,pitch:8,on:[...LOBES,"cerebellum",...STEM],lab:[]},
+];
+const STEP=8.5,MOVE=1.7,END=STEPS.length*STEP;           // seconds per step, seconds to move into it
+const REG=["frontal","parietal","temporal","occipital","motor","sensory","plain","cerebellum","midbrain","pons","medulla"];
+const FAMILY={motor:"frontal",sensory:"parietal"};
+
+const $=i=>document.getElementById(i),root=document.documentElement,stage=$("stage"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
+
+/* ---------- light or dark: follows the page around it, then the viewer ---------- */
+let host=null;try{if(parent!==window)host=parent.document.documentElement}catch{}
+const sysDark=matchMedia("(prefers-color-scheme:dark)");let COL={};
+function theme(){
+  const m=host?.dataset.mode||root.dataset.theme||(sysDark.matches?"dark":"light");
+  if(root.dataset.mode!==m)root.dataset.mode=m;
+  const s=getComputedStyle(root);for(const k of [...REG,"bg","ink"]){const h=s.getPropertyValue("--"+k).trim(),f=h.length<5?[...h.slice(1)].map(x=>x+x).join(""):h.slice(1);COL[k]=[0,2,4].map(i=>parseInt(f.slice(i,i+2),16)/255)}
+  dirty=true}
+let dirty=true;theme();sysDark.addEventListener("change",theme);
+const themeWatch=new MutationObserver(theme);themeWatch.observe(root,{attributes:true,attributeFilter:["data-theme"]});if(host)themeWatch.observe(host,{attributes:true,attributeFilter:["data-mode"]});
+
+/* ---------- WebGL ---------- */
+const cv=$("gl"),gl=cv.getContext("webgl2",{antialias:true,alpha:true});
+const VS=`#version 300 es
+in vec3 p;in vec3 n;in float r;in float s;uniform mat4 vp;uniform vec3 off;uniform vec3 col[11];uniform float pick;out vec3 c,N,P;out float S;flat out float R;
+void main(){vec3 q=p+off;c=col[int(r+.5)];N=n;P=q;S=s;R=r;gl_Position=vp*vec4(q,1.);}`;
+const FS=`#version 300 es
+precision highp float;in vec3 c,N,P;in float S;flat in float R;uniform vec3 eye;uniform float pick;out vec4 o;
+void main(){if(pick>.5){o=vec4((R+1.)/255.,0.,0.,1.);return;}
+vec3 n=normalize(N),v=normalize(eye-P),up=vec3(0,0,1),side=normalize(cross(up,v)),l=normalize(v+up*.75-side*.45);
+float d=max(dot(n,l),0.),f=max(dot(n,v),0.),sky=.5+.5*n.z;
+vec3 k=c*(.34+.2*sky+.62*d);k*=mix(1.06,.5,smoothstep(.25,.95,S));k*=mix(.72,1.,smoothstep(0.,.45,f));
+k+=.16*pow(max(dot(n,normalize(l+v)),0.),28.)*(1.-S);o=vec4(k,1.);}`;
+let prog,U={},mesh=[],V;
+const b64=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)};
+function setup(D){
+  prog=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(prog,h)}
+  gl.linkProgram(prog);gl.useProgram(prog);for(const u of["vp","off","col","eye","pick"])U[u]=gl.getUniformLocation(prog,u);
+  mesh=["left","right","cerebellum","stem"].map(k=>{
+    const m=D[k],q=b64(m.v,Int16Array),f=b64(m.f,Uint16Array),v=Float32Array.from(q,x=>x/200),n=new Float32Array(v.length);
+    for(let i=0;i<f.length;i+=3){const[a,b,c]=[f[i]*3,f[i+1]*3,f[i+2]*3],e=[0,1,2].map(j=>v[b+j]-v[a+j]),g=[0,1,2].map(j=>v[c+j]-v[a+j]),x=[e[1]*g[2]-e[2]*g[1],e[2]*g[0]-e[0]*g[2],e[0]*g[1]-e[1]*g[0]];for(const w of[a,b,c])for(let j=0;j<3;j++)n[w+j]+=x[j]}
+    for(let i=0;i<n.length;i+=3){const h=Math.hypot(n[i],n[i+1],n[i+2])||1;n[i]/=h;n[i+1]/=h;n[i+2]/=h}
+    const r=Float32Array.from(b64(m.r,Uint8Array)),s=m.s?Float32Array.from(b64(m.s,Uint8Array),x=>x/255*(k==="cerebellum"?.5:1)):new Float32Array(m.n),vao=gl.createVertexArray();gl.bindVertexArray(vao);
+    for(const[name,arr,z]of[["p",v,3],["n",n,3],["r",r,1],["s",s,1]]){const at=gl.getAttribLocation(prog,name);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW);gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,z,gl.FLOAT,false,0,0)}
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,f,gl.STATIC_DRAW);return{vao,count:f.length,v,n}});
+  gl.enable(gl.DEPTH_TEST)}
+
+/* ---------- where everything is at time t ---------- */
+let t=0,playing=false,step=-1,spin=0,tilt=0;
+const colours=s=>{const on=new Set(s.on);return REG.map(k=>{
+  if(!s.on.length)return COL.plain;
+  if(on.has("cerebrum")&&REG.indexOf(k)<7)return COL.frontal;
+  if(!on.has(k))return COL.plain;
+  return COL[s.merge&&FAMILY[k]||k]})};
+const pose=s=>[s.yaw,s.pitch,s.apart||0,s.split||0,s.zoom||1,s.cy||0];
+function at(time){
+  const i=clamp(Math.floor(time/STEP),0,STEPS.length-1),u=time-i*STEP,k=i?ease(clamp(u/MOVE,0,1)):1,a=STEPS[Math.max(0,i-1)],b=STEPS[i],A=pose(a),B=pose(b),ca=colours(a),cb=colours(b);
+  const sway=calm?0:9*(u/STEP-.5)*(i?1:3),prev=calm?0:9*.5*(i>1?1:3);
+  const q=B.map((x,j)=>mix(A[j]+(j?0:prev),x+(j?0:sway),k));
+  return{i,k,yaw:q[0],pitch:q[1],apart:q[2],split:q[3],zoom:q[4],cy:q[5],col:cb.map((c,j)=>c.map((x,m)=>mix(ca[j][m],x,k)))}}
+const offsets=s=>[[-30*s.split,0,26*s.apart],[30*s.split,0,26*s.apart],[0,-16*s.apart,-14*s.apart],[0,6*s.apart,-16*s.apart]];
+
+function camera(s){
+  const W=stage.clientWidth,H=stage.clientHeight,ya=(s.yaw+spin)*Math.PI/180,pi=clamp(s.pitch+tilt,-85,85)*Math.PI/180;
+  const w=[-Math.cos(ya)*Math.cos(pi),Math.sin(ya)*Math.cos(pi),Math.sin(pi)],R=[-Math.sin(ya),-Math.cos(ya),0],Up=[0,0,0];
+  Up[0]=w[1]*R[2]-w[2]*R[1];Up[1]=w[2]*R[0]-w[0]*R[2];Up[2]=w[0]*R[1]-w[1]*R[0];
+  const C=[0,-18-(s.cy?10*(s.zoom-1)/.45:0),8+s.cy],F=3.4,narrow=clamp(W/H/1.45,.55,1),dist=(97+30*s.apart+26*s.split)*F/narrow/s.zoom,eye=C.map((x,j)=>x+w[j]*dist);
+  const near=dist*.4,far=dist*1.8,a=F*H/W,z=(far+near)/(near-far),z2=2*far*near/(near-far),dot=(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2];
+  const e=[-dot(R,eye),-dot(Up,eye),-dot(w,eye)];
+  const m=new Float32Array([R[0]*a,Up[0]*F,w[0]*z,-w[0],R[1]*a,Up[1]*F,w[1]*z,-w[1],R[2]*a,Up[2]*F,w[2]*z,-w[2],e[0]*a,e[1]*F,e[2]*z+z2,-e[2]]);
+  return{m,eye,W,H,to:p=>{const c=[0,1,3].map(r=>m[r]*p[0]+m[4+r]*p[1]+m[8+r]*p[2]+m[12+r]);return[(c[0]/c[2]*.5+.5)*W,(.5-c[1]/c[2]*.5)*H]}}}
+
+function paint(s,cam,pick){
+  gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniformMatrix4fv(U.vp,false,cam.m);gl.uniform3fv(U.eye,cam.eye);gl.uniform3fv(U.col,s.col.flat());gl.uniform1f(U.pick,pick?1:0);
+  const o=offsets(s);mesh.forEach((m,i)=>{gl.uniform3fv(U.off,o[i]);gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.count,gl.UNSIGNED_SHORT,0)})}
+
+/* ---------- labels ---------- */
+let labs=[];
+const dirs=[["front",0,84,4],["back",0,-122,4]].map(([x,...p])=>{const e=document.createElement("div");e.className="lab dir";e.textContent=x;stage.append(e);return{e,p}});
+function makeLabels(i){
+  labs.forEach(l=>l.e.remove());$("lines").replaceChildren();
+  labs=STEPS[i].lab.map(([x,a,b,c,m])=>{const e=document.createElement("div");e.className="lab";e.textContent=x;stage.append(e);
+    const M=mesh[m];let best=1e9,j=0;for(let q=0;q<M.v.length;q+=3){const d=(M.v[q]-a)**2+(M.v[q+1]-b)**2+(M.v[q+2]-c)**2;if(d<best){best=d;j=q}}
+    const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.innerHTML='<line stroke="var(--ink)" stroke-width="1.6"/><circle r="4" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.5"/>';$("lines").append(g);
+    return{e,g,m,p:[...M.v.slice(j,j+3)],w:e.offsetWidth,h:e.offsetHeight}})}
+function placeLabels(s,cam){
+  const o=offsets(s),mid=cam.to([0,-18,12+s.cy]);
+  const L2=labs.map(l=>{const p=l.p.map((x,j)=>x+o[l.m][j]),[x,y]=cam.to(p),c=l.p.map((v,j)=>v-[[-20,-18,14],[20,-18,14],[0,-62,-34],[0,-27,-34]][l.m][j]),v=cam.eye.map((e,j)=>e-p[j]),n=(c[0]*v[0]+c[1]*v[1]+c[2]*v[2])/Math.hypot(...c)/Math.hypot(...v);
+    let dx=x-mid[0],dy=y-mid[1];const h=Math.hypot(dx,dy)||1,size=Math.abs(cam.to([0,-18,87+s.cy])[1]-mid[1]),far=Math.max(cam.W<500?42:72,size*1.22-h),row=l.m===3&&s.zoom>1.05;dx/=h;dy/=h;if(row){dx=-1;dy=0}
+    return{l,x,y,a:(row?1:clamp((n+.3)*6,0,1))*clamp((s.k-.55)*2.4,0,1),X:clamp(row?mid[0]-size*1.25:x+dx*far*1.12,l.w/2+6,cam.W-l.w/2-6),Y:clamp(y+dy*far*.85,l.h/2+4,cam.H-l.h/2-4)}});
+  L2.sort((a,b)=>a.Y-b.Y);for(let i=1;i<L2.length;i++)for(let j=0;j<i;j++){const a=L2[j],b=L2[i];if(Math.abs(a.X-b.X)<(a.l.w+b.l.w)/2+6&&b.Y-a.Y<b.l.h+4)b.Y=a.Y+b.l.h+4}
+  for(const{l,x,y,a,X,Y}of L2){l.e.style.opacity=a;l.e.style.transform=`translate(${X-l.w/2}px,${Y-l.h/2}px)`;l.g.style.opacity=a;const[li,c]=l.g.children;for(const[k,v]of[["x1",x],["y1",y],["x2",X],["y2",Y]])li.setAttribute(k,v);c.setAttribute("cx",x);c.setAttribute("cy",y)}
+  const side=Math.abs(cam.to([0,80,4])[0]-cam.to([0,-118,4])[0]);
+  for(const d of dirs){const[x,y]=cam.to(d.p);d.e.style.opacity=s.apart>.05||side<cam.W*.3?0:1;d.e.style.transform=`translate(${clamp(x-18,6,cam.W-46)}px,${cam.H-28}px)`}}
+
+/* ---------- drawing and controls ---------- */
+function draw(){
+  const s=at(t),d=Math.min(2,devicePixelRatio||1),w=Math.round(stage.clientWidth*d),h=Math.round(stage.clientHeight*d);
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  if(s.i!==step){step=s.i;const b=STEPS[step];$("cap").children[0].textContent=b.t;$("cap").children[1].textContent=b.c;makeLabels(step);
+    for(const x of $("parts").children)x.setAttribute("aria-pressed",x.dataset.k===b.id)}
+  const cam=camera(s);paint(s,cam);placeLabels(s,cam);$("seek").value=t/END;$("seek").setAttribute("aria-valuetext",`Step ${step+1} of ${STEPS.length}: ${STEPS[step].t}`);return[s,cam]}
+let last=0,drag=null;
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(playing&&!drag){t+=dt;if(t>=END-.01){t=END-.01;setPlay(false)}
+    if((t%STEP)<MOVE){const q=Math.exp(-dt*3.5);spin*=q;tilt*=q}dirty=true}
+  if(glide){const g=Math.min(glide.b,t+dt);t=g;const q=Math.exp(-dt*3.5);spin*=q;tilt*=q;if(t>=glide.b)glide=null;dirty=true}
+  if(dirty){dirty=false;draw()}
+  requestAnimationFrame(frame)}
+let glide=null;
+const setPlay=p=>{playing=p;glide=null;$("play").textContent=p?"Pause":t>=END-.1?"Replay":"Play"};
+function go(i){i=clamp(i,0,STEPS.length-1);t=i*STEP+(calm?MOVE:0);spin=((spin+180)%360+360)%360-180;if(calm)spin=tilt=0;if(!playing){glide=calm?null:{b:i*STEP+STEP/2};$("play").textContent="Play"}dirty=true}
+$("play").onclick=()=>{if(t>=END-.1)t=0;setPlay(!playing);dirty=true};
+$("prev").onclick=()=>go(step-1);$("next").onclick=()=>go(step+1);
+$("seek").oninput=e=>{setPlay(false);t=Math.min(END-.01,e.target.value*END);dirty=true};
+const CHIP=[["frontal","Frontal"],["parietal","Parietal"],["temporal","Temporal"],["occipital","Occipital"],["motor","Motor cortex"],["sensory","Sensory cortex"],["cerebellum","Cerebellum"],["stem","Brainstem","pons"]];
+$("parts").innerHTML=CHIP.map(([k,n,c])=>`<button data-k="${k}" aria-pressed="false"><i style="background:var(--${c||k})"></i>${n}</button>`).join("");
+const goPart=k=>go(STEPS.findIndex(s=>s.id===k));
+$("parts").onclick=e=>{const b=e.target.closest("button");if(b)goPart(b.dataset.k)};
+stage.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,moved:0};stage.setPointerCapture(e.pointerId)};
+stage.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;if(drag.moved>4){if(playing)setPlay(false);glide=null;spin+=dx*.45;tilt=clamp(tilt+dy*.35,-90,90);dirty=true}};
+stage.onpointerup=e=>{if(drag&&drag.moved<=4&&mesh.length){const b=stage.getBoundingClientRect(),s=at(t),cam=camera(s),px=new Uint8Array(4);paint(s,cam,true);
+    gl.readPixels((e.clientX-b.left)/b.width*cv.width,(1-(e.clientY-b.top)/b.height)*cv.height,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);const k=REG[px[0]-1];dirty=true;if(k&&k!=="plain")goPart(STEM.includes(k)?"stem":k)}drag=null};
+stage.onpointercancel=()=>drag=null;
+const sizeWatch=new ResizeObserver(()=>{dirty=true;step=-1});
+
+(async()=>{try{
+  if(!gl)throw Error("This browser has no WebGL 2, which the 3D view needs.");
+  const D=await(await fetch("brain3d.json")).json();setup(D);$("msg").remove();sizeWatch.observe(stage);
+  document.fonts?.ready.then(()=>{step=-1;dirty=true});requestAnimationFrame(n=>{last=n;frame(n)});
+  const seen=new IntersectionObserver(e=>{if(e[0].isIntersecting){seen.disconnect();if(!calm&&t===0)setPlay(true)}},{threshold:.5});seen.observe(stage);
+}catch(e){$("msg").textContent="The 3D view could not start. "+(e.message||"");console.error(e);$("cap").children[0].textContent=STEPS[3].t;$("cap").children[1].textContent=STEPS[3].c}})();
+/* inside an iframe on the same site: take exactly the height the content needs */
+if(host&&window.frameElement){const fit=new ResizeObserver(()=>frameElement.style.height=document.querySelector("main").offsetHeight+2+"px");fit.observe(document.querySelector("main"))}
+window.brain3d={seek:x=>{setPlay(false);spin=tilt=0;t=x;dirty=true},STEP};
+}
+</script></body></html>
