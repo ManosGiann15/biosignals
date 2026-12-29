@@ -1,0 +1,2209 @@
+{
+ "signal": "connectivity",
+ "name": "Connectivity",
+ "passMark": 0.85,
+ "tests": [
+  {
+   "id": "s1",
+   "title": "Types of connectivity",
+   "questions": [
+    {
+     "id": "s1-1",
+     "type": "mc",
+     "topic": "structural connectivity",
+     "q": "What does structural connectivity study?",
+     "options": [
+      {
+       "t": "Physical connections among brain areas"
+      },
+      {
+       "t": "Correlations between the activity of brain areas",
+       "why": "That is functional connectivity."
+      },
+      {
+       "t": "The strength of the scalp potentials",
+       "why": "That is what the EEG records, not a connection."
+      },
+      {
+       "t": "The oxygen level of the blood in one area",
+       "why": "That is the BOLD signal of fMRI."
+      }
+     ],
+     "why": "It looks for the pathways, the white matter fiber tracts.",
+     "slides": [
+      4,
+      5
+     ],
+     "link": "#s1-two"
+    },
+    {
+     "id": "s1-2",
+     "type": "mc",
+     "topic": "condition for functional connectivity",
+     "q": "Two areas have no fibers between them. Can they be functionally connected?",
+     "options": [
+      {
+       "t": "Yes, a physical connection is not a prerequisite"
+      },
+      {
+       "t": "No, fibers between them are always required",
+       "why": "The slide says that a physical connection is not required."
+      },
+      {
+       "t": "Yes, but only if they lie next to each other",
+       "why": "The distance is not a condition."
+      },
+      {
+       "t": "No, because DTI would not show their activity",
+       "why": "DTI shows the fibers, not the activity."
+      }
+     ],
+     "why": "They can work together, for example through a third area.",
+     "slides": [
+      4,
+      8
+     ],
+     "link": "#s1-two"
+    },
+    {
+     "id": "s1-3",
+     "type": "mc",
+     "topic": "directional connectivity",
+     "q": "What does a directional connection tell you?",
+     "options": [
+      {
+       "t": "The activity of one area predicts that of another"
+      },
+      {
+       "t": "Two areas are active at the same time, no more",
+       "why": "That is non-directional: coupling."
+      },
+      {
+       "t": "The fibers between two areas are very thick",
+       "why": "That is about structure, not about direction of influence."
+      },
+      {
+       "t": "The connection either exists or does not exist",
+       "why": "That describes a binary network."
+      }
+     ],
+     "why": "Directional = who guides whom.",
+     "slides": [
+      6
+     ],
+     "link": "#s1-dir"
+    },
+    {
+     "id": "s1-4",
+     "type": "mc",
+     "topic": "resolution of the techniques",
+     "q": "Which techniques have the better temporal resolution?",
+     "options": [
+      {
+       "t": "EEG and MEG, below 1 ms"
+      },
+      {
+       "t": "fMRI and PET, below 1 ms",
+       "why": "fMRI needs about 1 s, PET about half a minute."
+      },
+      {
+       "t": "PET only, about 0.5 min",
+       "why": "Half a minute is the slowest of all."
+      },
+      {
+       "t": "fMRI only, about 1 to 10 mm",
+       "why": "Millimeters describe the spatial resolution."
+      }
+     ],
+     "why": "EEG and MEG show when. fMRI and PET show better where.",
+     "slides": [
+      6
+     ],
+     "link": "#s1-dir"
+    },
+    {
+     "id": "s1-5",
+     "type": "open",
+     "topic": "structural and functional connectivity",
+     "q": "Compare structural and functional connectivity. Give a technique for each one.",
+     "model": "Structural connectivity studies the physical connections among brain areas: the white matter fiber tracts, the pathway for the transmission of neural signals. The technique is DTI, which is based on the diffusion of water molecules. Functional connectivity studies the functional correlations among brain areas, their coordinated activity. A physical connection is not a prerequisite. Techniques: fMRI, PET, EEG, MEG. The structure sets restrictions for the functional connections.",
+     "points": [
+      "Structural: physical connections, fiber tracts",
+      "DTI, diffusion of water molecules",
+      "Functional: correlated or coordinated activity",
+      "Physical connection is not a prerequisite",
+      "Technique: fMRI, PET, EEG or MEG"
+     ],
+     "slides": [
+      4,
+      5,
+      6,
+      8
+     ],
+     "link": "#s1-two"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Workflow and nodes",
+   "questions": [
+    {
+     "id": "s2-1",
+     "type": "mc",
+     "topic": "result of a connectivity measure",
+     "q": "What does a connectivity measure produce from M signals?",
+     "options": [
+      {
+       "t": "The coefficients g<sub>ij</sub> between the signals"
+      },
+      {
+       "t": "The position of the sources inside the brain",
+       "why": "That is the result of source localization."
+      },
+      {
+       "t": "The number of nodes the network should have",
+       "why": "The nodes are defined before."
+      },
+      {
+       "t": "The statistical difference between two groups",
+       "why": "That is the last step of the study."
+      }
+     ],
+     "why": "One coefficient for each pair of signals.",
+     "slides": [
+      9
+     ],
+     "link": "#s2-flow"
+    },
+    {
+     "id": "s2-2",
+     "type": "mc",
+     "topic": "inverse problem",
+     "q": "Why do we solve the inverse problem in an EEG study?",
+     "options": [
+      {
+       "t": "To estimate the sources inside the brain"
+      },
+      {
+       "t": "To remove the power line noise of the EEG",
+       "why": "That is done with a filter."
+      },
+      {
+       "t": "To place the electrodes on the scalp",
+       "why": "That is done with the 10/20 system."
+      },
+      {
+       "t": "To turn a binary network into a weighted one",
+       "why": "That has nothing to do with sources."
+      }
+     ],
+     "why": "An electrode records a mixture. The solution gives nodes within the brain.",
+     "slides": [
+      10
+     ],
+     "link": "#s2-node"
+    },
+    {
+     "id": "s2-3",
+     "type": "mc",
+     "topic": "ROI signal in fMRI",
+     "q": "How can you get the BOLD signal of a region of interest?",
+     "options": [
+      {
+       "t": "Take the mean of its voxels at each time point"
+      },
+      {
+       "t": "Take the signal of its brightest voxel only",
+       "why": "One voxel is noisy and does not stand for the region."
+      },
+      {
+       "t": "Take the mean of each voxel over the whole time",
+       "why": "Then the changes over time would be lost."
+      },
+      {
+       "t": "Take the sum of the signals of all other regions",
+       "why": "This would not describe the region itself."
+      }
+     ],
+     "why": "The noise of the single voxels gets smaller.",
+     "slides": [
+      14
+     ],
+     "link": "#s2-parc"
+    },
+    {
+     "id": "s2-4",
+     "type": "mc",
+     "topic": "comparison of networks",
+     "q": "When can two brain networks be compared directly?",
+     "options": [
+      {
+       "t": "When they use the same parcellation"
+      },
+      {
+       "t": "When they have been measured on the same day",
+       "why": "The day is not the point."
+      },
+      {
+       "t": "When both networks are directional",
+       "why": "The type alone does not make the nodes equal."
+      },
+      {
+       "t": "When one uses voxels and one uses ROIs",
+       "why": "Then the nodes are completely different."
+      }
+     ],
+     "why": "The atlas and the parcellation affect the topology and the parameters.",
+     "slides": [
+      15
+     ],
+     "link": "#s2-rules"
+    },
+    {
+     "id": "s2-5",
+     "type": "open",
+     "topic": "brain parcellation",
+     "q": "What is brain parcellation? Describe its steps and give two rules for good regions.",
+     "model": "Brain parcellation is the division of the brain into individual regions (parcels, ROIs) that are used as network nodes. Steps: 1) select a brain atlas with predefined anatomical or functional regions; 2) align the atlas with the subject's anatomy or a standard template; 3) assign each voxel or estimated source to a region, based on the spatial coordinates; 4) define the nodes. The regions should cover the areas under investigation without overlapping, and each region should be homogeneous. For a comparison, the same parcellation is needed.",
+     "points": [
+      "Division of the brain into regions used as nodes",
+      "Select an atlas",
+      "Align it with the anatomy or a template",
+      "Assign voxels or sources by coordinates, define the nodes",
+      "Rules: full cover, no overlap, homogeneous, or same scheme for comparison (two of them)"
+     ],
+     "slides": [
+      13,
+      15
+     ],
+     "link": "#s2-parc"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Families of measures",
+   "questions": [
+    {
+     "id": "s3-1",
+     "type": "mc",
+     "topic": "condition for a non-directional measure",
+     "q": "What is true for a non-directional measure?",
+     "options": [
+      {
+       "t": "g<sub>ij</sub> = g<sub>ji</sub>"
+      },
+      {
+       "t": "g<sub>ij</sub> ≠ g<sub>ji</sub>",
+       "why": "This is the condition for a directional measure."
+      },
+      {
+       "t": "g<sub>ij</sub> = 0",
+       "why": "Then there would be no connection."
+      },
+      {
+       "t": "g<sub>ij</sub> = −g<sub>ji</sub>",
+       "why": "This is not a condition in the lecture."
+      }
+     ],
+     "why": "Both directions have the same value.",
+     "slides": [
+      17
+     ],
+     "link": "#s3-class"
+    },
+    {
+     "id": "s3-2",
+     "type": "mc",
+     "topic": "advantage of linear measures",
+     "q": "Why would you choose a linear measure?",
+     "options": [
+      {
+       "t": "It is easier to interpret and more robust to noise"
+      },
+      {
+       "t": "It can model phenomena of higher complexity",
+       "why": "That is the reason for a non-linear measure."
+      },
+      {
+       "t": "It finds the sources that drive the other areas",
+       "why": "That is the reason for a directional measure."
+      },
+      {
+       "t": "It builds a separate network for every EEG band",
+       "why": "That is the reason for the frequency domain."
+      }
+     ],
+     "why": "A non-linear method is more likely to model the noise.",
+     "slides": [
+      19
+     ],
+     "link": "#s3-lin"
+    },
+    {
+     "id": "s3-3",
+     "type": "mc",
+     "topic": "phase-based measures",
+     "q": "Two areas have a stable phase difference, but their amplitudes are not correlated. Which measure finds the connection?",
+     "options": [
+      {
+       "t": "A phase-based measure"
+      },
+      {
+       "t": "An amplitude-based measure",
+       "why": "The amplitudes are not correlated, so it finds nothing."
+      },
+      {
+       "t": "A measure of the density",
+       "why": "Density describes a finished network."
+      },
+      {
+       "t": "No measure can find it",
+       "why": "A phase-based one can."
+      }
+     ],
+     "why": "It studies the synchronization in time, independent of the amplitude.",
+     "slides": [
+      20
+     ],
+     "link": "#s3-phase"
+    },
+    {
+     "id": "s3-4",
+     "type": "mc",
+     "topic": "bivariate measures",
+     "q": "What is the main disadvantage of bivariate connectivity?",
+     "options": [
+      {
+       "t": "It cannot separate direct and indirect connections"
+      },
+      {
+       "t": "It needs all the channels at the same time",
+       "why": "That is multivariate connectivity."
+      },
+      {
+       "t": "It can only be used with fMRI and never with EEG",
+       "why": "It can be used with any signals."
+      },
+      {
+       "t": "It finds too few connections between the nodes",
+       "why": "It finds too many."
+      }
+     ],
+     "why": "It studies pairs and does not see a third node that drives both.",
+     "slides": [
+      23
+     ],
+     "link": "#s3-multi"
+    },
+    {
+     "id": "s3-5",
+     "type": "mc",
+     "topic": "classification of Granger causality",
+     "q": "How is Granger causality classified in the lecture?",
+     "options": [
+      {
+       "t": "Directional, parametric, multivariate"
+      },
+      {
+       "t": "Non-directional, parametric, bivariate",
+       "why": "It has a direction."
+      },
+      {
+       "t": "Directional, non-parametric, bivariate",
+       "why": "It uses a model with parameters."
+      },
+      {
+       "t": "Non-directional, non-linear, phase-based",
+       "why": "This fits the Phase Lag Index better."
+      }
+     ],
+     "why": "It uses an autoregressive model of all channels.",
+     "slides": [
+      25
+     ],
+     "link": "#s3-table"
+    },
+    {
+     "id": "s3-6",
+     "type": "open",
+     "topic": "bivariate and multivariate connectivity",
+     "q": "Compare bivariate and multivariate connectivity. When would you use each one?",
+     "model": "Bivariate connectivity studies pairs of channels. It cannot distinguish between direct and indirect connections, so it shows too many connections. It is useful to find groups of involved nodes and hubs that take part in many processes. Multivariate connectivity considers all channels at the same time. It can distinguish indirect connections, and it is better at finding the sources of activity and the paths of information transfer.",
+     "points": [
+      "Bivariate: pairs of channels",
+      "Bivariate: cannot separate direct and indirect, too many connections",
+      "Multivariate: all channels at the same time",
+      "Multivariate: distinguishes indirect connections",
+      "Use: node groups and hubs / sources and transfer paths"
+     ],
+     "slides": [
+      23,
+      24
+     ],
+     "link": "#s3-multi"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Cross-correlation",
+   "questions": [
+    {
+     "id": "s4-1",
+     "type": "mc",
+     "topic": "range of the cross-correlation",
+     "q": "Which values can C<sub>ij</sub>(τ) have?",
+     "options": [
+      {
+       "t": "From −1 to 1"
+      },
+      {
+       "t": "From 0 to 1",
+       "why": "This is the range of the PLI."
+      },
+      {
+       "t": "From 0 to ∞",
+       "why": "Granger causality has no upper limit, correlation has."
+      },
+      {
+       "t": "From −π to π",
+       "why": "This is a range for a phase."
+      }
+     ],
+     "why": "It is normalized by the two standard deviations.",
+     "slides": [
+      26
+     ],
+     "link": "#s4-form"
+    },
+    {
+     "id": "s4-2",
+     "type": "mc",
+     "topic": "strong negative correlation",
+     "q": "The cross-correlation of two signals is −0.95. What does this mean?",
+     "options": [
+      {
+       "t": "A strong linear relation in opposite directions"
+      },
+      {
+       "t": "Almost no relation between the two signals",
+       "why": "No linear relation would be close to 0."
+      },
+      {
+       "t": "The second signal is recorded with more noise",
+       "why": "Noise moves the value toward 0."
+      },
+      {
+       "t": "The first signal comes 0.95 seconds earlier",
+       "why": "The value is not a time. The lag is the time."
+      }
+     ],
+     "why": "When one is high, the other one is low.",
+     "slides": [
+      26
+     ],
+     "link": "#s4-val"
+    },
+    {
+     "id": "s4-3",
+     "type": "mc",
+     "topic": "sign of the lag",
+     "q": "The strongest correlation is at τ<sub>c</sub> &gt; 0. Which signal comes first?",
+     "options": [
+      {
+       "t": "x<sub>i</sub>"
+      },
+      {
+       "t": "x<sub>j</sub>",
+       "why": "This would be true for τ<sub>c</sub> &lt; 0."
+      },
+      {
+       "t": "Both at once",
+       "why": "This would be true for τ<sub>c</sub> ≈ 0."
+      },
+      {
+       "t": "Nobody can say",
+       "why": "The lag gives an estimate of the direction."
+      }
+     ],
+     "why": "x<sub>i</sub>(t) fits x<sub>j</sub>(t + τ): x<sub>j</sub> does the same thing later.",
+     "slides": [
+      27
+     ],
+     "link": "#s4-dir"
+    },
+    {
+     "id": "s4-4",
+     "type": "mc",
+     "topic": "Pearson correlation",
+     "q": "What do you get from the cross-correlation at lag 0?",
+     "options": [
+      {
+       "t": "The Pearson correlation"
+      },
+      {
+       "t": "The Phase Lag Index",
+       "why": "The PLI needs the phases of the signals."
+      },
+      {
+       "t": "The model order p",
+       "why": "This belongs to the autoregressive model."
+      },
+      {
+       "t": "The Hilbert transform",
+       "why": "This is used to get the phase."
+      }
+     ],
+     "why": "No shift: the usual correlation of two signals.",
+     "slides": [
+      27
+     ],
+     "link": "#s4-dir"
+    },
+    {
+     "id": "s4-5",
+     "type": "open",
+     "topic": "cross-correlation",
+     "q": "Explain cross-correlation: what does it calculate, what do the values mean, and what does the lag tell you?",
+     "model": "Cross-correlation compares signal x<sub>i</sub>(t) with a shifted signal x<sub>j</sub>(t + τ). The mean is subtracted, the values are divided by the standard deviations, multiplied, and averaged over the N − τ samples. The result is between −1 and 1. Close to 1: strong positive linear correlation. Close to −1: strong negative linear correlation. 0: no linear correlation. The lag τ<sub>c</sub> with the strongest correlation estimates the direction: τ<sub>c</sub> > 0 means x<sub>i</sub> precedes, τ<sub>c</sub> < 0 means x<sub>j</sub> precedes, τ<sub>c</sub> ≈ 0 means they are synchronized.",
+     "points": [
+      "Compares one signal with a shifted (lagged) second one",
+      "Normalized: values from −1 to 1",
+      "Meaning of 1, −1 and 0",
+      "0 means no linear correlation only",
+      "Sign of the best lag shows which signal precedes"
+     ],
+     "slides": [
+      26,
+      27
+     ],
+     "link": "#s4-idea"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Phase Lag Index",
+   "questions": [
+    {
+     "id": "s5-1",
+     "type": "mc",
+     "topic": "phase difference",
+     "q": "Two signals of 500 Hz have a time difference of 0.5 ms. What is the phase difference?",
+     "options": [
+      {
+       "t": "90°"
+      },
+      {
+       "t": "45°",
+       "why": "This would be an eighth of a wave, 0.25 ms."
+      },
+      {
+       "t": "180°",
+       "why": "This would be half a wave, 1 ms."
+      },
+      {
+       "t": "360°",
+       "why": "This would be a full wave, 2 ms."
+      }
+     ],
+     "why": "One wave lasts 2 ms. 0.5 ms is a quarter of it. Or: Δφ = 0.0005 · 2π · 500 = π/2.",
+     "slides": [
+      28
+     ],
+     "link": "#s5-dt"
+    },
+    {
+     "id": "s5-2",
+     "type": "mc",
+     "topic": "purpose of the Hilbert transform",
+     "q": "What do we need the Hilbert transform for in the PLI?",
+     "options": [
+      {
+       "t": "To get the instantaneous phase of a signal"
+      },
+      {
+       "t": "To remove the common reference from the signal",
+       "why": "The PLI ignores zero lag, but not because of this transform."
+      },
+      {
+       "t": "To choose the number of nodes of the network",
+       "why": "The nodes are chosen by the parcellation."
+      },
+      {
+       "t": "To find the coefficients of the linear model",
+       "why": "This is done with least squares in Granger causality."
+      }
+     ],
+     "why": "It gives the second part of the analytic signal. The angle is the phase.",
+     "slides": [
+      29
+     ],
+     "link": "#s5-hil"
+    },
+    {
+     "id": "s5-3",
+     "type": "mc",
+     "topic": "PLI of 1",
+     "q": "What does PLI = 1 mean?",
+     "options": [
+      {
+       "t": "The phase difference never changes its sign"
+      },
+      {
+       "t": "The two signals have the same amplitude",
+       "why": "The PLI does not look at the amplitude."
+      },
+      {
+       "t": "The phase difference is always exactly zero",
+       "why": "Then the sign would be 0, and the PLI too."
+      },
+      {
+       "t": "The phase difference changes at random",
+       "why": "Then the signs cancel, and the PLI is close to 0."
+      }
+     ],
+     "why": "One signal is ahead of the other all the time.",
+     "slides": [
+      29
+     ],
+     "link": "#s5-pli"
+    },
+    {
+     "id": "s5-4",
+     "type": "mc",
+     "topic": "volume conduction and the PLI",
+     "q": "Why is the PLI little affected by volume conduction?",
+     "options": [
+      {
+       "t": "Because it gives a phase difference around zero"
+      },
+      {
+       "t": "Because it only changes the slow delta waves",
+       "why": "Volume conduction affects all bands."
+      },
+      {
+       "t": "Because the PLI uses a model of all channels",
+       "why": "The PLI is bivariate and has no model."
+      },
+      {
+       "t": "Because it is removed by the 50 Hz filter",
+       "why": "It is not power line noise."
+      }
+     ],
+     "why": "Around zero, plus and minus signs cancel.",
+     "slides": [
+      20,
+      29
+     ],
+     "link": "#s5-pli"
+    },
+    {
+     "id": "s5-5",
+     "type": "open",
+     "topic": "Phase Lag Index",
+     "q": "Explain the Phase Lag Index. How is it calculated, and what do the values 0 and 1 mean?",
+     "model": "A constant time difference between two signals gives a phase difference. We calculate the instantaneous phase of each signal with the Hilbert transform (analytic signal). Then we take the phase difference at each moment and look only at its sign. The PLI is the absolute value of the mean sign: PLI = 1/N · |Σ sgn(Δφ)|. It lies between 0 and 1. PLI = 1: the phase difference always has the same sign, one signal always leads. PLI = 0: the signs cancel, there is no phase relation or the difference is around zero, for example because of volume conduction.",
+     "points": [
+      "Phase of each signal with the Hilbert transform",
+      "Phase difference at each moment",
+      "Sign of the difference, mean, absolute value",
+      "PLI = 1: sign never changes",
+      "PLI = 0: signs cancel"
+     ],
+     "slides": [
+      28,
+      29,
+      30
+     ],
+     "link": "#s5-pli"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Granger causality",
+   "questions": [
+    {
+     "id": "s6-1",
+     "type": "mc",
+     "topic": "idea of Granger causality",
+     "q": "When does channel j \"Granger-cause\" channel i?",
+     "options": [
+      {
+       "t": "When adding j makes the prediction of i better"
+      },
+      {
+       "t": "When both channels have the same amplitude",
+       "why": "The amplitudes do not have to be equal."
+      },
+      {
+       "t": "When j has more noise than channel i",
+       "why": "More noise can even give a false direction."
+      },
+      {
+       "t": "When i and j are active at the same moment",
+       "why": "Granger causality uses earlier values."
+      }
+     ],
+     "why": "The error of the prediction decreases.",
+     "slides": [
+      35
+     ],
+     "link": "#s6-idea"
+    },
+    {
+     "id": "s6-2",
+     "type": "mc",
+     "topic": "value without influence",
+     "q": "Channel j does not help to predict channel i at all. What is the value of GC<sub>j→i</sub>?",
+     "options": [
+      {
+       "t": "0"
+      },
+      {
+       "t": "1",
+       "why": "The ratio of the errors is 1, but then the logarithm is taken."
+      },
+      {
+       "t": "−1",
+       "why": "The value of a correlation can be −1, not this one."
+      },
+      {
+       "t": "∞",
+       "why": "This would need a perfect prediction with j."
+      }
+     ],
+     "why": "Both errors are equal: ln(1) = 0.",
+     "slides": [
+      35
+     ],
+     "link": "#s6-idea"
+    },
+    {
+     "id": "s6-3",
+     "type": "mc",
+     "topic": "model order",
+     "q": "What is the model order p?",
+     "options": [
+      {
+       "t": "The number of earlier samples that the model uses"
+      },
+      {
+       "t": "The number of channels that the model contains",
+       "why": "This is M."
+      },
+      {
+       "t": "The number of trials that have been recorded",
+       "why": "This is T."
+      },
+      {
+       "t": "The number of connections that have been found",
+       "why": "This is a result, not a setting of the model."
+      }
+     ],
+     "why": "The sum goes from r = 1 to p.",
+     "slides": [
+      31
+     ],
+     "link": "#s6-ar"
+    },
+    {
+     "id": "s6-4",
+     "type": "mc",
+     "topic": "order too high",
+     "q": "What happens if the model order is too high?",
+     "options": [
+      {
+       "t": "Overfitting: the model also describes the noise"
+      },
+      {
+       "t": "The dynamic changes are not modeled well enough",
+       "why": "This happens if the order is too low."
+      },
+      {
+       "t": "The signals are no longer wide-sense stationary",
+       "why": "Stationarity is a property of the signals."
+      },
+      {
+       "t": "The number of channels in the model gets smaller",
+       "why": "The number of channels does not change."
+      }
+     ],
+     "why": "Too many coefficients for the available data.",
+     "slides": [
+      36
+     ],
+     "link": "#s6-order"
+    },
+    {
+     "id": "s6-5",
+     "type": "mc",
+     "topic": "requirement for the signals",
+     "q": "Which requirement do the signals have for the MVAR model?",
+     "options": [
+      {
+       "t": "They must be wide-sense stationary"
+      },
+      {
+       "t": "They must all be in the alpha band",
+       "why": "The band is not a requirement."
+      },
+      {
+       "t": "They must have a mean different from zero",
+       "why": "They are normalized to a mean of zero."
+      },
+      {
+       "t": "They must be recorded with a bipolar reference",
+       "why": "This helps against the common reference only."
+      }
+     ],
+     "why": "One set of coefficients must fit the whole signal.",
+     "slides": [
+      32
+     ],
+     "link": "#s6-ar"
+    },
+    {
+     "id": "s6-6",
+     "type": "open",
+     "topic": "Granger causality",
+     "q": "Explain the principle of Granger causality. Write the ratio that defines it and explain how the model order is chosen.",
+     "model": "All signals are modeled in an autoregressive framework: each signal is explained by its own preceding values and the preceding values of the other signals. Channel j predicts channel i if the prediction error for i decreases when j is included. GC<sub>j→i</sub> = ln[ var(error without j) / var(error of the full model) ]. The coefficients are found with least squares. The signals must be wide-sense stationary. The model order p is chosen by minimizing a criterion such as the AIC, the sum of the error and a penalty for the number of coefficients. Too low: dynamics are missed. Too high: overfitting.",
+     "points": [
+      "Autoregressive model with past values",
+      "j predicts i if the error decreases with j in the model",
+      "ln(error without j / error of the full model)",
+      "Order: minimize a criterion, for example AIC",
+      "Too low misses dynamics, too high overfits"
+     ],
+     "slides": [
+      31,
+      35,
+      36
+     ],
+     "link": "#s6-idea"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Windows and problems",
+   "questions": [
+    {
+     "id": "s7-1",
+     "type": "mc",
+     "topic": "purpose of the sliding window",
+     "q": "What is the advantage of a sliding window?",
+     "options": [
+      {
+       "t": "It shows how the connectivity changes over time"
+      },
+      {
+       "t": "It makes the recording of the EEG much shorter",
+       "why": "The recording stays the same."
+      },
+      {
+       "t": "It removes the need for a connectivity measure",
+       "why": "A measure is calculated in every window."
+      },
+      {
+       "t": "It increases the number of electrodes in use",
+       "why": "The number of channels does not change."
+      }
+     ],
+     "why": "Short connections would be hidden in one value for the whole recording.",
+     "slides": [
+      38,
+      39
+     ],
+     "link": "#s7-win"
+    },
+    {
+     "id": "s7-2",
+     "type": "mc",
+     "topic": "minimum window length",
+     "q": "F<sub>s</sub> = 500 Hz. You want to study a process of 5 Hz. How long must the window be at least?",
+     "options": [
+      {
+       "t": "100 samples"
+      },
+      {
+       "t": "5 samples",
+       "why": "500 must be divided by 5."
+      },
+      {
+       "t": "25 samples",
+       "why": "This would be right for 20 Hz."
+      },
+      {
+       "t": "2,500 samples",
+       "why": "Divide, do not multiply."
+      }
+     ],
+     "why": "W ≥ F<sub>s</sub>/f<sub>d</sub> = 500/5 = 100 samples = 0.2 s, one full wave.",
+     "slides": [
+      38
+     ],
+     "link": "#s7-win"
+    },
+    {
+     "id": "s7-3",
+     "type": "mc",
+     "topic": "common reference",
+     "q": "Which kind of error does a common reference cause?",
+     "options": [
+      {
+       "t": "False positive correlations with zero lag"
+      },
+      {
+       "t": "False negative correlations with a long lag",
+       "why": "The reference adds something common, so false connections appear."
+      },
+      {
+       "t": "A wrong number of nodes in the network",
+       "why": "The nodes are not changed."
+      },
+      {
+       "t": "A slow drift of the model order over time",
+       "why": "The order is chosen by the user."
+      }
+     ],
+     "why": "The reference is in all channels at the same moment.",
+     "slides": [
+      41
+     ],
+     "link": "#s7-zero"
+    },
+    {
+     "id": "s7-4",
+     "type": "mc",
+     "topic": "countermeasure for common input",
+     "q": "Node 3 drives nodes 1 and 2. How do you avoid the false connection 1–2?",
+     "options": [
+      {
+       "t": "With a multivariate method"
+      },
+      {
+       "t": "With a zero-lag method",
+       "why": "It would not help, and the lag here is not zero."
+      },
+      {
+       "t": "With a longer recording",
+       "why": "The common input would still be there."
+      },
+      {
+       "t": "With a bivariate method",
+       "why": "This is what causes the problem."
+      }
+     ],
+     "why": "It includes node 3 and recognizes the indirect connection.",
+     "slides": [
+      42
+     ],
+     "link": "#s7-common"
+    },
+    {
+     "id": "s7-5",
+     "type": "open",
+     "topic": "issues of connectivity measures",
+     "q": "Name three problems that lead to false connections or false directions, and give a countermeasure for each one.",
+     "model": "Common reference: it affects all electrodes and gives false zero-lag correlations. Use a method that rejects zero-lag connections, a bipolar reference, or solve the inverse problem. Volume conduction: one source affects two electrodes. Use a method that rejects zero lag, or solve the inverse problem. Common input: a third node drives two others, and an indirect connection looks direct. Use a multivariate method. SNR difference: unequal noise gives a false direction. Use time reversal: if the direction stays the same after the reversal, it is false.",
+     "points": [
+      "First problem with explanation",
+      "Its countermeasure",
+      "Second problem with explanation and countermeasure",
+      "Third problem with explanation and countermeasure"
+     ],
+     "slides": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "link": "#s7-zero"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "Graph, matrix, degree",
+   "questions": [
+    {
+     "id": "s8-1",
+     "type": "mc",
+     "topic": "symmetric matrix",
+     "q": "The adjacency matrix of a network is symmetric. What kind of network is it?",
+     "options": [
+      {
+       "t": "Non-directional"
+      },
+      {
+       "t": "Directional",
+       "why": "Then A → B can differ from B → A."
+      },
+      {
+       "t": "Not connected",
+       "why": "Symmetry says nothing about this."
+      },
+      {
+       "t": "Small-world",
+       "why": "This is about clustering and path length."
+      }
+     ],
+     "why": "A → B is the same as B → A.",
+     "slides": [
+      47
+     ],
+     "link": "#s8-rep"
+    },
+    {
+     "id": "s8-2",
+     "type": "mc",
+     "topic": "out-degree",
+     "q": "What is the out-degree of a node?",
+     "options": [
+      {
+       "t": "The number of connections that leave it"
+      },
+      {
+       "t": "The number of connections that reach it",
+       "why": "This is the in-degree."
+      },
+      {
+       "t": "The sum of the weights of the network",
+       "why": "The sum of weights belongs to the strength."
+      },
+      {
+       "t": "The number of nodes it cannot reach",
+       "why": "This is not a degree."
+      }
+     ],
+     "why": "In the matrix: count along the row of the node.",
+     "slides": [
+      50
+     ],
+     "link": "#s8-deg"
+    },
+    {
+     "id": "s8-3",
+     "type": "mc",
+     "topic": "number of possible connections",
+     "q": "How many connections are possible in a non-directional network with 5 nodes?",
+     "options": [
+      {
+       "t": "10"
+      },
+      {
+       "t": "5",
+       "why": "This is the number of nodes."
+      },
+      {
+       "t": "20",
+       "why": "This counts each connection twice, as in a directional network."
+      },
+      {
+       "t": "25",
+       "why": "A node is not connected with itself, and each pair counts once."
+      }
+     ],
+     "why": "M(M − 1)/2 = 5 · 4 / 2 = 10.",
+     "slides": [
+      52
+     ],
+     "link": "#s8-dens"
+    },
+    {
+     "id": "s8-4",
+     "type": "mc",
+     "topic": "power-law distribution",
+     "q": "What does a power-law degree distribution mean?",
+     "options": [
+      {
+       "t": "Many nodes with few connections, few hubs with many"
+      },
+      {
+       "t": "All nodes have exactly the same number of connections",
+       "why": "Then the distribution would be a single bar."
+      },
+      {
+       "t": "Most nodes have a degree close to the mean value",
+       "why": "This is the binomial distribution of a random graph."
+      },
+      {
+       "t": "The degree of each node grows with the time",
+       "why": "The distribution is not a change over time."
+      }
+     ],
+     "why": "Most real networks differ clearly from a random graph.",
+     "slides": [
+      51
+     ],
+     "link": "#s8-dist"
+    },
+    {
+     "id": "s8-5",
+     "type": "mc",
+     "topic": "node strength",
+     "q": "A node has three connections with the weights 2, 5 and 3. What are its degree and its strength?",
+     "options": [
+      {
+       "t": "Degree 3, strength 10"
+      },
+      {
+       "t": "Degree 10, strength 3",
+       "why": "It is the other way round."
+      },
+      {
+       "t": "Degree 3, strength 5",
+       "why": "Strength is the sum, not the largest weight."
+      },
+      {
+       "t": "Degree 3, strength 30",
+       "why": "The weights are added, not multiplied."
+      }
+     ],
+     "why": "Degree: count. Strength: 2 + 5 + 3.",
+     "slides": [
+      50,
+      52
+     ],
+     "link": "#s8-dens"
+    },
+    {
+     "id": "s8-6",
+     "type": "open",
+     "topic": "representation of networks",
+     "q": "What is an adjacency matrix? Explain how it looks for a non-directional, a directional and a weighted network.",
+     "model": "An adjacency matrix is a table with one row and one column for each node. The entry in row i and column j describes the connection from node i to node j. Non-directional network: the matrix is symmetric, because A → B equals B → A. Directional network: the matrix is not symmetric. Binary network: the entries are 1 (connection exists) or 0. Weighted network: the entries are the weights, for example correlation values or Granger causality coefficients.",
+     "points": [
+      "One row and one column per node; entry = connection from i to j",
+      "Non-directional: symmetric",
+      "Directional: not symmetric",
+      "Binary: 0 and 1",
+      "Weighted: values of the connection strength"
+     ],
+     "slides": [
+      47,
+      48
+     ],
+     "link": "#s8-rep"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "Paths, groups, hubs",
+   "questions": [
+    {
+     "id": "s9-1",
+     "type": "mc",
+     "topic": "network efficiency",
+     "q": "Why is the efficiency used for unconnected graphs?",
+     "options": [
+      {
+       "t": "The characteristic path length would be infinite"
+      },
+      {
+       "t": "The degree of every node would be infinite",
+       "why": "The degree is a simple count."
+      },
+      {
+       "t": "The density of the graph would be negative",
+       "why": "Density lies between 0 and 1."
+      },
+      {
+       "t": "The clustering coefficient would be infinite",
+       "why": "It lies between 0 and 1."
+      }
+     ],
+     "why": "Efficiency uses the inverse path length. The inverse of infinity is 0.",
+     "slides": [
+      53
+     ],
+     "link": "#s9-path"
+    },
+    {
+     "id": "s9-2",
+     "type": "mc",
+     "topic": "local clustering coefficient",
+     "q": "A node has 4 neighbors. Among them there are 2 connections. What is its local clustering coefficient?",
+     "options": [
+      {
+       "t": "1/3"
+      },
+      {
+       "t": "1/2",
+       "why": "4 is the number of neighbors, not of possible connections."
+      },
+      {
+       "t": "2/3",
+       "why": "This would be 4 of 6 connections."
+      },
+      {
+       "t": "1/6",
+       "why": "This would be 1 of 6 connections."
+      }
+     ],
+     "why": "Possible: 4 · 3 / 2 = 6. Real: 2. 2/6 = 1/3.",
+     "slides": [
+      54
+     ],
+     "link": "#s9-local"
+    },
+    {
+     "id": "s9-3",
+     "type": "mc",
+     "topic": "global clustering coefficient",
+     "q": "A network has 2 triangles and 12 connected triplets. What is the global clustering coefficient?",
+     "options": [
+      {
+       "t": "1/2"
+      },
+      {
+       "t": "1/6",
+       "why": "The number of triangles is multiplied by 3."
+      },
+      {
+       "t": "2/3",
+       "why": "This is not 3 · 2 / 12."
+      },
+      {
+       "t": "6",
+       "why": "12 is the denominator."
+      }
+     ],
+     "why": "3 · 2 / 12 = 6/12 = 1/2.",
+     "slides": [
+      56
+     ],
+     "link": "#s9-global"
+    },
+    {
+     "id": "s9-4",
+     "type": "mc",
+     "topic": "connector hub",
+     "q": "What does a connector hub do?",
+     "options": [
+      {
+       "t": "It connects different groups of nodes"
+      },
+      {
+       "t": "It connects the nodes within one group",
+       "why": "This is a provincial hub."
+      },
+      {
+       "t": "It connects the electrodes with the amplifier",
+       "why": "A hub is a node of the network."
+      },
+      {
+       "t": "It connects the subjects of two samples",
+       "why": "A hub is a node of one network."
+      }
+     ],
+     "why": "If it is lost, the groups can no longer communicate.",
+     "slides": [
+      60
+     ],
+     "link": "#s9-hub"
+    },
+    {
+     "id": "s9-5",
+     "type": "mc",
+     "topic": "small-world topology",
+     "q": "What characterizes a small-world network?",
+     "options": [
+      {
+       "t": "A balance between integration and segregation"
+      },
+      {
+       "t": "A random topology without any node groups",
+       "why": "Then the segregation would be missing."
+      },
+      {
+       "t": "A very small number of nodes, typically 3 or 4",
+       "why": "This describes a motif."
+      },
+      {
+       "t": "Long paths between all of the node groups",
+       "why": "The paths are short."
+      }
+     ],
+     "why": "Specialized groups with enough connections between them.",
+     "slides": [
+      60,
+      61
+     ],
+     "link": "#s9-small"
+    },
+    {
+     "id": "s9-6",
+     "type": "open",
+     "topic": "integration and segregation",
+     "q": "Explain integration and segregation in brain networks. Which metrics measure them, and how does the small-world index combine them?",
+     "model": "Integration is the communication capacity among distributed, distant brain areas. It is studied with paths: a short path means a high communication capacity. Segregation is the modular structure: dense groups of nodes with a specialized processing capability. It is evaluated with metrics such as the clustering coefficient. A small-world network has a balance of both. The index is sw = (C/C<sub>R</sub>)/(L/L<sub>R</sub>): the clustering coefficient and the characteristic path length, each compared with random networks.",
+     "points": [
+      "Integration: communication among distant areas",
+      "Measured with path length",
+      "Segregation: dense groups, specialized processing",
+      "Measured with the clustering coefficient",
+      "sw = (C/C_R)/(L/L_R), compared with random networks"
+     ],
+     "slides": [
+      58,
+      60,
+      61
+     ],
+     "link": "#s9-int"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Statistics and an example",
+   "questions": [
+    {
+     "id": "s10-1",
+     "type": "mc",
+     "topic": "surrogate data",
+     "q": "What are surrogate data?",
+     "options": [
+      {
+       "t": "New data sets made by transforming the initial data"
+      },
+      {
+       "t": "Data of a second group of healthy subjects",
+       "why": "They are made from the same measurements."
+      },
+      {
+       "t": "The part of the data with the strongest noise",
+       "why": "They are not a part of the recording."
+      },
+      {
+       "t": "The connections that pass the threshold",
+       "why": "These are results, not data sets."
+      }
+     ],
+     "why": "For example by phase randomization or bootstrap resampling.",
+     "slides": [
+      66
+     ],
+     "link": "#s10-surr"
+    },
+    {
+     "id": "s10-2",
+     "type": "mc",
+     "topic": "null-hypothesis networks",
+     "q": "What do null-hypothesis networks share with the original network?",
+     "options": [
+      {
+       "t": "Basic characteristics such as density"
+      },
+      {
+       "t": "The exact position of all connections",
+       "why": "Then they would be the same network."
+      },
+      {
+       "t": "The same clustering and path length",
+       "why": "These are the values that we want to compare."
+      },
+      {
+       "t": "Nothing, they are completely different",
+       "why": "Then the comparison would not be fair."
+      }
+     ],
+     "why": "The topology is random, but density and degree distribution are the same.",
+     "slides": [
+      67
+     ],
+     "link": "#s10-net"
+    },
+    {
+     "id": "s10-3",
+     "type": "mc",
+     "topic": "permutation test",
+     "q": "The difference between two groups is also found for most of the new random groups. What do you conclude?",
+     "options": [
+      {
+       "t": "It can be explained by random chance"
+      },
+      {
+       "t": "It is a statistically significant difference",
+       "why": "Then it should appear only for the initial groups."
+      },
+      {
+       "t": "It proves that one group has a disease",
+       "why": "The test says nothing about a cause."
+      },
+      {
+       "t": "It shows that the density is too low",
+       "why": "The test does not check the density."
+      }
+     ],
+     "why": "The original groups are nothing special.",
+     "slides": [
+      67
+     ],
+     "link": "#s10-perm"
+    },
+    {
+     "id": "s10-4",
+     "type": "mc",
+     "topic": "criteria for the window",
+     "q": "Why does a high model order require a longer window?",
+     "options": [
+      {
+       "t": "More coefficients need more data"
+      },
+      {
+       "t": "The signal gets more stationary",
+       "why": "Longer windows are usually less stationary."
+      },
+      {
+       "t": "The heartbeat must be included",
+       "why": "The heart signal is removed before."
+      },
+      {
+       "t": "The sampling rate becomes lower",
+       "why": "The sampling rate stays the same."
+      }
+     ],
+     "why": "The coefficients are estimated from the samples in the window.",
+     "slides": [
+      72
+     ],
+     "link": "#s10-ex"
+    },
+    {
+     "id": "s10-5",
+     "type": "open",
+     "topic": "steps of the epilepsy example",
+     "q": "Describe the steps from the raw EEG to the connectivity in the epilepsy example.",
+     "model": "A specialist identifies the epileptiform segments. Noise is removed: the heart signal, and with a band-pass filter the power line and dc components. The data are separated into epileptic and non-epileptic classes; every segment is a trial. All trials get the same duration. Data preparation: detrending, temporal and ensemble normalization. The sliding window is defined (length and overlap) according to stationarity, temporal and frequency resolution and model order. Then the connectivity is calculated.",
+     "points": [
+      "Identification of epileptiform segments by a specialist",
+      "Noise removal: heart signal, band-pass filter",
+      "Separation into classes (and equal trial duration)",
+      "Data preparation: detrending, normalization",
+      "Definition of the sliding window",
+      "Connectivity calculation"
+     ],
+     "slides": [
+      69,
+      72
+     ],
+     "link": "#s10-ex"
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "Final exam",
+   "questions": [
+    {
+     "id": "exam-1",
+     "type": "mc",
+     "topic": "DTI principle",
+     "q": "On what is Diffusion Tensor Imaging based?",
+     "options": [
+      {
+       "t": "The diffusion of water molecules"
+      },
+      {
+       "t": "The oxygen level of the blood",
+       "why": "This is BOLD, used in fMRI."
+      },
+      {
+       "t": "The electric field of neurons",
+       "why": "This is measured by the EEG."
+      },
+      {
+       "t": "The decay of a radioactive substance",
+       "why": "This is used in PET."
+      }
+     ],
+     "why": "Water moves more easily along the fibers.",
+     "slides": [
+      5
+     ],
+     "link": "#s1-two",
+     "section": "s1"
+    },
+    {
+     "id": "exam-2",
+     "type": "mc",
+     "topic": "weighted networks",
+     "q": "What does a weighted network show that a binary one does not?",
+     "options": [
+      {
+       "t": "The strength of each connection"
+      },
+      {
+       "t": "The existence of each connection",
+       "why": "Both show this."
+      },
+      {
+       "t": "The direction of each connection",
+       "why": "This is another property. Both kinds can have it."
+      },
+      {
+       "t": "The position of each electrode",
+       "why": "This is not part of the connection."
+      }
+     ],
+     "why": "Each connection has a number, its weight.",
+     "slides": [
+      7
+     ],
+     "link": "#s1-weight",
+     "section": "s1"
+    },
+    {
+     "id": "exam-3",
+     "type": "mc",
+     "topic": "step before graph theory",
+     "q": "What is done before the network is studied with graph theory?",
+     "options": [
+      {
+       "t": "Connections are selected with a threshold or statistics"
+      },
+      {
+       "t": "The groups of subjects are compared with each other",
+       "why": "This is the last step."
+      },
+      {
+       "t": "The atlas is changed until the network looks good",
+       "why": "The atlas is chosen before, not adjusted to the result."
+      },
+      {
+       "t": "The signals are replaced by random networks",
+       "why": "Random networks are used later, for comparison."
+      }
+     ],
+     "why": "Network construction and selection of connections come first.",
+     "slides": [
+      9
+     ],
+     "link": "#s2-flow",
+     "section": "s2"
+    },
+    {
+     "id": "exam-4",
+     "type": "mc",
+     "topic": "definition of nodes",
+     "q": "What must every node of a functional network have?",
+     "options": [
+      {
+       "t": "A signal"
+      },
+      {
+       "t": "A fiber",
+       "why": "Fibers belong to structural connectivity."
+      },
+      {
+       "t": "A hub",
+       "why": "A hub is a special node."
+      },
+      {
+       "t": "A weight",
+       "why": "Weights belong to the connections."
+      }
+     ],
+     "why": "The connectivity between nodes is calculated from their signals.",
+     "slides": [
+      12
+     ],
+     "link": "#s2-node",
+     "section": "s2"
+    },
+    {
+     "id": "exam-5",
+     "type": "mc",
+     "topic": "frequency domain",
+     "q": "Why is connectivity studied in the frequency domain?",
+     "options": [
+      {
+       "t": "To build a separate network for each EEG band"
+      },
+      {
+       "t": "To find out which of the nodes are electrodes",
+       "why": "The nodes are known before."
+      },
+      {
+       "t": "To avoid the calculation of any coefficients",
+       "why": "Coefficients are still calculated."
+      },
+      {
+       "t": "To make the recording shorter for the patient",
+       "why": "The recording does not change."
+      }
+     ],
+     "why": "The synchronization can be different in each band.",
+     "slides": [
+      21
+     ],
+     "link": "#s3-freq",
+     "section": "s3"
+    },
+    {
+     "id": "exam-6",
+     "type": "mc",
+     "topic": "zero-lag connectivity",
+     "q": "What does zero-lag connectivity detect?",
+     "options": [
+      {
+       "t": "Simultaneous activity between brain regions"
+      },
+      {
+       "t": "The order in time in which regions get active",
+       "why": "This needs time lags."
+      },
+      {
+       "t": "The fibers that connect two brain regions",
+       "why": "This is structural connectivity."
+      },
+      {
+       "t": "The noise difference between two channels",
+       "why": "This is a problem, not a measure."
+      }
+     ],
+     "why": "Zero lag = no delay.",
+     "slides": [
+      22
+     ],
+     "link": "#s3-lag",
+     "section": "s3"
+    },
+    {
+     "id": "exam-7",
+     "type": "mc",
+     "topic": "meaning of zero correlation",
+     "q": "The cross-correlation of two signals is zero for all lags. What can you conclude for sure?",
+     "options": [
+      {
+       "t": "There is no linear correlation between them"
+      },
+      {
+       "t": "There is no relation of any kind between them",
+       "why": "A non-linear relation is still possible."
+      },
+      {
+       "t": "Both signals come from the same brain source",
+       "why": "Then the correlation would be high."
+      },
+      {
+       "t": "The first signal always precedes the second",
+       "why": "This would give a peak at some lag."
+      }
+     ],
+     "why": "The measure is linear.",
+     "slides": [
+      26
+     ],
+     "link": "#s4-val",
+     "section": "s4"
+    },
+    {
+     "id": "exam-8",
+     "type": "mc",
+     "topic": "normalization of the cross-correlation",
+     "q": "Why is each signal divided by its standard deviation in the cross-correlation?",
+     "options": [
+      {
+       "t": "So that the size of the signals does not matter"
+      },
+      {
+       "t": "So that the signals become stationary",
+       "why": "Dividing by a number does not do this."
+      },
+      {
+       "t": "So that the lag becomes positive",
+       "why": "The lag is chosen, not calculated here."
+      },
+      {
+       "t": "So that the noise is filtered out",
+       "why": "The noise is scaled too, not removed."
+      }
+     ],
+     "why": "After that, the result always lies between −1 and 1.",
+     "slides": [
+      26
+     ],
+     "link": "#s4-form",
+     "section": "s4"
+    },
+    {
+     "id": "exam-9",
+     "type": "mc",
+     "topic": "phase and frequency",
+     "q": "The time delay between two signals is constant. How does the phase difference change with the frequency?",
+     "options": [
+      {
+       "t": "It grows linearly with the frequency"
+      },
+      {
+       "t": "It stays the same for all frequencies",
+       "why": "The time stays the same, the phase does not."
+      },
+      {
+       "t": "It falls linearly with the frequency",
+       "why": "A faster wave gets a larger phase difference."
+      },
+      {
+       "t": "It is always 90° at any frequency",
+       "why": "This is only true for one frequency."
+      }
+     ],
+     "why": "Δφ = Δt · 2πf.",
+     "slides": [
+      28
+     ],
+     "link": "#s5-dt",
+     "section": "s5"
+    },
+    {
+     "id": "exam-10",
+     "type": "mc",
+     "topic": "analytic signal",
+     "q": "Which two quantities does the analytic signal give at each moment?",
+     "options": [
+      {
+       "t": "Amplitude and phase"
+      },
+      {
+       "t": "Degree and strength",
+       "why": "These are values of a node."
+      },
+      {
+       "t": "Lag and model order",
+       "why": "These are settings of the measures."
+      },
+      {
+       "t": "Mean and variance",
+       "why": "These describe a whole signal."
+      }
+     ],
+     "why": "x̃(t) = A(t) · e<sup>iφ(t)</sup>.",
+     "slides": [
+      29,
+      30
+     ],
+     "link": "#s5-hil",
+     "section": "s5"
+    },
+    {
+     "id": "exam-11",
+     "type": "mc",
+     "topic": "least squares estimator",
+     "q": "What does the least-squares estimator minimize in the MVAR model?",
+     "options": [
+      {
+       "t": "The sum of the squared errors"
+      },
+      {
+       "t": "The number of channels M",
+       "why": "M is given by the recording."
+      },
+      {
+       "t": "The length of the window",
+       "why": "The window is chosen before."
+      },
+      {
+       "t": "The sum of the coefficients",
+       "why": "The coefficients should fit, not be small."
+      }
+     ],
+     "why": "The error is the difference between measurement and prediction.",
+     "slides": [
+      33,
+      34
+     ],
+     "link": "#s6-ls",
+     "section": "s6"
+    },
+    {
+     "id": "exam-12",
+     "type": "mc",
+     "topic": "Akaike criterion",
+     "q": "What are the two parts of the Akaike Information Criterion?",
+     "options": [
+      {
+       "t": "Estimation error and number of coefficients"
+      },
+      {
+       "t": "Clustering coefficient and path length",
+       "why": "These are the parts of the small-world index."
+      },
+      {
+       "t": "Amplitude and phase of the two channels",
+       "why": "These come from the analytic signal."
+      },
+      {
+       "t": "Signal and noise of the common reference",
+       "why": "The criterion does not know the reference."
+      }
+     ],
+     "why": "The error gets smaller with p, the penalty grows with p.",
+     "slides": [
+      36
+     ],
+     "link": "#s6-order",
+     "section": "s6"
+    },
+    {
+     "id": "exam-13",
+     "type": "mc",
+     "topic": "time reversal test",
+     "q": "After time reversal, Granger causality still shows the same direction. What does this mean?",
+     "options": [
+      {
+       "t": "The estimated direction is false"
+      },
+      {
+       "t": "The estimated direction is confirmed",
+       "why": "A true direction turns around."
+      },
+      {
+       "t": "The window was much too short",
+       "why": "The test does not check the window."
+      },
+      {
+       "t": "The signals have no noise at all",
+       "why": "It is the unequal noise that causes this."
+      }
+     ],
+     "why": "The asymmetry comes from the noise, not from the order in time.",
+     "slides": [
+      44
+     ],
+     "link": "#s7-snr",
+     "section": "s7"
+    },
+    {
+     "id": "exam-14",
+     "type": "mc",
+     "topic": "volume conduction",
+     "q": "What happens in volume conduction?",
+     "options": [
+      {
+       "t": "One source affects two electrodes at once"
+      },
+      {
+       "t": "One electrode measures only one source",
+       "why": "Then there would be no problem."
+      },
+      {
+       "t": "Two sources are connected by a fiber",
+       "why": "This would be a real connection."
+      },
+      {
+       "t": "The reference electrode falls off the head",
+       "why": "This is a technical fault."
+      }
+     ],
+     "why": "The field spreads. A connection appears without a true correlation.",
+     "slides": [
+      42
+     ],
+     "link": "#s7-zero",
+     "section": "s7"
+    },
+    {
+     "id": "exam-15",
+     "type": "mc",
+     "topic": "degree and matrix",
+     "q": "In a binary non-directional network, how do you read the degree of node B from the adjacency matrix?",
+     "options": [
+      {
+       "t": "Add up the entries in row B"
+      },
+      {
+       "t": "Add up the entries on the diagonal",
+       "why": "The diagonal is zero: no connection to itself."
+      },
+      {
+       "t": "Count the zeros in row B",
+       "why": "Zeros are the missing connections."
+      },
+      {
+       "t": "Count all rows of the matrix",
+       "why": "This is the number of nodes."
+      }
+     ],
+     "why": "Each 1 in the row is one neighbor.",
+     "slides": [
+      47,
+      50
+     ],
+     "link": "#s8-deg",
+     "section": "s8"
+    },
+    {
+     "id": "exam-16",
+     "type": "mc",
+     "topic": "network density",
+     "q": "A non-directional network has 6 nodes and 5 connections. What is its density?",
+     "options": [
+      {
+       "t": "1/3"
+      },
+      {
+       "t": "5/6",
+       "why": "Divide by the possible connections, not by the nodes."
+      },
+      {
+       "t": "1/6",
+       "why": "This would be right for 30 possible connections, as in a directional network."
+      },
+      {
+       "t": "1/2",
+       "why": "There are 15 possible connections, not 10."
+      }
+     ],
+     "why": "Possible: 6 · 5 / 2 = 15. 5/15 = 1/3.",
+     "slides": [
+      52
+     ],
+     "link": "#s8-dens",
+     "section": "s8"
+    },
+    {
+     "id": "exam-17",
+     "type": "mc",
+     "topic": "characteristic path length",
+     "q": "What is the characteristic path length?",
+     "options": [
+      {
+       "t": "The mean path length between two nodes"
+      },
+      {
+       "t": "The longest path that exists in the network",
+       "why": "It is a mean, not a maximum."
+      },
+      {
+       "t": "The number of paths that go through a hub",
+       "why": "This is another kind of measure."
+      },
+      {
+       "t": "The distance between two EEG electrodes",
+       "why": "Path length counts connections, not centimeters."
+      }
+     ],
+     "why": "A small value means good communication: integration.",
+     "slides": [
+      53
+     ],
+     "link": "#s9-path",
+     "section": "s9"
+    },
+    {
+     "id": "exam-18",
+     "type": "mc",
+     "topic": "network motifs",
+     "q": "What are network motifs?",
+     "options": [
+      {
+       "t": "Small patterns that occur more often than by chance"
+      },
+      {
+       "t": "Large groups of nodes with one specialized task",
+       "why": "These are modules."
+      },
+      {
+       "t": "Nodes with a very high number of connections",
+       "why": "These are hubs."
+      },
+      {
+       "t": "Random networks with the same density as ours",
+       "why": "These are null-hypothesis networks."
+      }
+     ],
+     "why": "Typically 3–4 nodes, for example a feedback loop.",
+     "slides": [
+      59
+     ],
+     "link": "#s9-motif",
+     "section": "s9"
+    },
+    {
+     "id": "exam-19",
+     "type": "mc",
+     "topic": "question of the network test",
+     "q": "We compare the path length of our network with random networks. Which question do we answer?",
+     "options": [
+      {
+       "t": "Is this network parameter statistically significant?"
+      },
+      {
+       "t": "Is the connection between two nodes significant?",
+       "why": "This is tested with surrogate data."
+      },
+      {
+       "t": "Do patients and healthy people differ?",
+       "why": "This is a comparison between groups."
+      },
+      {
+       "t": "Is the atlas correct for this subject?",
+       "why": "This is not a statistical test of the network."
+      }
+     ],
+     "why": "The random networks show which values chance gives.",
+     "slides": [
+      65,
+      67
+     ],
+     "link": "#s10-q",
+     "section": "s10"
+    },
+    {
+     "id": "exam-20",
+     "type": "mc",
+     "topic": "time of the model order",
+     "q": "The sampling rate is 500 Hz and the model order is p = 5. How far back does the Granger model look?",
+     "options": [
+      {
+       "t": "10 ms"
+      },
+      {
+       "t": "5 ms",
+       "why": "One sample is 2 ms, not 1 ms."
+      },
+      {
+       "t": "100 ms",
+       "why": "This would be 50 samples."
+      },
+      {
+       "t": "2.5 s",
+       "why": "Divide 5 by 500, do not multiply."
+      }
+     ],
+     "why": "5 samples / 500 per second = 0.01 s.",
+     "slides": [
+      73
+     ],
+     "link": "#s10-ex",
+     "section": "s10"
+    },
+    {
+     "id": "exam-21",
+     "type": "open",
+     "topic": "node definitions",
+     "q": "In which four ways can the nodes of a brain network be defined? Explain each one briefly.",
+     "model": "Electrodes or sensors: each EEG or MEG channel is a node. Brain sources: estimated sources of activity, for example by source localization from the EEG (inverse problem). Voxels: each spatial element of the image is a node. Brain regions (ROIs): several voxels are grouped and assigned to one region. Each node corresponds to a signal that is used to calculate the connectivity.",
+     "points": [
+      "Electrodes or sensors (EEG/MEG channels)",
+      "Estimated brain sources",
+      "Voxels",
+      "Brain regions (ROIs), groups of voxels"
+     ],
+     "slides": [
+      10,
+      12
+     ],
+     "link": "#s2-node",
+     "section": "s2"
+    },
+    {
+     "id": "exam-22",
+     "type": "open",
+     "topic": "Hilbert transform and phase locking",
+     "q": "What is phase locking, and how do we find the phase of a signal at each moment?",
+     "model": "Two signals are phase locked if their phase difference is constant over time. The instantaneous phase is found with the Hilbert transform. It gives the analytic signal x(t) + i·H{x(t)} = A(t)·e<sup>iφ(t)</sup>. The signal is represented by its amplitude and its phase, φ(t) = arctan(H{x(t)}/x(t)). Because the phase can jump by 2π, the difference is taken modulo 2π.",
+     "points": [
+      "Phase locking: constant phase difference",
+      "Hilbert transform",
+      "Analytic signal with amplitude and phase",
+      "arctan(H{x}/x), or difference modulo 2π"
+     ],
+     "slides": [
+      29,
+      30
+     ],
+     "link": "#s5-lock",
+     "section": "s5"
+    },
+    {
+     "id": "exam-23",
+     "type": "open",
+     "topic": "choice of the window",
+     "q": "Why do we use a sliding window in connectivity analysis, and what must you consider for its length?",
+     "model": "A single value for the whole recording can hide correlations of short duration. With a sliding window we study dynamic connectivity, the change over time, for example the transition from a non-epileptic to an epileptic state. A non-stationary signal is split into short segments that are assumed to be stationary. The length must fit the duration of the processes (temporal resolution). It must also be long enough for the frequency of interest: W ≥ F<sub>s</sub>/f<sub>d</sub>. For Granger causality, a high model order needs a longer window. The overlap depends on the processes.",
+     "points": [
+      "Dynamic connectivity: change over time, short events",
+      "Segments are assumed to be stationary",
+      "Temporal resolution: fits the duration of the process",
+      "Frequency resolution: W ≥ Fs/fd"
+     ],
+     "slides": [
+      38,
+      39,
+      72
+     ],
+     "link": "#s7-win",
+     "section": "s7"
+    },
+    {
+     "id": "exam-24",
+     "type": "open",
+     "topic": "degree distribution",
+     "q": "What is the degree distribution? Compare a random graph with most real networks.",
+     "model": "The degree of a node is the number of its connections. The degree distribution shows how frequent each degree is among all nodes. A large random graph has a binomial distribution: most nodes have a degree close to the mean. Most real networks have a power-law distribution: many nodes have few connections, and a few nodes, the hubs, have very many.",
+     "points": [
+      "Degree: number of connections of a node",
+      "Distribution: how frequent each degree is",
+      "Random graph: binomial, close to the mean",
+      "Real networks: power law",
+      "Many nodes with few connections, few hubs with many"
+     ],
+     "slides": [
+      50,
+      51
+     ],
+     "link": "#s8-dist",
+     "section": "s8"
+    },
+    {
+     "id": "exam-25",
+     "type": "open",
+     "topic": "local and global clustering",
+     "q": "Explain the local and the global clustering coefficient. Use the network with the connections 1–2, 1–3, 2–3 and 3–4.",
+     "model": "The local clustering coefficient is the ratio of real to possible connections among the neighbors of a node. Node 3 has the neighbors 1, 2 and 4. Three connections are possible, only 1–2 exists: C<sub>3</sub> = 1/3. The global coefficient is 3 times the number of triangles divided by the number of connected triplets. There is 1 triangle (1, 2, 3). The connected triplets are 3 from the triangle plus 1–3–4 and 2–3–4, together 5. C = 3/5.",
+     "points": [
+      "Local: real / possible connections among the neighbors",
+      "Correct local example, for node 3: 1/3 (node 1 or 2: 1; node 4: 0)",
+      "Global: 3 · triangles / connected triplets",
+      "1 triangle, 5 triplets",
+      "Result 3/5"
+     ],
+     "slides": [
+      54,
+      56,
+      57
+     ],
+     "link": "#s9-global",
+     "section": "s9"
+    },
+    {
+     "id": "exam-26",
+     "type": "open",
+     "topic": "permutation resampling",
+     "q": "Explain how permutation resampling tests the difference between two groups.",
+     "model": "First we calculate the difference between the two initial groups. Then we pool all subjects and create new groups of the same size by random sampling. We compare the new groups in the same way and repeat this many times. If such a difference is observed only for the initial groups, it is not attributed to random chance: it is statistically significant. If the random groups often show the same difference, it can be chance.",
+     "points": [
+      "Difference of the initial groups",
+      "Pool all subjects, make new random groups",
+      "Compare the new groups again, many times",
+      "Difference only for the initial groups: not random chance"
+     ],
+     "slides": [
+      67
+     ],
+     "link": "#s10-perm",
+     "section": "s10"
+    }
+   ]
+  }
+ ]
+}

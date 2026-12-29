@@ -1,6 +1,7 @@
 # Biosignals study site
 
-Study notes with animations and tests, one page per signal. EMG, ECG and EEG are ready.
+Study notes with animations and tests, one page per lecture: EMG, ECG, EEG, MRI (with fMRI)
+and connectivity (brain networks).
 Plain HTML, CSS and JavaScript: nothing to install or build.
 
 ## Run it on your computer
@@ -40,7 +41,7 @@ repository name works.
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home page, one row per signal |
+| `index.html` | Home page, one row per lecture |
 | `emg/index.html` | The EMG notes |
 | `emg/generation.js`, `recording.js`, `processing.js` | The EMG figures: sections 1–5, 6–8, 9–10 |
 | `ecg/index.html` | The ECG notes |
@@ -49,12 +50,16 @@ repository name works.
 | `ecg/leads.html`, `ecg/leads.js` | "The leads, made simple": why the wave changes from lead to lead |
 | `eeg/index.html` | The EEG notes |
 | `eeg/cells.js`, `recording.js`, `processing.js` | The EEG figures: sections 1–5, 6–8, 9–10 |
-| `data/emg-questions.json`, `ecg-`, `eeg-` | All questions, one file per signal |
+| `mri/index.html` | The MRI notes: MRI first, then fMRI |
+| `mri/physics.js`, `image.js`, `fmri.js` | The MRI figures |
+| `connectivity/index.html` | The connectivity and brain network notes |
+| `connectivity/signals.js`, `networks.js` | The connectivity figures: sections 1–6, 7–10 |
+| `data/emg-questions.json`, `ecg-`, `eeg-`, `mri-`, `connectivity-` | All questions, one file per lecture |
 | `assets/css/site.css` | Design. Colors are at the top, for light and dark |
 | `assets/js/core.js` | Theme, table of contents, saving |
 | `assets/js/anim.js` | Figures: Play, Pause, Step, Restart, sliders, drawing |
 | `assets/js/quiz.js` | Tests, scores, review list |
-| `assets/js/dsp.js` | Signal math: filters, spectrum, ICA, simulated EMG, ECG and EEG |
+| `assets/js/dsp.js` | Signal math: filters, spectrum, ICA, simulated signals, MRI, connectivity, networks |
 | `tests/check.js` | Content checks: `node tests/check.js` |
 | `source/` | The lecture slides. Not in git |
 
@@ -81,18 +86,18 @@ Each test in the JSON file has an `id` that matches `<div class="quiz" data-test
 
 Run `node tests/check.js` afterwards.
 
-## Add the next signal
+## Add another page
 
-Example: fMRI.
+Example: a page called `next`.
 
 1. Put the slides in `source/`.
-2. Copy `ecg/index.html` to `fmri/index.html`. Replace the text, keep the structure: `s1` to `s11`, `exam`,
+2. Copy `ecg/index.html` to `next/index.html`. Replace the text, keep the structure: `s1` to `s11`, `exam`,
    `progress`, and the same links in the table of contents. At the bottom, change `bio.ecg.read11` to
-   `bio.fmri.read11` and the question file to `../data/fmri-questions.json`.
-3. Write the figures in `fmri/*.js`. `Bio.stepper` makes a figure with steps, `Bio.figure` one with sliders or
-   buttons. The EMG, ECG and EEG files are examples. A figure needs `<div class="fig" id="...">` with a title and a note on the page.
-4. Create `data/fmri-questions.json` with `"signal": "fmri"`. This keeps its scores apart from the others.
-5. In the home page `index.html`, turn the fMRI row into a link like the ECG row.
+   `bio.next.read11` and the question file to `../data/next-questions.json`.
+3. Write the figures in `next/*.js`. `Bio.stepper` makes a figure with steps, `Bio.figure` one with sliders or
+   buttons. The files of the other pages are examples. A figure needs `<div class="fig" id="...">` with a title and a note on the page.
+4. Create `data/next-questions.json` with `"signal": "next"`. This keeps its scores apart from the others.
+5. In the home page `index.html`, add a row like the others.
 6. In `tests/check.js`, add a line to `SIGNALS`: folder, number of slides, and the slides without content.
 
 Give a new concept one color in `site.css`, in both light and dark, and always add a text label.

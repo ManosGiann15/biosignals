@@ -43,6 +43,13 @@
   --c-repol: #5a54b8;   /* heart muscle that is repolarizing */
   --c-exc: #3b7a00;      /* excitatory synapse */
   --c-inh: #2a5f9e;      /* inhibitory synapse */
+  --c-b0: #3b5b94;      /* outside magnetic field */
+  --c-mag: #c03a10;     /* net magnetization */
+  --c-rf: #8a35b5;      /* RF pulse */
+  --c-xi: #00756f;      /* connectivity: signal i */
+  --c-xj: #8a35b5;      /* connectivity: signal j */
+  --c-link: #1f5fa8;    /* connection between two nodes */
+  --c-false: #b3261e;   /* connection that is not real */
   --mu1: #a08226;       /* motor units, small to large: one hue, light to dark */
   --mu2: #8a6a00;
   --mu3: #513e00;
@@ -85,6 +92,13 @@
   --c-repol: #aaa5ff;
   --c-exc: #9bd450;
   --c-inh: #7fb8f0;
+  --c-b0: #9fb9ea;
+  --c-mag: #ff9468;
+  --c-rf: #d8a0f7;
+  --c-xi: #3fc9bf;
+  --c-xj: #d8a0f7;
+  --c-link: #86bdf5;
+  --c-false: #ff8d84;
   --mu1: #8a742c;
   --mu2: #c9a73a;
   --mu3: #ffe58f;
@@ -206,6 +220,8 @@ tbody th { font-weight: 700; }
 .c-nerve { color: var(--c-nerve); } .c-muscle { color: var(--c-muscle); } .c-signal { color: var(--c-signal); }
 .c-o2 { color: var(--c-o2); } .c-noo2 { color: var(--c-noo2); } .c-depol { color: var(--c-depol); } .c-repol { color: var(--c-repol); }
 .c-exc { color: var(--c-exc); } .c-inh { color: var(--c-inh); } .c-noise { color: var(--c-noise); }
+.c-b0 { color: var(--c-b0); } .c-mag { color: var(--c-mag); } .c-rf { color: var(--c-rf); }
+.c-xi { color: var(--c-xi); } .c-xj { color: var(--c-xj); } .c-link { color: var(--c-link); } .c-false { color: var(--c-false); }
 .exam .c { color: inherit; }
 
 /* figures and animations */
@@ -255,7 +271,7 @@ tbody th { font-weight: 700; }
 .home-main > p { max-width: 40rem; }
 .signals { list-style: none; padding: 0; margin: 2.5rem 0; border-top: 3px solid var(--ink); }
 .signals li { margin: 0; border-bottom: 1px solid var(--line); }
-.signals .card { display: grid; grid-template-columns: 7rem 1fr 14rem; gap: 1.5rem; align-items: center; padding: 1.5rem 0; text-decoration: none; }
+.signals .card { display: grid; grid-template-columns: 9.5rem 1fr 14rem; gap: 1.5rem; align-items: center; padding: 1.5rem 0; text-decoration: none; }
 .signals a.card:hover { background: var(--panel); }
 .signals h2 { margin: 0; }
 .signals p { margin: 0; }
@@ -270,6 +286,8 @@ tbody th { font-weight: 700; }
 @media print {
   .side, .fig-ctl, .quiz, .no-print, .skip { display: none !important; }
   .layout { display: block; padding: 0; }
+  .fig { break-inside: avoid; }
+  .fig canvas { height: auto !important; }
   body { font-size: 9.5pt; line-height: 1.32; }
   body.print-summary main > *:not(#s11) { display: none !important; }
   main { padding: 0; max-width: none; }

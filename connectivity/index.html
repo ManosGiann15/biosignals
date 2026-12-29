@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connectivity and brain networks: study notes</title>
+<meta name="description" content="Study notes, animations and tests for the lecture on brain networks and functional connectivity.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/core.js"></script>
+</head>
+<body>
+<a class="skip" href="#s1">Skip to the notes</a>
+<div class="layout">
+<nav class="side" aria-label="Sections">
+  <button class="toc-toggle" type="button" aria-expanded="false"><span class="now">Sections</span><span>Sections</span></button>
+  <div class="side-in">
+    <a class="home" href="../index.html">All signals</a>
+    <div class="toc">
+      <p class="toc-group">What is connected?</p>
+      <ol>
+        <li><a href="#s1"><span class="tick"></span><span class="name">1. Types of connectivity</span><span class="pct"></span></a></li>
+        <li><a href="#s2"><span class="tick"></span><span class="name">2. Workflow and nodes</span><span class="pct"></span></a></li>
+      </ol>
+      <p class="toc-group">Measuring a connection</p>
+      <ol>
+        <li><a href="#s3"><span class="tick"></span><span class="name">3. Families of measures</span><span class="pct"></span></a></li>
+        <li><a href="#s4"><span class="tick"></span><span class="name">4. Cross-correlation</span><span class="pct"></span></a></li>
+        <li><a href="#s5"><span class="tick"></span><span class="name">5. Phase Lag Index</span><span class="pct"></span></a></li>
+        <li><a href="#s6"><span class="tick"></span><span class="name">6. Granger causality</span><span class="pct"></span></a></li>
+        <li><a href="#s7"><span class="tick"></span><span class="name">7. Windows and problems</span><span class="pct"></span></a></li>
+      </ol>
+      <p class="toc-group">Studying the network</p>
+      <ol>
+        <li><a href="#s8"><span class="tick"></span><span class="name">8. Graph, matrix, degree</span><span class="pct"></span></a></li>
+        <li><a href="#s9"><span class="tick"></span><span class="name">9. Paths, groups, hubs</span><span class="pct"></span></a></li>
+        <li><a href="#s10"><span class="tick"></span><span class="name">10. Statistics and an example</span><span class="pct"></span></a></li>
+      </ol>
+      <p class="toc-group">Before the exam</p>
+      <ol>
+        <li><a href="#s11"><span class="tick"></span><span class="name">11. One-page summary</span><span class="pct"></span></a></li>
+        <li><a href="#exam"><span class="tick"></span><span class="name">Final exam</span><span class="pct"></span></a></li>
+        <li><a href="#progress"><span></span><span class="name">My progress</span><span></span></a></li>
+      </ol>
+    </div>
+    <div class="side-tools"><button type="button" data-act="theme">Dark mode</button></div>
+  </div>
+</nav>
+
+<main>
+<header>
+  <h1>Connectivity and brain networks</h1>
+  <p class="lead">Notes for the lecture "Brain Networks &amp; Functional Connectivity", 76 slides. Read a section, play its figures, then take its test. The section gets its tick when the test is finished.</p>
+  <p>This lecture has no slide with an exam list, unlike the MRI lecture. So the notes and tests cover all slides.</p>
+  <p>Three kinds of box appear in these notes:</p>
+  <div class="exam"><b>Say this in the exam</b><p>The wording to learn. It follows the slides.</p></div>
+  <div class="beyond"><b>Beyond the slides</b><p>Extra background that helps you understand. The tests never ask about it.</p></div>
+  <div class="watch"><b>Watch out</b><p>A place where a slide is wrong, unclear or contradicts another slide.</p></div>
+  <p>Colors always mean the same thing:
+    <span class="c c-xi">first signal, x<sub>i</sub></span>, <span class="c c-xj">second signal, x<sub>j</sub></span>, <span class="c c-link">connection</span>, <span class="c c-false">false connection or error</span>, <span class="c c-nerve">source of the activity</span>, <span class="c c-ach">hub</span>.</p>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="topic" id="s1">
+<h2>1. Types of connectivity</h2>
+<p>The other lectures looked at single signals. This one asks how brain areas <b>work together</b>. You take many signals, measure which ones are related, and get a network.</p>
+<h3 id="s1-two">Structural and functional <span class="ref">slides 4, 5</span></h3>
+<p>Two sprinters can be connected in two ways. A blind runner and the guide hold the same band: a <b>physical</b> connection. Eight sprinters in a race are not tied together, but they move in a <b>coordinated</b> way. The brain has both kinds.</p>
+<div class="fig" id="n-types"><p class="fig-title">Try it: a cable or a common rhythm?</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Top view of the head, simplified. The five signals are simulated.</p></div>
+<div class="table"><table class="stack">
+<thead><tr><th></th><th>Structural connectivity</th><th>Functional connectivity</th></tr></thead>
+<tbody>
+<tr><th scope="row">Studies</th><td data-l="Structural">Physical connections among brain areas</td><td data-l="Functional">Functional correlations among brain areas</td></tr>
+<tr><th scope="row">Meaning</th><td data-l="Structural">Physical pathway for the transmission of neural signals</td><td data-l="Functional">Coordinated function. A physical connection is not a prerequisite</td></tr>
+<tr><th scope="row">Technique</th><td data-l="Structural">DTI: finds the white matter fiber tracts</td><td data-l="Functional">fMRI, PET, EEG, MEG</td></tr>
+</tbody></table></div>
+<p><dfn>DTI</dfn>, Diffusion Tensor Imaging, is an MRI technique. It follows the diffusion of water molecules. Water moves more easily along the fibers than across them, so the diffusion shows where the fibers run. More about it is in the <a href="../mri/index.html#s7-dti">MRI notes</a>.</p>
+<div class="exam"><b>Say this in the exam</b><p>Structural connectivity studies the physical connections among brain areas, the pathways for the transmission of neural signals. The technique is DTI, based on the diffusion of water molecules; it identifies white matter fiber tracts. Functional connectivity studies the functional correlations among brain areas, their coordinated function. A physical connection is not a prerequisite. <span class="ref">slides 4, 5</span></p></div>
+
+<h3 id="s1-dir">With and without a direction <span class="ref">slide 6</span></h3>
+<ul>
+  <li><dfn>Non-directional</dfn> (coupling): two areas are active together. You do not say who leads. Like sprinters side by side.</li>
+  <li><dfn>Directional</dfn>: the activity of one area <b>predicts</b> or "guides" the activity of another. The lecture calls this a causal relationship. Like one person running away and a crowd that follows.</li>
+</ul>
+<div class="table"><table class="stack">
+<thead><tr><th>Technique</th><th>Spatial resolution</th><th>Temporal resolution</th></tr></thead>
+<tbody>
+<tr><th scope="row">fMRI</th><td data-l="Spatial">1–10 mm</td><td data-l="Temporal">1 s</td></tr>
+<tr><th scope="row">PET</th><td data-l="Spatial">4 mm</td><td data-l="Temporal">0.5 min</td></tr>
+<tr><th scope="row">EEG, MEG</th><td data-l="Spatial">1–10 cm</td><td data-l="Temporal">below 1 ms</td></tr>
+</tbody></table></div>
+<p><dfn>Spatial resolution</dfn>: how small a detail you can see. <dfn>Temporal resolution</dfn>: how fast a change you can see. fMRI and PET know better <b>where</b>. EEG and MEG know better <b>when</b>. <dfn>PET</dfn> uses a weakly radioactive substance in the blood. <dfn>MEG</dfn> measures the magnetic field of the brain activity.</p>
+
+<h3 id="s1-weight">With and without a strength <span class="ref">slide 7</span></h3>
+<div class="fig" id="n-four"><p class="fig-title">Try it: the four kinds of network</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Two yes/no questions give four kinds.</p></div>
+<ul>
+  <li><dfn>Binary</dfn> (non-weighted): the connection <b>exists</b> or it does not. 1 or 0.</li>
+  <li><dfn>Weighted</dfn>: the connection has a <b>strength</b>, its weight.</li>
+</ul>
+<div class="exam"><b>Say this in the exam</b><p>There are four kinds of connectivity network: binary non-directional, weighted non-directional, binary directional and weighted directional. A binary network shows only the existence of a connection, a weighted network also its strength. <span class="ref">slide 7</span></p></div>
+
+<h3 id="s1-limit">How the two types belong together <span class="ref">slide 8</span></h3>
+<p>The structure sets limits for the function. Signals can only travel where there are fibers. So the structure puts <b>restrictions</b> on the functional connections. But two areas without a direct cable can still work together, for example through a third area.</p>
+<div class="quiz" data-test="s1"></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="topic" id="s2">
+<h2>2. Workflow and nodes</h2>
+<h3 id="s2-flow">The five steps of a study <span class="ref">slide 9</span></h3>
+<div class="fig" id="n-flow"><p class="fig-title">From signals to a result</p><p class="fig-note">Six simulated signals. The numbers in the matrix are calculated from them. The two groups in the last step are invented.</p></div>
+<div class="exam"><b>Say this in the exam</b><ol>
+<li>We have <b>M signals</b> x<sub>i</sub>, i = 1 … M, for example EEG channels or brain activity sources.</li>
+<li>We <b>study the relationships</b> among the signals. A connectivity measure gives the coefficients g<sub>ij</sub> between x<sub>i</sub> and x<sub>j</sub>.</li>
+<li><b>Network construction and selection of connections</b>, based on a threshold or on statistical analysis.</li>
+<li><b>Network study</b> with graph theory.</li>
+<li><b>Statistical analysis</b>: comparison among individuals, conditions or populations. <span class="ref">slide 9</span></li></ol></div>
+
+<h3 id="s2-node">What is a node? <span class="ref">slides 10–12</span></h3>
+<p>A network has <dfn>nodes</dfn> (the points) and <dfn>connections</dfn> (the lines, also called edges). Each node needs <b>one signal</b>, because the connectivity is calculated between signals. There are four choices:</p>
+<div class="table"><table class="stack">
+<thead><tr><th>Node</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><th scope="row">Electrodes, sensors</th><td>EEG or MEG channels</td></tr>
+<tr><th scope="row">Brain sources</th><td>Estimated sources of activity, for example by source localization from the EEG</td></tr>
+<tr><th scope="row">Voxels</th><td>Each small volume element of the image is one node</td></tr>
+<tr><th scope="row">Brain regions (ROIs)</th><td>Many voxels grouped into one region of interest</td></tr>
+</tbody></table></div>
+<p>An electrode does not see only the brain area below it. About 50% of the surface EEG comes from the area right below the electrode. 95% comes from an area with a diameter of 6 cm. To get nodes <b>inside</b> the brain, you calculate back from the scalp to the sources. This is the <dfn>inverse problem</dfn>; its solution is called <dfn>source localization</dfn>.</p>
+<p>With fMRI, brain areas are grouped. The nodes then stand for the main sources of activity.</p>
+<div class="beyond"><b>Beyond the slides</b><p>Why is it a problem? If you know the sources, the voltages on the scalp are clear: the forward problem, with one answer. In the other direction, many different sources can give the same voltages. So you need extra assumptions, and the result is an estimate.</p></div>
+
+<h3 id="s2-parc">Brain parcellation <span class="ref">slides 13, 14</span></h3>
+<p><dfn>Parcellation</dfn> means: divide the brain into separate regions (parcels, ROIs) that become the nodes. The map with the borders is a <dfn>brain atlas</dfn>. An atlas can be <b>anatomical</b> (borders from the structure) or <b>functional</b> (borders from the activity).</p>
+<div class="exam"><b>Say this in the exam</b><ol>
+<li><b>Select an atlas</b> with predefined anatomical or functional regions.</li>
+<li><b>Align</b> the atlas with the anatomy of the subject or with a standard brain model (template).</li>
+<li><b>Assign</b> each voxel or estimated source to a region, based on its spatial coordinates.</li>
+<li><b>Define the nodes.</b> <span class="ref">slide 13</span></li></ol></div>
+<div class="fig" id="n-parc"><p class="fig-title">Try it: voxels or regions?</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">One slice of a very small simulated brain with four regions. Each voxel has the signal of its region plus noise.</p></div>
+<ul>
+  <li><b>EEG</b>: first source localization, then each source goes to a region of the atlas.</li>
+  <li><b>MRI</b> (structural MRI, fMRI, DTI): first the regions from an anatomical atlas, then the signal of each region.</li>
+  <li><dfn>Voxel-based analysis</dfn>: one voxel = one node. In fMRI its signal is the intensity of the voxel over time.</li>
+  <li><dfn>ROI-based analysis</dfn>: many voxels together. In fMRI the signal is the BOLD signal of the region, for example the <b>mean of all its voxels at each time point</b>.</li>
+</ul>
+
+<h3 id="s2-rules">Rules for a good parcellation <span class="ref">slide 15</span></h3>
+<p>You must choose the number of nodes, the criterion for grouping (anatomical or functional), and the extent and borders of the regions.</p>
+<div class="exam"><b>Say this in the exam</b><ul>
+<li>The ROIs should fully <b>cover</b> the brain regions under investigation, <b>without overlapping</b>.</li>
+<li>Each ROI should be <b>homogeneous</b>: no mix of voxels from different regions.</li>
+<li>The atlas and the parcellation affect the topology and the parameters of the network. So two networks can be compared directly only if they use the <b>same parcellation</b>. <span class="ref">slide 15</span></li></ul></div>
+<div class="quiz" data-test="s2"></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="topic" id="s3">
+<h2>3. Families of connectivity measures</h2>
+<h3 id="s3-class">Seven questions about a measure <span class="ref">slide 17</span></h3>
+<p>A connectivity measure is a calculation. In: two or more signals. Out: a number g<sub>ij</sub>. There are many measures. Seven questions sort them:</p>
+<div class="table"><table class="stack">
+<thead><tr><th>Question</th><th>The two families</th></tr></thead>
+<tbody>
+<tr><th scope="row">Does it show who leads?</th><td>Directional (g<sub>ij</sub> ≠ g<sub>ji</sub>) or non-directional (g<sub>ij</sub> = g<sub>ji</sub>)</td></tr>
+<tr><th scope="row">Which relation can it find?</th><td>Linear or non-linear</td></tr>
+<tr><th scope="row">What does it compare?</th><td>Phase or amplitude</td></tr>
+<tr><th scope="row">In which form is the signal?</th><td>Time domain or frequency domain</td></tr>
+<tr><th scope="row">Does it use a delay?</th><td>Zero-lag or time-lag</td></tr>
+<tr><th scope="row">Does it need a model?</th><td>Parametric (with a model that has parameters) or non-parametric</td></tr>
+<tr><th scope="row">How many signals at once?</th><td>Bivariate (two) or multivariate (all)</td></tr>
+</tbody></table></div>
+<p>An exam question can be "Why use …?". Here are the reasons for each pair.</p>
+
+<h3 id="s3-dir">Directional or non-directional <span class="ref">slide 18</span></h3>
+<ul>
+  <li><b>Directional</b>: to find the first sources of activity that "drive" other areas, and the paths of the information transfer.</li>
+  <li><b>Non-directional</b>: to study all areas that are involved. It shows a larger number of connections.</li>
+</ul>
+<h3 id="s3-lin">Linear or non-linear <span class="ref">slide 19</span></h3>
+<ul>
+  <li><b>Linear</b>: easier to interpret, and more robust against noise. A non-linear method is more likely to model the noise.</li>
+  <li><b>Non-linear</b>: can describe more complex phenomena.</li>
+</ul>
+
+<h3 id="s3-phase">Amplitude or phase <span class="ref">slide 20</span></h3>
+<p>A wave has a height and a position. The <dfn>amplitude</dfn> says how strong the activity is at this moment. The <dfn>phase</dfn> says where in the wave we are: on the top, on the way down, at the bottom.</p>
+<div class="fig" id="n-amp"><p class="fig-title">Try it: two ways to be connected</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simulated signals. The amplitude correlation and the PLI (section 5) are calculated from them.</p></div>
+<div class="exam"><b>Say this in the exam</b><ul>
+<li><b>Amplitude-based</b>: studies correlations between changes of the amplitude. It finds regions with coordinated increases and decreases in the intensity of activity.</li>
+<li><b>Phase-based</b>: studies the temporal synchronization between regions through the phase relationships. It finds stable phase differences, even without a correlation of the amplitudes. It can reduce false connections by rejecting zero-phase-lag correlations, for example from volume conduction. <span class="ref">slide 20</span></li></ul></div>
+
+<h3 id="s3-freq">Time or frequency domain <span class="ref">slide 21</span></h3>
+<p>In the frequency domain you can study the synchronized activity for each EEG band, and build <b>a separate network for each band</b>. The alpha network can look different from the theta network.</p>
+<div class="watch"><b>Watch out</b><p>Slide 21 gives alpha as 8–13 Hz and beta as 13–30 Hz. The EEG lecture gives 8–12 Hz and 12–25 Hz. Both are common; the borders are a convention. In the exam, use the numbers of the lecture the question is about.</p></div>
+
+<h3 id="s3-lag">Zero-lag or time-lag <span class="ref">slide 22</span></h3>
+<p><dfn>Lag</dfn> means delay. Zero lag means: at the same moment.</p>
+<ul>
+  <li><b>Zero-lag</b>: finds simultaneous activity between regions.</li>
+  <li><b>Time-lag</b>: shows the order in time, and with it possible directions of information transfer. It can reduce false zero-lag correlations from a common reference or from volume conduction.</li>
+</ul>
+
+<h3 id="s3-multi">Bivariate or multivariate <span class="ref">slides 23, 24</span></h3>
+<p>This is the most important pair. Imagine that node 1 sends its activity to four others, and each one gets it a little later than the one before.</p>
+<div class="fig" id="n-multi"><p class="fig-title">Try it: one source, five nodes</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simulated after the idea of slide 23. The arrows are calculated with Granger causality (section 6), not drawn by hand.</p></div>
+<div class="table"><table class="stack">
+<thead><tr><th></th><th>Bivariate</th><th>Multivariate</th></tr></thead>
+<tbody>
+<tr><th scope="row">How</th><td data-l="Bivariate">Studies pairs of channels</td><td data-l="Multivariate">Considers all channels at the same time</td></tr>
+<tr><th scope="row">Indirect connections</th><td data-l="Bivariate">Cannot separate direct and indirect. Too many connections</td><td data-l="Multivariate">Can recognize the indirect ones</td></tr>
+<tr><th scope="row">Use it to find</th><td data-l="Bivariate">Groups of involved nodes, and hubs that take part in many processes</td><td data-l="Multivariate">Sources of activity and paths of information transfer</td></tr>
+</tbody></table></div>
+
+<h3 id="s3-table">Three examples <span class="ref">slide 25</span></h3>
+<p>The next three sections explain one measure each. This is the table to know:</p>
+<div class="table"><table class="stack">
+<thead><tr><th></th><th>Cross-correlation</th><th>Phase Lag Index</th><th>Granger causality</th></tr></thead>
+<tbody>
+<tr><th scope="row">Direction</th><td data-l="Cross-corr.">Non-directional*</td><td data-l="PLI">Non-directional</td><td data-l="Granger">Directional</td></tr>
+<tr><th scope="row">Relation</th><td data-l="Cross-corr.">Linear</td><td data-l="PLI">Non-linear</td><td data-l="Granger">Linear*</td></tr>
+<tr><th scope="row">Compares</th><td data-l="Cross-corr.">Amplitude</td><td data-l="PLI">Phase</td><td data-l="Granger">Amplitude</td></tr>
+<tr><th scope="row">Model</th><td data-l="Cross-corr.">Non-parametric</td><td data-l="PLI">Non-parametric</td><td data-l="Granger">Parametric</td></tr>
+<tr><th scope="row">Lag</th><td data-l="Cross-corr.">Time-lag*</td><td data-l="PLI">Time-lag</td><td data-l="Granger">Time-lag</td></tr>
+<tr><th scope="row">Signals</th><td data-l="Cross-corr.">Bivariate</td><td data-l="PLI">Bivariate</td><td data-l="Granger">Multivariate</td></tr>
+<tr><th scope="row">Domain</th><td data-l="Cross-corr.">Time</td><td data-l="PLI">Time</td><td data-l="Granger">Time*</td></tr>
+</tbody></table></div>
+<div class="watch"><b>Watch out</b><p>The stars are on slide 25, but the slide does not explain them. The most likely meaning: "usually, with exceptions". The lag of the highest cross-correlation gives a hint about the direction (slide 27). With lag 0 only, cross-correlation is a zero-lag measure (slide 73). Granger causality also exists in the frequency domain (the curves on slides 43–45) and in non-linear versions.</p></div>
+<div class="quiz" data-test="s3"></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="topic" id="s4">
+<h2>4. Cross-correlation</h2>
+<h3 id="s4-idea">The idea <span class="ref">slides 26, 27</span></h3>
+<p>Put two signals on top of each other. Do they go up and down together? Then shift one of them and compare again. The shift is the <dfn>lag</dfn> τ (tau).</p>
+<div class="fig" id="n-xcorr"><p class="fig-title">Try it: find the lag</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Three simulated pairs. The lower curve is calculated with the formula of slide 26.</p></div>
+
+<h3 id="s4-form">The formula <span class="ref">slide 26</span></h3>
+<div class="exam"><b>Say this in the exam</b><p>For two signals x<sub>i</sub>, x<sub>j</sub> with N samples:</p><p><b>C<sub>ij</sub>(τ) = 1/(N − τ) · Σ<sub>t=1…N−τ</sub> [ (x<sub>i</sub>(t) − x̄<sub>i</sub>) / σ<sub>xi</sub> ] · [ (x<sub>j</sub>(t + τ) − x̄<sub>j</sub>) / σ<sub>xj</sub> ]</b></p><p>It lies between −1 and 1. x̄ is the mean, σ the standard deviation. <span class="ref">slide 26</span></p></div>
+<p>Read it in four steps:</p>
+<ol class="chain">
+  <li><span>Subtract the mean. Now each value says: above or below normal?</span></li>
+  <li><span>Divide by the standard deviation. Now big and small signals can be compared.</span></li>
+  <li><span>Multiply the two values. Both above, or both below: positive. One above, one below: negative.</span></li>
+  <li><span>Take the mean over all pairs of samples. With a lag τ, only N − τ pairs are left.</span></li>
+</ol>
+
+<h3 id="s4-val">What the value means <span class="ref">slide 26</span></h3>
+<div class="fig" id="n-scatter"><p class="fig-title">Try it: four relations</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Each dot is one moment: x<sub>i</sub> to the right, x<sub>j</sub> upward.</p></div>
+<ul>
+  <li>Close to <b>1</b>: strong positive linear correlation.</li>
+  <li>Close to <b>−1</b>: strong negative linear correlation.</li>
+  <li><b>0</b>: no <b>linear</b> correlation. A non-linear relation is still possible.</li>
+</ul>
+
+<h3 id="s4-dir">Who comes first? <span class="ref">slide 27</span></h3>
+<p>Look for the lag with the strongest correlation, <b>τ<sub>c</sub></b>. It gives an estimate of the direction:</p>
+<div class="exam"><b>Say this in the exam</b><ul>
+<li>τ<sub>c</sub> &gt; 0: <b>x<sub>i</sub> precedes</b>.</li>
+<li>τ<sub>c</sub> &lt; 0: <b>x<sub>j</sub> precedes</b>.</li>
+<li>τ<sub>c</sub> ≈ 0: the signals are <b>synchronized</b>. The value at lag 0 is the <dfn>Pearson correlation</dfn>. <span class="ref">slide 27</span></li></ul></div>
+<p>How to remember it: τ &gt; 0 compares x<sub>i</sub> now with x<sub>j</sub> <b>later</b>. If this fits best, x<sub>j</sub> does later what x<sub>i</sub> does now. So x<sub>i</sub> was first.</p>
+<div class="watch"><b>Watch out</b><p>The drawing on slide 27 shows x<sub>j</sub>(t + τ) as a <b>delayed</b> signal, moved to the right. For τ &gt; 0 that is x<sub>j</sub>(t − τ). The term x<sub>j</sub>(t + τ) reads <b>later</b> values, so the curve moves to the <b>left</b>. The formula and the rule for τ<sub>c</sub> on the slides are right.</p></div>
+<div class="quiz" data-test="s4"></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="topic" id="s5">
+<h2>5. Phase Lag Index (PLI)</h2>
+<h3 id="s5-dt">A delay is a phase difference <span class="ref">slide 28</span></h3>
+<p>If one signal always comes a fixed time later, there is a fixed difference in phase. One complete wave is a full circle: 360° or 2π.</p>
+<div class="exam"><b>Say this in the exam</b><p>A constant time difference between two signals causes a phase difference, ideally a <b>linear function of the frequency</b>: <b>Δφ = Δt · 2πf</b>. Example: f = 500 Hz and Δt = 0.5 ms give Δφ = 90°. <span class="ref">slide 28</span></p></div>
+<p>Check the example: one wave of 500 Hz lasts 1/500 s = 2 ms. 0.5 ms is a quarter of it. A quarter of 360° is 90°.</p>
+<div class="fig" id="n-dt"><p class="fig-title">Try it: the same delay at other frequencies</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">The delay stays 0.5 ms all the time.</p></div>
+<p>The trap: a phase difference of <b>2π</b> looks exactly like no difference. So be careful when you interpret it.</p>
+
+<h3 id="s5-hil">How to get the phase of a real signal <span class="ref">slides 29, 30</span></h3>
+<div class="fig" id="n-phase"><p class="fig-title">From a wave to an arrow</p><p class="fig-note">A clean simulated wave. A real EEG must first be filtered to a narrow band. Otherwise the phase has no clear meaning.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>The instantaneous phase comes from the <b>Hilbert transform</b> H. The <b>analytic signal</b> is x̃(t) = x(t) + i · H{x(t)} = A<sub>x</sub>(t) · e<sup>iφ<sub>x</sub>(t)</sup>. It represents the signal by its amplitude A<sub>x</sub> and its phase <b>φ<sub>x</sub>(t) = arctan[ H{x(t)} / x(t) ]</b>. <span class="ref">slides 29, 30</span></p></div>
+<p><dfn>Instantaneous</dfn> means: at each single moment. The letter i is the imaginary unit. You only need it as "the second axis": x(t) on the real axis, H{x(t)} on the imaginary axis.</p>
+
+<h3 id="s5-lock">Phase locking <span class="ref">slide 29</span></h3>
+<p>Two signals are <dfn>phase locked</dfn> if their phase difference stays constant: Δφ(t) = |φ<sub>xi</sub>(t) − φ<sub>xj</sub>(t)| = const. The calculated phase can jump by 2π, because after 360° the circle starts again. So we use the difference <b>mod 2π</b>: full circles are removed.</p>
+
+<h3 id="s5-pli">The index <span class="ref">slide 29</span></h3>
+<p>The PLI asks only one thing at each moment: is signal 1 <b>ahead</b> (+1) or <b>behind</b> (−1)? This is the sign function, <b>sgn</b>. Then it takes the mean.</p>
+<div class="fig" id="n-pli"><p class="fig-title">Try it: do the signs agree?</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Each dot is the phase difference at one of 160 moments. The arrow marks difference zero.</p></div>
+<div class="exam"><b>Say this in the exam</b><p><b>PLI<sub>ij</sub> = 1/N · | Σ<sub>t=1…N</sub> sgn[Δφ<sub>c,ij</sub>(t)] |</b>, with 0 ≤ PLI ≤ 1. We examine if there is a phase difference that <b>does not change its sign</b>. PLI = 1: one signal always leads. PLI = 0: no phase relation, or a phase difference around zero. <span class="ref">slide 29</span></p></div>
+<p>This is the strength of the PLI: volume conduction and a common reference give a phase difference of zero. Their signs cancel, so the PLI ignores them.</p>
+<div class="watch"><b>Watch out</b><p>Slide 29 writes the phase difference with <b>absolute value</b> bars: |φ<sub>xi</sub> − φ<sub>xj</sub>| and |Δφ| mod 2π. Such a number is never negative. Then sgn would always be +1 and the PLI always 1. For the PLI the difference must keep its sign: use φ<sub>xi</sub> − φ<sub>xj</sub>, brought to the range −π to π. The formula of the PLI itself is right. In the exam, write the formula as on the slide, and explain that the sign of the phase difference is what counts.</p></div>
+<div class="quiz" data-test="s5"></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="topic" id="s6">
+<h2>6. Granger causality</h2>
+<h3 id="s6-idea">The idea: does it help to predict? <span class="ref">slides 31, 35</span></h3>
+<p>You want to predict the weather in Athens tomorrow. You use the weather in Athens on the last days. Then you add the weather in Patras. If the prediction gets <b>better</b>, Patras "Granger-causes" Athens. Nothing more is meant by it.</p>
+<div class="fig" id="n-gc"><p class="fig-title">Does channel j predict channel i?</p><p class="fig-note">Simulated signals: i really gets input from j, two samples later. Predictions and errors are calculated by least squares.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>We assume that channel j predicts channel i if the prediction error for channel i <b>decreases when we include channel j</b> in the model:</p><p><b>GC<sub>j→i</sub> = ln [ var(ε<sub>i</sub> | a<sub>ij</sub> = 0) / var(ε<sub>i</sub>) ]</b></p><p>Top: the error of the model without channel j. Bottom: the error of the full model. <span class="ref">slide 35</span></p></div>
+<p><b>Why a logarithm?</b> If j does not help, the two errors are equal. Their ratio is 1, and ln(1) = 0. The more j helps, the larger the value.</p>
+<div class="beyond"><b>Beyond the slides</b><p>"Causality" is a big word here. Granger causality shows that the past of j <b>predicts</b> i. If a third signal that you did not measure drives both, you can still get a value above zero.</p></div>
+
+<h3 id="s6-ar">The autoregressive model <span class="ref">slides 31, 32</span></h3>
+<p><dfn>Autoregressive</dfn> (AR) means: a signal is explained by its own earlier values. Here we also use the earlier values of the other signals.</p>
+<div class="exam"><b>Say this in the exam</b><p>All signals are modeled in an autoregressive framework. A signal is defined by its preceding values and the preceding values of the other signals:</p><p><b>x<sub>i</sub>(t) = Σ<sub>j=1…M</sub> Σ<sub>r=1…p</sub> a<sub>ij</sub>(r) · x<sub>j</sub>(t − r) + ε<sub>i</sub>(t)</b></p><p>a<sub>ij</sub>(r): model coefficients. ε<sub>i</sub>: estimation error. <b>p: model order</b>, how many earlier samples are used. <span class="ref">slide 31</span></p></div>
+<p>For all M channels together it is a <dfn>multivariate autoregressive</dfn> model, <b>MVAR</b>. The coefficients become matrices: <b>x(t) = Σ<sub>r=1…p</sub> A(r) · x(t − r) + ε(t)</b>. Each A(r) has M × M numbers.</p>
+<p>The signals must be <dfn>wide-sense stationary</dfn> (WSS): their mean and their statistical properties stay the same over time. Otherwise one set of coefficients cannot describe the whole signal.</p>
+
+<h3 id="s6-ls">Finding the coefficients <span class="ref">slides 33, 34</span></h3>
+<p>All equations together: <b>X = A · X<sub>p</sub> + E</b>. X holds the present values, X<sub>p</sub> the past values, E the errors. The <dfn>least-squares</dfn> estimator chooses A so that the <b>sum of the squared errors</b> is as small as possible.</p>
+<p>Slide 34 shows the same idea with a simple line: x̂<sub>1</sub>(t) = a<sub>0</sub> + a<sub>1</sub>x<sub>2</sub>(t). Each dot is a measurement. The error ε is the vertical distance from the dot to the line. You can try least squares yourself in the <a href="../mri/index.html#s9-fit">MRI notes</a>.</p>
+<p>The AR model has no constant a<sub>0</sub>, because the signals were normalized to a mean of zero before.</p>
+<div class="watch"><b>Watch out</b><p>Slide 33 gives Â = X · X<sub>p</sub> · (X<sub>p</sub> · X<sub>p</sub>′)<sup>−1</sup>. A transpose sign (′) is missing. The dimensions fit only with <b>Â = X · X<sub>p</sub>′ · (X<sub>p</sub> · X<sub>p</sub>′)<sup>−1</sup></b>.</p></div>
+
+<h3 id="s6-order">How far back? The model order <span class="ref">slide 36</span></h3>
+<div class="fig" id="n-order"><p class="fig-title">Try it: choose the order</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Two simulated channels, 300 samples. The curves are calculated with the formula of slide 36.</p></div>
+<div class="exam"><b>Say this in the exam</b><ul>
+<li>Order <b>too low</b>: the dynamic changes are not modeled well.</li>
+<li>Order <b>too high</b>: <b>overfitting</b>, a large effect of noise.</li>
+<li>We minimize a criterion L(p) = L<sub>1</sub>(E) + L<sub>2</sub>(p, M, N, T): the estimation error plus a penalty for the number of coefficients.</li>
+<li>Example, Akaike Information Criterion: <b>AIC(p) = ln|det(Cov(E))| + 2 · pM²/(NT)</b>. M: channels, N: length of the time series, T: trials. <span class="ref">slide 36</span></li></ul></div>
+<p>pM² is the number of coefficients: p matrices with M × M numbers. NT is the number of samples. Few samples and many coefficients give a large penalty.</p>
+<div class="quiz" data-test="s6"></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="topic" id="s7">
+<h2>7. Sliding window, and what can go wrong</h2>
+<h3 id="s7-win">Sliding window analysis <span class="ref">slides 38, 39</span></h3>
+<p>One value for a whole recording hides everything short. So cut the recording into short windows, calculate the connectivity in each one, and move on. You see how the connectivity <b>changes over time</b>. This is <dfn>dynamic connectivity</dfn>.</p>
+<div class="fig" id="n-window"><p class="fig-title">Try it: how long should the window be?</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Two simulated signals. They are connected only in the gray part. The box is the window with the highest value.</p></div>
+<div class="exam"><b>Say this in the exam</b><ul>
+<li><b>Why</b>: short correlations may not be detected in the whole time series. With a sliding window, changes linked to short phenomena can be found, for example the transition from a non-epileptic to an epileptic state.</li>
+<li>A non-stationary time series is split into short segments that are assumed to be <b>stationary</b>.</li>
+<li><b>Window length</b>, temporal resolution: it must fit the duration of the processes. Frequency resolution: to study processes of frequency f<sub>d</sub> we need <b>W ≥ F<sub>s</sub>/f<sub>d</sub></b> samples.</li>
+<li><b>Overlap</b>: depends on the processes too. <span class="ref">slides 38, 39</span></li></ul></div>
+<p>W ≥ F<sub>s</sub>/f<sub>d</sub> means: at least <b>one full wave</b> must fit into the window. Example: F<sub>s</sub> = 500 Hz and f<sub>d</sub> = 10 Hz. 500/10 = 50 samples = 0.1 s, one alpha wave.</p>
+
+<h3 id="s7-zero">Problems 1 and 2: false connections without delay <span class="ref">slides 41, 42</span></h3>
+<div class="fig" id="n-issue"><p class="fig-title">Three ways to a false connection</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div></div>
+<p>Why does a <b>bipolar</b> recording help? Take the difference of two channels with the same reference R: (source 1 − R) − (source 2 − R) = source 1 − source 2. The reference is gone.</p>
+<h3 id="s7-common">Problem 3: common input <span class="ref">slide 42</span></h3>
+<p>Node 3 drives nodes 1 and 2. A connection 1–2 appears, but it is <b>indirect</b>. You met this in section 3.</p>
+<div class="exam"><b>Say this in the exam</b><p>Common input means that a third node drives two others. The indirect connection between them looks like a direct one. A multivariate method can tell them apart, because it considers all channels.</p></div>
+<p>All problems in one table:</p>
+<div class="table"><table class="stack">
+<thead><tr><th>Problem</th><th>What happens</th><th>Countermeasure</th></tr></thead>
+<tbody>
+<tr><th scope="row">Common reference</th><td data-l="What">Affects all electrodes. False positive correlations of zero time lag</td><td data-l="Against">Method that rejects zero-lag connections; bipolar reference; inverse problem solution</td></tr>
+<tr><th scope="row">Volume conduction, field spread</th><td data-l="What">Every channel is affected by many sources. One source affects two electrodes; no true correlation</td><td data-l="Against">Method that rejects zero-lag connections; inverse problem solution</td></tr>
+<tr><th scope="row">Common input</th><td data-l="What">Indirect connections look like direct ones</td><td data-l="Against">Multivariate method</td></tr>
+<tr><th scope="row">Different SNR</th><td data-l="What">Unequal noise gives a false direction</td><td data-l="Against">Time reversal</td></tr>
+</tbody></table></div>
+
+<h3 id="s7-snr">Problem 4: unequal noise <span class="ref">slides 43–45</span></h3>
+<p><dfn>SNR</dfn>, signal-to-noise ratio: how strong the signal is compared with the noise. Two channels influence each other equally. But channel 1 is recorded with more noise. The noise hides its information, so it <b>predicts channel 2 worse</b>. The result looks like "2 drives 1". That is false.</p>
+<div class="fig" id="n-reverse"><p class="fig-title">Try it: the time reversal test</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Uses the two-channel model printed on slides 43–45. The Granger values are calculated for one simulated recording of 3,000 samples.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>A noise asymmetry between two signals can cause a false estimate of the direction. Countermeasure: <b>time reversal</b>. We reverse the signals in time and estimate again. If the direction <b>stays the same</b>, the estimate is <b>false</b> (weak asymmetry, caused by noise). If the direction <b>turns around</b>, it is <b>true</b> (strong asymmetry). <span class="ref">slides 43–45</span></p></div>
+<p>Why does it work? Order in time turns around when you play a recording backward: what came first now comes last. Noise has no order. A noisy channel is just as noisy backward.</p>
+<div class="quiz" data-test="s7"></div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="topic" id="s8">
+<h2>8. Graph, matrix and degree</h2>
+<h3 id="s8-rep">Three ways to show a network <span class="ref">slides 47–49</span></h3>
+<ul>
+  <li><dfn>Graph</dfn>: dots and lines.</li>
+  <li><dfn>Adjacency matrix</dfn>: a table. Row i, column j holds the connection from node i to node j.</li>
+  <li><dfn>Connectogram</dfn>: all nodes on a circle, with the connections as curves through the middle. The parts of the circle can be colored by brain region. Good for networks with many nodes.</li>
+</ul>
+<div class="fig" id="n-matrix"><p class="fig-title">Try it: read the matrix</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">The three example networks of slides 47 and 48, drawn again. The yellow diagonal of the slides is gray here: a node has no connection to itself.</p></div>
+<div class="exam"><b>Say this in the exam</b><ul>
+<li><b>Non-directional</b> network: the matrix is <b>symmetric</b>, A → B is the same as B → A.</li>
+<li><b>Directional</b> network: the matrix is <b>not symmetric</b>.</li>
+<li><b>Binary matrix</b>: a connection exists (1) or not (0). Example: statistically significant correlation or Granger causality values above a threshold.</li>
+<li><b>Non-binary matrix</b>: weighted connections. Example: the correlation values or Granger causality coefficients themselves. <span class="ref">slides 47, 48</span></li></ul></div>
+<p>A large matrix is shown with colors. On slide 47, warm colors are positive correlations, cool colors are negative ones. Black fields are not statistically significant.</p>
+<div class="watch"><b>Watch out</b><p>On slides 47, 48 and 50 the weighted matrix does not fit its graph. The matrix has a connection A–G with weight 12, but the graph has no line between A and G. That is why the slide lists 72 for A and 24 for G. The drawn graph gives 8 + 12 + 12 + 12 + 16 = <b>60</b> for A and <b>12</b> for G. The figure above uses the graph. Also, the slide calls these sums "degree"; the right name is <b>strength</b> (slide 52).</p></div>
+
+<h3 id="s8-deg">Node degree <span class="ref">slide 50</span></h3>
+<div class="exam"><b>Say this in the exam</b><p>The degree is the <b>number of connections (neighbors) of a node</b>. It reflects the significance of the node in the network. In a directional network there is an <b>in-degree</b> k<sub>i</sub><sup>in</sup> (arriving connections) and an <b>out-degree</b> k<sub>i</sub><sup>out</sup> (leaving connections). <span class="ref">slide 50</span></p></div>
+<p>In the matrix: the sum of a <b>row</b> is the out-degree, the sum of a <b>column</b> is the in-degree. In a non-directional network both are equal.</p>
+
+<h3 id="s8-dist">Degree distribution <span class="ref">slide 51</span></h3>
+<p>Count how many nodes have degree 1, how many have degree 2, and so on. This picture is the <dfn>degree distribution</dfn>. It can be used to study the resilience of the network (section 9).</p>
+<div class="fig" id="n-dist"><p class="fig-title">Try it: random or with hubs?</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Two simulated networks with 70 nodes. The dots are larger for nodes with a higher degree.</p></div>
+<div class="exam"><b>Say this in the exam</b><ul>
+<li><b>Random graph</b>: each pair of nodes has the same probability of being connected. Large random graphs have a <b>binomial</b> degree distribution.</li>
+<li>Most real networks differ clearly from the random graph.</li>
+<li><b>Power-law</b> distribution: most nodes have few connections, a small number of <b>hubs</b> have many. <span class="ref">slide 51</span></li></ul></div>
+
+<h3 id="s8-dens">Density and strength <span class="ref">slide 52</span></h3>
+<ul>
+  <li><dfn>Network density</dfn> = number of connections / number of possible connections. It describes the <b>whole network</b>.</li>
+  <li><dfn>Node strength</dfn> = sum of the weights of the connections of a node. It is the degree for <b>weighted</b> networks.</li>
+</ul>
+<div class="exam"><b>Say this in the exam</b><p>Possible connections in a non-directional network with M nodes: <b>M! / (2! · (M − 2)!)</b> = M(M − 1)/2. Example for the strength: node B has connections with the weights 4, 1, 2 and 4. Strength = 4 + 1 + 2 + 4 = <b>11</b>. <span class="ref">slide 52</span></p></div>
+<p>Example for the density: the first network in the figure above has 7 nodes and 7 connections. Possible: 7 · 6 / 2 = 21. Density = 7/21 = 1/3.</p>
+<div class="quiz" data-test="s8"></div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section class="topic" id="s9">
+<h2>9. Paths, groups and hubs</h2>
+<h3 id="s9-path">Path length and efficiency <span class="ref">slide 53</span></h3>
+<p>How many steps does a message need from one node to another?</p>
+<div class="fig" id="n-path"><p class="fig-title">Try it: shorter ways</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Binary network. Both numbers are calculated over all pairs of nodes.</p></div>
+<div class="exam"><b>Say this in the exam</b><ul>
+<li><b>Path length</b>: the distance between two nodes. Binary network: the number of connections. Weighted network: the sum of the connection coefficients. The minimum path length evaluates the communication capacity.</li>
+<li><b>Characteristic path length</b>: the mean path length between two nodes. It is <b>infinite</b> if two nodes cannot communicate via a path (unconnected graph).</li>
+<li><b>Network efficiency</b>: the mean <b>inverse</b> path length. It is used for unconnected graphs. <span class="ref">slide 53</span></li></ul></div>
+<div class="watch"><b>Watch out</b><p>In a weighted network, slide 53 adds the connection coefficients. If a high weight means a <b>strong</b> connection, this makes strong connections look long. In practice the weight is first turned into a distance, for example 1/weight. Then a strong connection is short.</p></div>
+
+<h3 id="s9-local">Local clustering coefficient <span class="ref">slides 54, 55</span></h3>
+<p>The question is: <b>do my friends know each other?</b></p>
+<div class="fig" id="n-local"><p class="fig-title">Try it: connect the neighbors</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div></div>
+<div class="exam"><b>Say this in the exam</b><p>The local clustering coefficient examines the connections among the neighbors of a node: <b>real / possible connections among the neighbors</b>. With k neighbors, there are k(k − 1)/2 possible connections in a non-directional network and k(k − 1) in a directional one. From the adjacency matrix: <b>C<sub>i</sub> = 1/(k<sub>i</sub>(k<sub>i</sub> − 1)) · Σ<sub>j,k</sub> A<sub>ij</sub> · A<sub>jk</sub> · A<sub>ki</sub></b>. <span class="ref">slide 54</span></p></div>
+<p><b>Example of slide 55.</b> Connections: 1–2, 1–3, 1–4, 2–3, 4–5. What is C for node 1?</p>
+<ol class="chain">
+  <li><span>Neighbors of node 1: nodes 2, 3 and 4. So k = 3.</span></li>
+  <li><span>Possible connections among them: 3 · 2 / 2 = 3, namely 2–3, 2–4 and 3–4.</span></li>
+  <li><span>Real ones: only 2–3. That is 1.</span></li>
+  <li><span>C<sub>1</sub> = <b>1/3</b>.</span></li>
+</ol>
+<p>With the formula: the triangle 1–2–3 is counted twice (1→2→3→1 and 1→3→2→1). The sum is 2. C<sub>1</sub> = 1/(3 · 2) · 2 = 1/3. The same result.</p>
+
+<h3 id="s9-global">Global clustering coefficient <span class="ref">slides 56, 57</span></h3>
+<p>One number for the whole network. A <dfn>connected triplet</dfn> is a path that connects 3 nodes. It is <b>closed</b> if the third side is also there, otherwise <b>open</b>.</p>
+<div class="fig" id="n-global"><p class="fig-title">Count the triplets: the example of slide 57</p><p class="fig-note">In the boxes, the node in the middle of the triplet is written in the middle.</p></div>
+<div class="exam"><b>Say this in the exam</b><p><b>C = 3 · number of triangles / number of connected triplets.</b> One triangle gives 3 connected triplets, because each of its nodes can be the central one. Example: 1 triangle and 5 connected triplets give <b>3/5</b>. The nodes 1, 2 and 4 are not a triplet: they have only one direct connection (1–2), and at least two are needed. <span class="ref">slides 56, 57</span></p></div>
+<div class="watch"><b>Watch out</b><p>Slides 56 and 57 mix two ways of writing. In 1-2-3, 2-1-3, 3-1-2 the central node is written <b>first</b>. In 1-3-4 and 2-3-4 it is written in the <b>middle</b> (node 3). The number 5 is right. In your answer, say which node is central.</p></div>
+
+<h3 id="s9-int">Integration and segregation <span class="ref">slide 58</span></h3>
+<div class="table"><table class="stack">
+<thead><tr><th></th><th>Integration</th><th>Segregation</th></tr></thead>
+<tbody>
+<tr><th scope="row">Meaning</th><td data-l="Integration">Communication capacity among distant brain areas</td><td data-l="Segregation">Modular (community) structure: dense groups for specialized processing</td></tr>
+<tr><th scope="row">Measured with</th><td data-l="Integration">Paths. Short path = high communication capacity</td><td data-l="Segregation">Metrics such as the clustering coefficient</td></tr>
+</tbody></table></div>
+<p>A <dfn>module</dfn> (community) is a group of nodes. The groups are chosen so that there are as <b>many</b> connections as possible within a group and as <b>few</b> as possible between groups.</p>
+
+<h3 id="s9-motif">Motifs <span class="ref">slide 59</span></h3>
+<p><dfn>Motifs</dfn> are small patterns of connections between a few nodes, typically 3–4. They occur <b>significantly more often</b> than expected in comparable random networks. Examples:</p>
+<ul>
+  <li><b>Triangle</b>: three nodes, all connected.</li>
+  <li><b>Feedback loop</b>: 1 → 2 → 3 → 1. The signal comes back.</li>
+  <li><b>Feed-forward loop</b>: 1 → 2 → 3, and also 1 → 3 directly.</li>
+  <li><b>Bi-fan</b>: two nodes both send to the same two others.</li>
+  <li><b>Biparallel</b>: one node sends to two others, and both send to the same fourth node.</li>
+</ul>
+
+<h3 id="s9-hub">Hubs and resilience <span class="ref">slides 60, 62, 63</span></h3>
+<p>A <dfn>hub</dfn> is a very important node with many connections. There are two kinds: a <dfn>provincial hub</dfn> connects nodes <b>within</b> its group, a <dfn>connector hub</dfn> connects <b>different</b> groups. Slide 62 shows both kinds in a real brain network.</p>
+<div class="fig" id="n-hub"><p class="fig-title">Try it: lose a node</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Efficiency of the nodes that are left. The thick blue connections join two groups.</p></div>
+<div class="exam"><b>Say this in the exam</b><p><b>Network resilience</b> is the ability of a network to maintain its properties after changes, for example the loss of nodes or connections. Example: the effect of a disease such as dementia. It can be evaluated via the node degree or strength, or via paths. <span class="ref">slide 63</span></p></div>
+
+<h3 id="s9-small">Small-world networks <span class="ref">slides 60, 61</span></h3>
+<p>Think of social networks. Your friends know each other (groups). But over a few people you can reach almost anyone (short paths). That is a small world.</p>
+<div class="fig" id="n-small"><p class="fig-title">Try it: a few long connections</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">24 nodes, 48 connections. C is the mean local clustering coefficient. The values are means of 30 simulated networks, compared with 30 random ones.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>Small-world topology is the <b>balance between integration and segregation</b>: specialized groups with adequate connections between the groups. Metric: <b>sw = (C/C<sub>R</sub>) / (L/L<sub>R</sub>)</b>. C: clustering coefficient, global or average local. L: characteristic path length. C<sub>R</sub>, L<sub>R</sub>: reference values from a population of random networks. <span class="ref">slides 60, 61</span></p></div>
+<div class="beyond"><b>Beyond the slides</b><p>How to read it: in a small-world network C is much larger than C<sub>R</sub>, and L is about as small as L<sub>R</sub>. So sw is clearly <b>above 1</b>. Look at both parts, not only at sw. In the figure, the regular ring also has a high sw, although its paths are long.</p></div>
+<div class="quiz" data-test="s9"></div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="topic" id="s10">
+<h2>10. Statistics and a complete example</h2>
+<h3 id="s10-q">Three questions <span class="ref">slide 65</span></h3>
+<p>The goal is always the same: could the result be <b>random chance</b>?</p>
+<div class="table"><table class="stack">
+<thead><tr><th>Analysis</th><th>Question</th><th>Compare with</th></tr></thead>
+<tbody>
+<tr><th scope="row">Significance of connections</th><td data-l="Question">Is there a statistically significant (non-zero) connection between nodes i and j?</td><td data-l="Compare">Surrogate data</td></tr>
+<tr><th scope="row">Significance of network parameters</th><td data-l="Question">Do the parameters differ from those of random networks?</td><td data-l="Compare">Random networks</td></tr>
+<tr><th scope="row">Comparison between groups</th><td data-l="Question">Do two conditions differ, or a condition and the baseline?</td><td data-l="Compare">Permuted groups</td></tr>
+</tbody></table></div>
+
+<h3 id="s10-surr">Is this connection real? Surrogate data <span class="ref">slide 66</span></h3>
+<p>Two signals without any relation also give a value that is not exactly zero. How large can it get by chance? Make fake data and look.</p>
+<div class="fig" id="n-surr"><p class="fig-title">Testing one connection</p><p class="fig-note">Simulated signals with a real relation. The 400 surrogates are calculated by phase randomization.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>We test if the observed connections come from real correlations or from random features of the signals. We create <b>s new data sets</b> by transforming the initial measurements (for example <b>phase randomization</b> or <b>bootstrap resampling</b>). These are the <b>surrogate data</b>. We calculate the connectivity again for each one. A difference between the initial data and the population of the s new sets means a statistically significant connection. <span class="ref">slide 66</span></p></div>
+<p><dfn>Bootstrap resampling</dfn>: a new data set is put together by drawing pieces at random from the original one; a piece can be drawn more than once.</p>
+
+<h3 id="s10-net">Is this network special? <span class="ref">slide 67</span></h3>
+<p>Calculate the metrics of your network. Then compare them with the values of many <b>random networks</b>, the <dfn>null-hypothesis networks</dfn>. They have a random topology, but the same basic characteristics as the original, for example the same density and degree distribution. The comparison is only fair if these are equal.</p>
+
+<h3 id="s10-perm">Do two groups differ? Permutation <span class="ref">slide 67</span></h3>
+<div class="fig" id="n-perm"><p class="fig-title">Permutation resampling</p><p class="fig-note">Seven invented values, with groups of 4 and 3 as on slide 67. All 35 possible divisions are calculated.</p></div>
+<div class="exam"><b>Say this in the exam</b><p><b>Permutation resampling</b>: 1) pool all subjects and create new groups by random sampling; 2) compare the new random groups again; 3) if the difference is observed <b>only for the initial groups</b>, it is not attributed to random chance. <span class="ref">slide 67</span></p></div>
+
+<h3 id="s10-ex">Example: EEG with epilepsy <span class="ref">slides 69–73</span></h3>
+<p>The data: 31 EEG channels at rest and 1 ECG channel, 500 Hz, one subject.</p>
+<ol class="chain">
+  <li><span><b>Identification</b> of the epileptiform segments by a specialist.</span></li>
+  <li><span><b>Noise removal</b>: remove the heart signal (the heartbeats are found automatically in the ECG channel). Band-pass filter against the power line and the constant (DC) part.</span></li>
+  <li><span><b>Separation into classes</b>: epileptic and non-epileptic. Each segment is a separate trial.</span></li>
+  <li><span><b>Equal duration</b>: all trials get the same number of samples.</span></li>
+  <li><span><b>Data preparation</b>: detrending (remove the linear component), temporal normalization, ensemble normalization.</span></li>
+  <li><span><b>Sliding window</b>: choose length and overlap.</span></li>
+  <li><span><b>Connectivity calculation.</b></span></li>
+</ol>
+<p><dfn>Temporal normalization</dfn> works along time, within each trial. <dfn>Ensemble normalization</dfn> works across the trials, at each time point.</p>
+<div class="exam"><b>Say this in the exam</b><p>Criteria for the window: <b>stationarity</b> (the signal is stationary within each window), <b>temporal resolution</b>, <b>frequency resolution</b>, and <b>model order</b> (a high order requires a larger window). <span class="ref">slide 72</span></p></div>
+<p>The settings on slide 73: windows of <b>300 samples with 67% overlap</b>. At 500 Hz that is 600 ms, and a new window starts about every 200 ms. The Granger model has order p = 5, which is 5/500 s = <b>10 ms</b>.</p>
+<p>The result was compared for <dfn>interictal</dfn> EEG (between two seizures) and non-epileptic EEG. Cross-correlation with lag 0 gives a very dense network, in both cases. Granger causality gives far fewer connections, with arrows. This fits what you know: lag 0 also collects volume conduction and the common reference, and a bivariate method also collects indirect connections.</p>
+<div class="watch"><b>Watch out</b><p>Slide 69 starts with the identification of the segments, then the noise removal. Slide 72 starts with the noise removal and adds a step that is not in the diagram of slide 69: equal trial duration. The list above joins the two.</p></div>
+
+<h3 id="s10-soft">Software <span class="ref">slide 75</span></h3>
+<div class="table"><table class="stack">
+<thead><tr><th>For</th><th>Packages</th></tr></thead>
+<tbody>
+<tr><th scope="row">fMRI networks</th><td>Nilearn, CONN, AFNI (also DTI)</td></tr>
+<tr><th scope="row">EEG / MEG networks</th><td>MNE, HERMES, Brainstorm (also network metrics)</td></tr>
+<tr><th scope="row">Network metrics</th><td>BCT (Brain Connectivity Toolbox), NetworkX, GRETNA</td></tr>
+</tbody></table></div>
+<div class="quiz" data-test="s10"></div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section class="topic" id="s11">
+<h2>11. Connectivity on one page</h2>
+<p class="no-print fig-ctl" style="padding:0"><button type="button" id="print-sum">Print this page</button> <button type="button" id="read-sum">Mark as read</button></p>
+<h3>The way of a study</h3>
+<div class="table"><table class="stack">
+<tbody>
+<tr><th scope="row">Types</th><td>Structural: physical, DTI. Functional: coordinated activity, no cable needed. Directional or not, binary or weighted.</td></tr>
+<tr><th scope="row">Workflow</th><td>M signals → measure g<sub>ij</sub> → network and threshold → graph theory → statistics.</td></tr>
+<tr><th scope="row">Nodes</th><td>Electrodes, sources (inverse problem), voxels, ROIs. Parcellation: atlas → align → assign → nodes. Cover all, no overlap, homogeneous, same scheme for comparison.</td></tr>
+<tr><th scope="row">Window</th><td>Dynamic connectivity, stationary segments. W ≥ F<sub>s</sub>/f<sub>d</sub>. Long: hides short events. Short: unreliable.</td></tr>
+<tr><th scope="row">Problems</th><td>Reference, volume conduction → reject zero lag, inverse problem (reference: also bipolar). Common input → multivariate. Unequal SNR → time reversal: direction stays = false.</td></tr>
+<tr><th scope="row">Statistics</th><td>Connection → surrogate data. Metrics → random networks. Groups → permutation.</td></tr>
+</tbody></table></div>
+<h3>Three measures</h3>
+<div class="table"><table class="stack">
+<tbody>
+<tr><th scope="row">Cross-correlation</th><td>−1 … 1. Linear, amplitude, bivariate. τ<sub>c</sub> &gt; 0: x<sub>i</sub> first; &lt; 0: x<sub>j</sub> first; 0: Pearson. C = 0: no linear correlation</td></tr>
+<tr><th scope="row">PLI</th><td>(1/N)|Σ sgn Δφ|, 0 … 1. Phase from the Hilbert transform. Sign must not change. Ignores zero lag. Δφ = 2πfΔt</td></tr>
+<tr><th scope="row">Granger</th><td>ln[var(ε<sub>i</sub> without j) / var(ε<sub>i</sub>)]. MVAR, WSS, least squares. Directional. Order by AIC = ln|det Cov(E)| + 2pM²/(NT)</td></tr>
+</tbody></table></div>
+<h3>Network metrics</h3>
+<div class="table"><table class="stack">
+<tbody>
+<tr><th scope="row">Node</th><td>Degree: number of connections (in, out). Strength: sum of weights. Local C: real / possible connections among neighbors, k(k−1)/2</td></tr>
+<tr><th scope="row">Network</th><td>Density: connections / [M(M−1)/2]. L: mean path length. Efficiency: mean 1/path length. Global C: 3 · triangles / connected triplets</td></tr>
+<tr><th scope="row">Topology</th><td>Integration (short paths), segregation (clusters), motifs, provincial and connector hubs, resilience. sw = (C/C<sub>R</sub>)/(L/L<sub>R</sub>)</td></tr>
+</tbody></table></div>
+<h3>Pairs people confuse</h3>
+<div class="table"><table class="stack">
+<tbody>
+<tr><th scope="row">Bivariate / multivariate</th><td>Pairs, indirect connections too / all channels, direct ones</td></tr>
+<tr><th scope="row">Volume conduction / common input</th><td>Zero lag, one source seen twice / with lag, third node drives both</td></tr>
+<tr><th scope="row">Degree / strength</th><td>Count / sum of weights</td></tr>
+<tr><th scope="row">Path length / efficiency</th><td>∞ if unconnected / still a number</td></tr>
+<tr><th scope="row">Provincial / connector hub</th><td>Within a group / between groups</td></tr>
+<tr><th scope="row">Binomial / power law</th><td>Random network / few hubs with many connections</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="topic no-print" id="exam">
+<h2>Final exam</h2>
+<p>20 multiple choice and 6 open questions from all ten sections. All of them are new. Do it without looking back. Each question is worth one point.</p>
+<div class="quiz" data-test="exam" style="border:0;margin-top:1.5rem;padding-top:0"></div>
+</section>
+
+<section class="topic no-print" id="progress">
+<h2>My progress</h2>
+<p>Your answers are saved in this browser only.</p>
+<div id="overview"></div>
+</section>
+</main>
+</div>
+
+<script src="../assets/js/dsp.js"></script>
+<script src="../assets/js/anim.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script src="signals.js"></script>
+<script src="networks.js"></script>
+<script>
+  (function () {
+    let scores = {};
+    const paint = () => Bio.paintToc({ ...scores, s11: { done: Bio.store.get("bio.connectivity.read11", false) } });
+    const btn = document.getElementById("read-sum");
+    const label = () => { const on = Bio.store.get("bio.connectivity.read11", false); btn.setAttribute("aria-pressed", on); btn.textContent = on ? "✓ Read" : "Mark as read"; paint(); };
+    btn.addEventListener("click", () => { Bio.store.set("bio.connectivity.read11", !Bio.store.get("bio.connectivity.read11", false)); label(); });
+    label();
+    Bio.quiz("../data/connectivity-questions.json", (s) => { scores = s; paint(); });
+    document.getElementById("print-sum").addEventListener("click", () => {
+      document.body.classList.add("print-summary"); window.print(); document.body.classList.remove("print-summary");
+    });
+  })();
+</script>
+</body>
+</html>

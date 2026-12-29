@@ -304,6 +304,101 @@
   };
   D.corr = function (a, b) { const ma = D.mean(a), mb = D.mean(b); let ab = 0, aa = 0, bb = 0; a.forEach((v, i) => { ab += (v - ma) * (b[i] - mb); aa += (v - ma) ** 2; bb += (b[i] - mb) ** 2; }); return ab / Math.sqrt(aa * bb); };
 
+  /* ---- MRI ---- */
+  D.GAMMA = 42.58; /* MHz per tesla, hydrogen */
+  D.larmor = (tesla) => D.GAMMA * tesla;
+  D.flip = (uT, ms) => 360 * D.GAMMA * uT * ms * 1e-3; /* flip angle in degrees */
+  D.t1 = (t, T1) => 1 - Math.exp(-t / T1); /* longitudinal part after a 90 degree pulse */
+  D.t2 = (t, T2) => Math.exp(-t / T2);
+  /* 2-D Fourier transform of an n x n image (n a power of 2); inverse if inv */
+  D.fft2 = function (re, im, inv) {
+    const n = re.length, R = re.map((r) => r.slice()), I = im.map((r) => r.slice());
+    if (inv) I.forEach((r) => r.forEach((v, j) => (r[j] = -v)));
+    for (let i = 0; i < n; i++) D.fft(R[i], I[i]);
+    for (let j = 0; j < n; j++) {
+      const a = R.map((r) => r[j]), b = I.map((r) => r[j]); D.fft(a, b);
+      for (let i = 0; i < n; i++) { R[i][j] = a[i]; I[i][j] = b[i]; }
+    }
+    if (inv) for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { R[i][j] /= n * n; I[i][j] /= -n * n; }
+    return { re: R, im: I };
+  };
+  /* haemodynamic response: the usual difference of two gamma curves, peak 1 at about 5 s */
+  D.hrf = (t) => (t <= 0 ? 0 : (Math.pow(t, 5) * Math.exp(-t) / 120 - Math.pow(t, 15) * Math.exp(-t) / (6 * 1307674368000)) / 0.17544);
+  D.convolve = (x, h, dt) => x.map((_, i) => { let s = 0; for (let k = 0; k <= i && k < h.length; k++) s += h[k] * x[i - k]; return s * dt; });
+  /* least squares: b that makes |y - sum b_k x_k| smallest. cols: list of columns */
+  D.lsq = function (cols, y) {
+    const k = cols.length, dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
+    const M = cols.map((c) => [...cols.map((d) => dot(c, d)), dot(c, y)]);
+    for (let i = 0; i < k; i++) {
+      let p = i; for (let r = i + 1; r < k; r++) if (Math.abs(M[r][i]) > Math.abs(M[p][i])) p = r;
+      [M[i], M[p]] = [M[p], M[i]];
+      for (let r = 0; r < k; r++) if (r !== i) { const f = M[r][i] / M[i][i]; for (let q = i; q <= k; q++) M[r][q] -= f * M[i][q]; }
+    }
+    return M.map((r, i) => r[k] / r[i]);
+  };
+  /* area of the standard normal curve to the right of z */
+  D.tail = function (z) {
+    const x = Math.abs(z) / Math.SQRT2, t = 1 / (1 + 0.5 * x);
+    const e = t * Math.exp(-x * x - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+    return z >= 0 ? e / 2 : 1 - e / 2;
+  };
+
+  /* ---- connectivity: relations between signals ---- */
+  /* cross-correlation of slide 26: x(t) with y(t + tau), normalised, tau in samples */
+  D.xcorr = function (x, y, tau) {
+    const n = x.length, mx = D.mean(x), my = D.mean(y), sx = Math.sqrt(D.mean(x.map((v) => (v - mx) ** 2))), sy = Math.sqrt(D.mean(y.map((v) => (v - my) ** 2)));
+    let s = 0; for (let t = Math.max(0, -tau); t < Math.min(n, n - tau); t++) s += (x[t] - mx) * (y[t + tau] - my);
+    return s / ((n - Math.abs(tau)) * sx * sy);
+  };
+  /* analytic signal by the Hilbert transform; the length must be a power of two */
+  D.analytic = function (x) {
+    const n = x.length, m = D.mean(x), re = x.map((v) => v - m), im = x.map(() => 0); D.fft(re, im);
+    for (let k = 1; k < n; k++) { const g = k < n / 2 ? 2 : k === n / 2 ? 1 : 0; re[k] *= g; im[k] *= g; }
+    for (let k = 0; k < n; k++) im[k] = -im[k]; D.fft(re, im); /* inverse: conjugate, transform, conjugate */
+    return { re: Array.from(re, (v) => v / n), im: Array.from(im, (v) => -v / n), amp: Array.from(re, (v, i) => Math.hypot(v, im[i]) / n), phase: Array.from(re, (v, i) => Math.atan2(-im[i], v)) };
+  };
+  D.wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)); /* angle between -pi and pi */
+  D.pli = (d) => Math.abs(D.mean(d.map((v) => (Math.abs(D.wrap(v)) < 1e-9 ? 0 : Math.sign(D.wrap(v)))))); /* d: phase differences */
+  /* residuals of channel i, predicted from the past p values of the channels in `from` */
+  D.arFit = function (X, i, from, p) {
+    const n = X[i].length, y = X[i].slice(p), cols = []; for (const j of from) for (let r = 1; r <= p; r++) cols.push(X[j].slice(p - r, n - r));
+    const b = D.lsq(cols, y), hat = y.map((_, t) => { let s = 0; for (let k = 0; k < cols.length; k++) s += b[k] * cols[k][t]; return s; });
+    return { b, hat, res: y.map((v, t) => v - hat[t]) };
+  };
+  /* surrogate signal: same spectrum, random phases (slide 66); length a power of two */
+  D.surrogate = function (x, r) {
+    const n = x.length, m = D.mean(x), re = x.map((v) => v - m), im = x.map(() => 0); D.fft(re, im);
+    for (let k = 1; k < n / 2; k++) { const a = Math.hypot(re[k], im[k]), f = 2 * Math.PI * r(); re[k] = re[n - k] = a * Math.cos(f); im[k] = a * Math.sin(f); im[n - k] = -im[k]; }
+    D.fft(re, im); return re.map((v) => v / n + m); /* real result, so transform = inverse apart from the direction of time */
+  };
+  const vari = (x) => x.reduce((s, v) => s + v * v, 0) / x.length;
+  /* Granger causality j -> i, given the channels `set` (default: all) */
+  D.granger = function (X, j, i, p, set) { set = set || X.map((_, k) => k); return Math.log(vari(D.arFit(X, i, set.filter((k) => k !== j), p).res) / vari(D.arFit(X, i, set, p).res)); };
+  D.det = function (A) { A = A.map((r) => r.slice()); let d = 1; for (let c = 0; c < A.length; c++) { let p = c; for (let r = c + 1; r < A.length; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r; if (!A[p][c]) return 0; if (p !== c) { [A[p], A[c]] = [A[c], A[p]]; d = -d; } d *= A[c][c]; for (let r = c + 1; r < A.length; r++) { const f = A[r][c] / A[c][c]; for (let k = c; k < A.length; k++) A[r][k] -= f * A[c][k]; } } return d; };
+  /* Akaike criterion of slide 36: error term and penalty */
+  D.aic = function (X, p) { const all = X.map((_, k) => k), E = all.map((i) => D.arFit(X, i, all, p).res), n = E[0].length, C = E.map((a) => E.map((b) => a.reduce((s, v, t) => s + v * b[t], 0) / n)); const err = Math.log(Math.abs(D.det(C))), pen = (2 * p * X.length ** 2) / n; return { err, pen, sum: err + pen }; };
+
+  /* ---- networks: A is an adjacency matrix, row = from, column = to ---- */
+  D.net = {
+    degree: (A) => A.map((r) => r.filter((v) => v).length),
+    strength: (A) => A.map((r) => r.reduce((a, v) => a + v, 0)),
+    density: (A) => A.flat().filter((v) => v).length / (A.length * (A.length - 1)),
+    dist: (A) => A.map((_, s) => { const d = A.map(() => Infinity), q = [s]; d[s] = 0; while (q.length) { const u = q.shift(); A[u].forEach((v, w) => { if (v && d[w] === Infinity) { d[w] = d[u] + 1; q.push(w); } }); } return d; }),
+    pairs(A, f) { const d = this.dist(A), n = A.length; let s = 0; d.forEach((r, i) => r.forEach((v, j) => { if (i !== j) s += f(v); })); return s / (n * (n - 1)); },
+    path(A) { return this.pairs(A, (v) => v); },
+    efficiency(A) { return this.pairs(A, (v) => 1 / v); },
+    local(A, i) { const nb = A[i].map((v, j) => (v ? j : -1)).filter((j) => j >= 0), k = nb.length; if (k < 2) return 0; let e = 0; nb.forEach((a) => nb.forEach((b) => { if (a < b && A[a][b]) e++; })); return e / ((k * (k - 1)) / 2); },
+    meanLocal(A) { return D.mean(A.map((_, i) => this.local(A, i))); },
+    triplets(A) { return this.degree(A).reduce((s, k) => s + (k * (k - 1)) / 2, 0); },
+    triangles(A) { let n = 0; for (let a = 0; a < A.length; a++) for (let b = a + 1; b < A.length; b++) if (A[a][b]) for (let c = b + 1; c < A.length; c++) if (A[a][c] && A[b][c]) n++; return n; },
+    global(A) { return (3 * this.triangles(A)) / this.triplets(A); },
+    from(n, edges, directed) { const A = Array.from({ length: n }, () => Array(n).fill(0)); edges.forEach(([a, b, w = 1]) => { A[a][b] = w; if (!directed) A[b][a] = w; }); return A; },
+    edges(A) { const e = []; A.forEach((r, i) => r.forEach((v, j) => { if (v && i < j) e.push([i, j, v]); })); return e; },
+    random(n, m, r) { const E = new Set(); while (E.size < m) { const a = Math.floor(r() * n), b = Math.floor(r() * n); if (a !== b) E.add(Math.min(a, b) * n + Math.max(a, b)); } return this.from(n, [...E].map((v) => [Math.floor(v / n), v % n])); },
+    /* ring of n nodes, each linked to 2h neighbours; then each link is rewired with probability q */
+    ring(n, h, q, r) { const A = this.from(n, []); for (let i = 0; i < n; i++) for (let k = 1; k <= h; k++) A[i][(i + k) % n] = A[(i + k) % n][i] = 1; for (let k = 1; k <= h; k++) for (let i = 0; i < n; i++) { const u = r(), v = Math.floor(r() * n), j = (i + k) % n; if (u < q && v !== i && !A[i][v]) { A[i][j] = A[j][i] = 0; A[i][v] = A[v][i] = 1; } } return A; },
+  };
+
   g.DSP = D;
   if (typeof module !== "undefined") module.exports = D;
 })(typeof window !== "undefined" ? window : globalThis);

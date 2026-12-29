@@ -1,0 +1,2270 @@
+{
+ "signal": "mri",
+ "name": "MRI",
+ "passMark": 0.85,
+ "tests": [
+  {
+   "id": "s1",
+   "title": "The big picture",
+   "questions": [
+    {
+     "id": "s1-1",
+     "type": "mc",
+     "topic": "what MRI is based on",
+     "q": "On which property is MRI based?",
+     "options": [
+      {
+       "t": "The magnetic properties of nuclei in the body"
+      },
+      {
+       "t": "The electrical activity of nerves and muscles",
+       "why": "That is measured by EEG and EMG."
+      },
+      {
+       "t": "The absorption of X-rays in bone and tissue",
+       "why": "That is used in X-ray images and CT."
+      },
+      {
+       "t": "The reflection of sound waves at the organs",
+       "why": "That is ultrasound."
+      }
+     ],
+     "why": "MRI uses strong magnetic fields and the magnetism of nuclei, mostly hydrogen.",
+     "slides": [
+      4
+     ],
+     "link": "#s1-what"
+    },
+    {
+     "id": "s1-2",
+     "type": "mc",
+     "topic": "nucleus used in MRI",
+     "q": "Which nucleus does the lecture give as the example for MRI?",
+     "options": [
+      {
+       "t": "Hydrogen, H⁺"
+      },
+      {
+       "t": "Oxygen, O²⁻",
+       "why": "Oxygen is important in fMRI, but the signal comes from hydrogen."
+      },
+      {
+       "t": "Sodium, Na⁺",
+       "why": "Sodium is important for action potentials."
+      },
+      {
+       "t": "Carbon, ¹²C",
+       "why": "Common carbon has no magnetic moment."
+      }
+     ],
+     "why": "Hydrogen is in water and fat, so the body is full of it.",
+     "slides": [
+      4
+     ],
+     "link": "#s1-what"
+    },
+    {
+     "id": "s1-3",
+     "type": "mc",
+     "topic": "order of the MRI steps",
+     "q": "Which order is right?",
+     "options": [
+      {
+       "t": "Align the nuclei, disturb them, receive the signal, transform it"
+      },
+      {
+       "t": "Disturb the nuclei, align them, transform the signal, receive it",
+       "why": "Without alignment there is no net magnetization to disturb."
+      },
+      {
+       "t": "Receive the signal, align the nuclei, transform it, disturb them",
+       "why": "There is no signal before the nuclei are aligned and disturbed."
+      },
+      {
+       "t": "Align the nuclei, receive the signal, disturb them, transform it",
+       "why": "While M only points along the field, the coil receives nothing."
+      }
+     ],
+     "why": "First B₀, then the additional field, then the coils, then the calculation.",
+     "slides": [
+      5
+     ],
+     "link": "#s1-chain"
+    },
+    {
+     "id": "s1-4",
+     "type": "mc",
+     "topic": "why the sum is zero without a field",
+     "q": "Why is there no net magnetization without an external field?",
+     "options": [
+      {
+       "t": "The dipoles point in random directions and cancel"
+      },
+      {
+       "t": "The hydrogen nuclei stop rotating without a field",
+       "why": "The spin never stops. It is a property of the nucleus."
+      },
+      {
+       "t": "The nuclei have no charge without an external field",
+       "why": "The charge does not depend on the field."
+      },
+      {
+       "t": "The receiver coils are switched off at this moment",
+       "why": "The coils only measure. They do not make the magnetization."
+      }
+     ],
+     "why": "Random directions give a total vector of zero.",
+     "slides": [
+      5
+     ],
+     "link": "#s1-chain"
+    },
+    {
+     "id": "s1-5",
+     "type": "open",
+     "topic": "the six steps of MRI",
+     "q": "Describe in your own words how MRI gets from hydrogen nuclei to an image.",
+     "model": "Hydrogen nuclei are charged and have a spin, so each is a small magnetic dipole. Without a field their directions are random and the sum is zero. A strong external magnetic field aligns them, which gives a net magnetization vector. An additional field changes this magnetization in time and space. The changes are detected by receiver coils. A transformation of the signal gives the image.",
+     "points": [
+      "Hydrogen nuclei are small magnetic dipoles",
+      "Random orientation gives a zero sum",
+      "An external field aligns them: net magnetization",
+      "An additional field changes the magnetization",
+      "Receiver coils detect the changes",
+      "A transformation of the signal gives the image"
+     ],
+     "slides": [
+      5
+     ],
+     "link": "#s1-chain"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Spins in a magnetic field",
+   "questions": [
+    {
+     "id": "s2-1",
+     "type": "mc",
+     "topic": "magnetic moment",
+     "q": "How are the magnetic moment μ and the spin I connected?",
+     "options": [
+      {
+       "t": "μ = γ · I, with the gyromagnetic ratio γ"
+      },
+      {
+       "t": "μ = I / γ, with the Larmor frequency γ",
+       "why": "It is a product, and γ is not a frequency."
+      },
+      {
+       "t": "μ = B₀ · I, with the external field B₀",
+       "why": "The moment also exists without an external field."
+      },
+      {
+       "t": "μ = I · T1, with the relaxation time T1",
+       "why": "T1 describes the relaxation later."
+      }
+     ],
+     "why": "γ is a constant for each kind of nucleus.",
+     "slides": [
+      7
+     ],
+     "link": "#s2-moment"
+    },
+    {
+     "id": "s2-2",
+     "type": "mc",
+     "topic": "alignment in the field",
+     "q": "What do the magnetic moments do in the field B₀?",
+     "options": [
+      {
+       "t": "They align parallel or anti-parallel to the field"
+      },
+      {
+       "t": "They all align exactly parallel to the field",
+       "why": "Some are anti-parallel, and an angle always stays."
+      },
+      {
+       "t": "They all turn into the plane across the field",
+       "why": "That needs an RF pulse, and it happens to M."
+      },
+      {
+       "t": "They keep their random directions in the field",
+       "why": "This is the situation without a field."
+      }
+     ],
+     "why": "A few more are parallel than anti-parallel, so the sum is not zero.",
+     "slides": [
+      8,
+      9
+     ],
+     "link": "#s2-align"
+    },
+    {
+     "id": "s2-3",
+     "type": "mc",
+     "topic": "Larmor frequency",
+     "q": "The field B₀ becomes twice as strong. What happens to the Larmor frequency?",
+     "options": [
+      {
+       "t": "It becomes twice as high"
+      },
+      {
+       "t": "It becomes half as high",
+       "why": "Frequency and field grow together."
+      },
+      {
+       "t": "It becomes four times as high",
+       "why": "The relation is linear, not a square."
+      },
+      {
+       "t": "It does not change at all",
+       "why": "It would only stay the same if the field stayed the same."
+      }
+     ],
+     "why": "ω₀ = −γ · B₀: the frequency is proportional to the field.",
+     "slides": [
+      8
+     ],
+     "link": "#s2-larmor"
+    },
+    {
+     "id": "s2-4",
+     "type": "mc",
+     "topic": "cause of precession",
+     "q": "Why do the moments precess around B₀?",
+     "options": [
+      {
+       "t": "They are not perfectly parallel to B₀; an angle stays"
+      },
+      {
+       "t": "The RF pulse pushes them around the field axis",
+       "why": "Precession happens without any RF pulse."
+      },
+      {
+       "t": "The gradient coils turn them around the z axis",
+       "why": "Gradients only change the frequency from place to place."
+      },
+      {
+       "t": "The receiver coil pulls them away from the z axis",
+       "why": "The coil only receives."
+      }
+     ],
+     "why": "The incomplete parallelism comes from the angular momentum.",
+     "slides": [
+      8
+     ],
+     "link": "#s2-larmor"
+    },
+    {
+     "id": "s2-5",
+     "type": "mc",
+     "topic": "transverse component without RF",
+     "q": "Only B₀ is on. Why is the transverse component M<sub>xy</sub> about zero?",
+     "options": [
+      {
+       "t": "The moments are out of phase and cancel sideways"
+      },
+      {
+       "t": "Every single moment has no transverse component",
+       "why": "Each one has a sideways part, because of the angle."
+      },
+      {
+       "t": "The parallel and anti-parallel moments are equal",
+       "why": "They are not equal. And that concerns M<sub>z</sub>."
+      },
+      {
+       "t": "The moments do not rotate as long as RF is off",
+       "why": "They always rotate in B₀."
+      }
+     ],
+     "why": "The sideways parts are spread around the circle, so their sum is about zero.",
+     "slides": [
+      11
+     ],
+     "link": "#s2-comp"
+    },
+    {
+     "id": "s2-6",
+     "type": "open",
+     "topic": "net magnetization",
+     "q": "What is the net magnetization M? Compare the situation without and with an external field, and explain its two components.",
+     "model": "The net magnetization is the vector sum of all magnetic moments, M = Σμ. Without a field the orientations are random and the sum is zero. In B₀ the moments align parallel or anti-parallel, with a few more parallel, so M is not zero. Its longitudinal component M<sub>z</sub> is non-zero. Its transverse component M<sub>xy</sub> is about zero, because the moments are out of phase.",
+     "points": [
+      "M is the vector sum of the magnetic moments",
+      "No field: random orientation, sum zero",
+      "With B₀: parallel and anti-parallel, sum not zero",
+      "Longitudinal component is non-zero",
+      "Transverse component is about zero (out of phase)"
+     ],
+     "slides": [
+      9,
+      11
+     ],
+     "link": "#s2-comp"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "RF pulse and relaxation",
+   "questions": [
+    {
+     "id": "s3-1",
+     "type": "mc",
+     "topic": "frequency of the RF pulse",
+     "q": "With which frequency must the B₁ field rotate?",
+     "options": [
+      {
+       "t": "With the Larmor frequency"
+      },
+      {
+       "t": "With the frequency of the heartbeat",
+       "why": "The heartbeat has nothing to do with the spins."
+      },
+      {
+       "t": "With 50 Hz, like the power line",
+       "why": "This is far too slow. It is the noise frequency from EEG."
+      },
+      {
+       "t": "With any frequency, if it is strong",
+       "why": "Another frequency does not affect the moments."
+      }
+     ],
+     "why": "Only a pulse in resonance can tip the magnetization.",
+     "slides": [
+      12,
+      15
+     ],
+     "link": "#s3-rf"
+    },
+    {
+     "id": "s3-2",
+     "type": "mc",
+     "topic": "flip angle",
+     "q": "How can you make the flip angle larger?",
+     "options": [
+      {
+       "t": "With a longer or a stronger RF pulse"
+      },
+      {
+       "t": "With a longer waiting time after the pulse",
+       "why": "After the pulse M goes back. The angle gets smaller."
+      },
+      {
+       "t": "With a larger receiver coil near the body",
+       "why": "The coil only listens."
+      },
+      {
+       "t": "With a shorter pulse of the same strength",
+       "why": "This gives a smaller angle."
+      }
+     ],
+     "why": "α = γ · B₁ · Δt: strength times duration.",
+     "slides": [
+      13
+     ],
+     "link": "#s3-rf"
+    },
+    {
+     "id": "s3-3",
+     "type": "mc",
+     "topic": "T1",
+     "q": "What is T1?",
+     "options": [
+      {
+       "t": "The time until M<sub>z</sub> has recovered to about 63%"
+      },
+      {
+       "t": "The time until M<sub>xy</sub> has recovered to about 63%",
+       "why": "M<sub>xy</sub> does not recover, it decays."
+      },
+      {
+       "t": "The time until M<sub>z</sub> has decayed to about 37%",
+       "why": "M<sub>z</sub> grows during relaxation."
+      },
+      {
+       "t": "The time between two RF pulses in a sequence",
+       "why": "This is the repetition time TR."
+      }
+     ],
+     "why": "T1 describes the longitudinal recovery toward the equilibrium value.",
+     "slides": [
+      17
+     ],
+     "link": "#s3-relax"
+    },
+    {
+     "id": "s3-4",
+     "type": "mc",
+     "topic": "cause of transverse relaxation",
+     "q": "Why does the transverse magnetization decay?",
+     "options": [
+      {
+       "t": "Neighboring spins interact and lose phase coherence"
+      },
+      {
+       "t": "The nuclei slowly lose their electric charge",
+       "why": "The charge of a nucleus does not change."
+      },
+      {
+       "t": "The spins stop their precession after the pulse",
+       "why": "The precession goes on all the time."
+      },
+      {
+       "t": "The field B₀ is switched off after the RF pulse",
+       "why": "B₀ is always on."
+      }
+     ],
+     "why": "This is spin-spin relaxation. The vectors fan out, and their sum shrinks.",
+     "slides": [
+      18
+     ],
+     "link": "#s3-relax"
+    },
+    {
+     "id": "s3-5",
+     "type": "mc",
+     "topic": "T2*",
+     "q": "Why does the real signal decay faster than T2 says?",
+     "options": [
+      {
+       "t": "Because the field is not perfectly homogeneous"
+      },
+      {
+       "t": "Because T1 is always shorter than T2 in tissue",
+       "why": "It is the other way round: T2 is shorter."
+      },
+      {
+       "t": "Because the RF pulse is still on during the FID",
+       "why": "The pulse is over when the FID is measured."
+      },
+      {
+       "t": "Because the coil gets weaker with each pulse",
+       "why": "The coil does not change."
+      }
+     ],
+     "why": "Field inhomogeneities make the spins lose their phase faster. The faster constant is T2*.",
+     "slides": [
+      16,
+      18
+     ],
+     "link": "#s3-relax"
+    },
+    {
+     "id": "s3-6",
+     "type": "open",
+     "topic": "how the MR signal is produced",
+     "q": "Explain step by step how the FID signal is produced, starting with B₀.",
+     "model": "B₀ aligns the magnetic moments and creates a net magnetization along z. An RF pulse B₁ with the Larmor frequency brings the moments in phase and tips the magnetization toward the x-y plane. When the pulse stops, relaxation starts: the transverse component loses its phase coherence and decays (T2), and the longitudinal component recovers (T1). The precessing transverse magnetization induces an oscillating, decaying voltage in the receiver coil. This is the free induction decay.",
+     "points": [
+      "B₀ creates a net magnetization along z",
+      "RF pulse with the Larmor frequency",
+      "The moments rotate in phase; M tips toward the x-y plane",
+      "After the pulse: relaxation, T1 and T2",
+      "The rotating transverse magnetization induces a voltage in the coil",
+      "The signal is called FID"
+     ],
+     "slides": [
+      14,
+      15,
+      18
+     ],
+     "link": "#s3-story"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Spatial encoding",
+   "questions": [
+    {
+     "id": "s4-1",
+     "type": "mc",
+     "topic": "purpose of gradients",
+     "q": "What do gradient coils do?",
+     "options": [
+      {
+       "t": "They make the field change linearly with the position"
+      },
+      {
+       "t": "They make the field equal everywhere in the scanner",
+       "why": "That is the task of shimming."
+      },
+      {
+       "t": "They send the pulse that tips the magnetization",
+       "why": "That is the task of the RF coils."
+      },
+      {
+       "t": "They keep radio waves out of the scanner room",
+       "why": "That is the task of the Faraday cage."
+      }
+     ],
+     "why": "Then the Larmor frequency depends on the position too.",
+     "slides": [
+      20
+     ],
+     "link": "#s4-prob"
+    },
+    {
+     "id": "s4-2",
+     "type": "mc",
+     "topic": "slice selection",
+     "q": "During slice selection, which nuclei react to the RF pulse?",
+     "options": [
+      {
+       "t": "Only those whose Larmor frequency equals that of the pulse"
+      },
+      {
+       "t": "Only those that are closest to the receiver coil",
+       "why": "The distance to the coil does not matter here."
+      },
+      {
+       "t": "All nuclei in the scanner, because B₀ is the same",
+       "why": "With the gradient on, the field is not the same everywhere."
+      },
+      {
+       "t": "Only those that are aligned anti-parallel to the field",
+       "why": "The orientation does not select the slice."
+      }
+     ],
+     "why": "The gradient gives each plane its own frequency. The pulse matches only one plane.",
+     "slides": [
+      21,
+      22
+     ],
+     "link": "#s4-ss"
+    },
+    {
+     "id": "s4-3",
+     "type": "mc",
+     "topic": "phase encoding",
+     "q": "What is left after the phase encoding gradient is switched off?",
+     "options": [
+      {
+       "t": "The same frequency everywhere, but different phases"
+      },
+      {
+       "t": "Different frequencies, but the same phase everywhere",
+       "why": "The frequencies return to the initial value."
+      },
+      {
+       "t": "Different frequencies and different phases everywhere",
+       "why": "Without the gradient the frequency is the same again."
+      },
+      {
+       "t": "The same frequency and the same phase everywhere",
+       "why": "The phase difference stays. This is the whole idea."
+      }
+     ],
+     "why": "The faster ones got ahead. This lead stays when all have the same speed again.",
+     "slides": [
+      21,
+      24
+     ],
+     "link": "#s4-pf"
+    },
+    {
+     "id": "s4-4",
+     "type": "mc",
+     "topic": "frequency encoding",
+     "q": "When is the frequency encoding gradient on?",
+     "options": [
+      {
+       "t": "While the coil measures the signal"
+      },
+      {
+       "t": "Only before the RF pulse is sent",
+       "why": "Then it could not mark the measured signal."
+      },
+      {
+       "t": "Together with the slice gradient",
+       "why": "Then it would disturb the selection of the slice."
+      },
+      {
+       "t": "Only after the image is calculated",
+       "why": "Then the measurement is already over."
+      }
+     ],
+     "why": "The frequencies differ only as long as the gradient is on, so it must be on during the measurement.",
+     "slides": [
+      21,
+      25
+     ],
+     "link": "#s4-pf"
+    },
+    {
+     "id": "s4-5",
+     "type": "open",
+     "topic": "the three encoding steps",
+     "q": "Explain how each voxel of the image gets its address. Name the three gradients and what each one does.",
+     "model": "Gradients make the magnetic field, and therefore the Larmor frequency, depend on the position. 1) The slice selection gradient acts together with the RF pulse: only the plane whose Larmor frequency matches the pulse is excited. 2) The phase encoding gradient is applied for a short time along one axis. When it is lifted, the frequencies are equal again, but a phase difference stays. 3) The frequency encoding gradient makes the frequencies different along the other axis during the measurement. So every voxel has a unique combination of phase and frequency.",
+     "points": [
+      "Gradients make the Larmor frequency depend on the position",
+      "Slice selection with an RF pulse of the matching frequency",
+      "Phase encoding: temporary, leaves a phase difference",
+      "Frequency encoding: different frequencies during the measurement",
+      "Each voxel has a unique combination of phase and frequency"
+     ],
+     "slides": [
+      20,
+      21
+     ],
+     "link": "#s4-pf"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "k-space and the image",
+   "questions": [
+    {
+     "id": "s5-1",
+     "type": "mc",
+     "topic": "a line of k-space",
+     "q": "What decides which line of k-space is filled?",
+     "options": [
+      {
+       "t": "The strength of the phase encoding gradient"
+      },
+      {
+       "t": "The strength of the main magnetic field B₀",
+       "why": "B₀ is the same for all lines."
+      },
+      {
+       "t": "The number of the slice that is measured",
+       "why": "Each slice has its own complete k-space."
+      },
+      {
+       "t": "The position of the patient on the table",
+       "why": "The table does not change between the lines."
+      }
+     ],
+     "why": "The measurement is repeated with a different phase encoding gradient for each line.",
+     "slides": [
+      28
+     ],
+     "link": "#s5-fill"
+    },
+    {
+     "id": "s5-2",
+     "type": "mc",
+     "topic": "center of k-space",
+     "q": "An image is made only from the center of k-space. How does it look?",
+     "options": [
+      {
+       "t": "Blurred, but with the large shapes visible"
+      },
+      {
+       "t": "Sharp, but only the outlines are visible",
+       "why": "That is what the edge of k-space gives."
+      },
+      {
+       "t": "Sharp, but only the middle of the head",
+       "why": "The center of k-space is not the center of the image."
+      },
+      {
+       "t": "Completely black, without any structure",
+       "why": "The center contains the strongest information."
+      }
+     ],
+     "why": "The center holds the low spatial frequencies: slow changes of brightness.",
+     "slides": [
+      29
+     ],
+     "link": "#s5-k"
+    },
+    {
+     "id": "s5-3",
+     "type": "mc",
+     "topic": "no 1-1 correspondence",
+     "q": "What does \"no 1-1 correspondence\" between k-space and image mean?",
+     "options": [
+      {
+       "t": "Each point of k-space affects the whole image"
+      },
+      {
+       "t": "Each point of k-space is one pixel of the image",
+       "why": "This would be a 1-1 correspondence."
+      },
+      {
+       "t": "The image always has fewer points than k-space",
+       "why": "It is not about the number of points."
+      },
+      {
+       "t": "The image cannot be calculated from k-space",
+       "why": "It can, with the inverse Fourier transform."
+      }
+     ],
+     "why": "One point of k-space is a stripe pattern that covers the whole image.",
+     "slides": [
+      29
+     ],
+     "link": "#s5-k"
+    },
+    {
+     "id": "s5-4",
+     "type": "mc",
+     "topic": "from k-space to the image",
+     "q": "Which operation turns k-space into the image?",
+     "options": [
+      {
+       "t": "The inverse 2-D Fourier transform"
+      },
+      {
+       "t": "The convolution with the RF pulse",
+       "why": "Convolution is used later, for the EVs in fMRI."
+      },
+      {
+       "t": "The average of all measured lines",
+       "why": "An average would lose the position."
+      },
+      {
+       "t": "The spatial smoothing with a Gaussian",
+       "why": "This is a preprocessing step in fMRI."
+      }
+     ],
+     "why": "k-space contains spatial frequencies. The inverse transform adds up all these patterns.",
+     "slides": [
+      28,
+      29
+     ],
+     "link": "#s5-k"
+    },
+    {
+     "id": "s5-5",
+     "type": "open",
+     "topic": "k-space",
+     "q": "What is k-space? Explain how it is filled, what its center and its edge contain, and how the image is obtained.",
+     "model": "k-space is a 2-D matrix with the measured MR signals. It represents the spatial frequencies of the image. The signal of a slice is measured repeatedly with different phase encoding gradients, and each measurement fills one line. Low spatial frequencies are near the center and give the large shapes. High spatial frequencies are toward the edge and give details. The inverse 2-D Fourier transform gives the image. A point of k-space does not correspond to one point of the image.",
+     "points": [
+      "2-D matrix of the acquired signals",
+      "Represents spatial frequency",
+      "Filled line by line, with different phase encoding gradients",
+      "Center: low frequencies; edge: high frequencies",
+      "Inverse 2-D Fourier transform gives the image"
+     ],
+     "slides": [
+      28,
+      29
+     ],
+     "link": "#s5-fill"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "The scanner",
+   "questions": [
+    {
+     "id": "s6-1",
+     "type": "mc",
+     "topic": "field strength",
+     "q": "Which field strengths are typical for clinical MRI systems?",
+     "options": [
+      {
+       "t": "1.5 T and 3 T"
+      },
+      {
+       "t": "0.05 T and 0.1 T",
+       "why": "This is much weaker than typical clinical systems."
+      },
+      {
+       "t": "7 T and 15 T",
+       "why": "7 T is used only in specialized applications."
+      },
+      {
+       "t": "50 T and 100 T",
+       "why": "Such fields are not used in people."
+      }
+     ],
+     "why": "7 T systems exist for specialized applications.",
+     "slides": [
+      33
+     ],
+     "link": "#s6-mag"
+    },
+    {
+     "id": "s6-2",
+     "type": "mc",
+     "topic": "shimming",
+     "q": "What is shimming for?",
+     "options": [
+      {
+       "t": "It makes the magnetic field more homogeneous"
+      },
+      {
+       "t": "It makes the main magnetic field much stronger",
+       "why": "The strength comes from the magnet itself."
+      },
+      {
+       "t": "It protects the room against radio interference",
+       "why": "That is RF shielding."
+      },
+      {
+       "t": "It cools the superconducting wires of the magnet",
+       "why": "Shimming has nothing to do with cooling."
+      }
+     ],
+     "why": "Passive shimming uses metal plates, active shimming uses coils.",
+     "slides": [
+      33
+     ],
+     "link": "#s6-mag"
+    },
+    {
+     "id": "s6-3",
+     "type": "mc",
+     "topic": "unit of the gradient",
+     "q": "In which unit is the gradient strength given?",
+     "options": [
+      {
+       "t": "mT/m"
+      },
+      {
+       "t": "MHz",
+       "why": "This is the unit of the Larmor frequency."
+      },
+      {
+       "t": "ms",
+       "why": "This is the unit of T1 and T2."
+      },
+      {
+       "t": "mV",
+       "why": "This is a unit of voltage."
+      }
+     ],
+     "why": "It says how many millitesla the field changes per meter.",
+     "slides": [
+      34
+     ],
+     "link": "#s6-grad"
+    },
+    {
+     "id": "s6-4",
+     "type": "mc",
+     "topic": "surface coils",
+     "q": "Why are surface coils used?",
+     "options": [
+      {
+       "t": "For better image quality in small body regions"
+      },
+      {
+       "t": "For a stronger main field in the whole scanner",
+       "why": "The main field comes from the magnet."
+      },
+      {
+       "t": "For faster switching of the three gradients",
+       "why": "The gradient coils do that."
+      },
+      {
+       "t": "For better shielding of the scanner room",
+       "why": "The Faraday cage does that."
+      }
+     ],
+     "why": "They are close to the body, so they pick up the signal of a small region well.",
+     "slides": [
+      35
+     ],
+     "link": "#s6-rf"
+    },
+    {
+     "id": "s6-5",
+     "type": "open",
+     "topic": "parts of the scanner",
+     "q": "Name the main parts of an MRI system and give the task of each one.",
+     "model": "The magnet creates the strong, homogeneous field B₀ that aligns the nuclei. Shimming improves its homogeneity. The gradient coils change the field along x, y and z for spatial encoding; they are switched on and off repeatedly. The RF coils transmit the pulses and receive the signal. The RF shielding, a Faraday cage of copper or aluminum, keeps external interference out and emissions in. A computer controls the system and reconstructs the image.",
+     "points": [
+      "Magnet: strong static field B₀",
+      "Gradient coils: spatial encoding",
+      "RF coils: transmit pulses and receive the signal",
+      "RF shielding (Faraday cage): no interference in or out",
+      "Homogeneity or shimming, or the computer, is mentioned"
+     ],
+     "slides": [
+      32,
+      33,
+      34,
+      35,
+      36
+     ],
+     "link": "#s6-parts"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "DTI, BOLD and fMRI",
+   "questions": [
+    {
+     "id": "s7-1",
+     "type": "mc",
+     "topic": "what DTI measures",
+     "q": "What does Diffusion Tensor Imaging study?",
+     "options": [
+      {
+       "t": "The strength and direction of water diffusion"
+      },
+      {
+       "t": "The oxygen level in the blood of the brain",
+       "why": "That is BOLD, used in fMRI."
+      },
+      {
+       "t": "The electric currents along the nerve fibers",
+       "why": "MRI does not measure these currents."
+      },
+      {
+       "t": "The speed of the blood in the large vessels",
+       "why": "DTI looks at water molecules, not at blood flow."
+      }
+     ],
+     "why": "In the brain the diffusion is limited by the white matter tracts.",
+     "slides": [
+      45
+     ],
+     "link": "#s7-dti"
+    },
+    {
+     "id": "s7-2",
+     "type": "mc",
+     "topic": "meaning of BOLD",
+     "q": "What does BOLD stand for?",
+     "options": [
+      {
+       "t": "Blood Oxygen Level Dependent"
+      },
+      {
+       "t": "Brain Oxygen Loss Detection",
+       "why": "It is about the blood, and not about a loss."
+      },
+      {
+       "t": "Blood Output Level Difference",
+       "why": "The O stands for oxygen."
+      },
+      {
+       "t": "Basic Order of Linear Data",
+       "why": "This has no meaning in fMRI."
+      }
+     ],
+     "why": "The contrast depends on the oxygen level of the blood.",
+     "slides": [
+      46
+     ],
+     "link": "#s7-bold"
+    },
+    {
+     "id": "s7-3",
+     "type": "mc",
+     "topic": "why active areas have more oxygen",
+     "q": "Active neurons use more oxygen. Why does the area still have more oxyhemoglobin?",
+     "options": [
+      {
+       "t": "The blood flow increases more than the consumption"
+      },
+      {
+       "t": "The active neurons produce new oxygen themselves",
+       "why": "Neurons use oxygen, they do not make it."
+      },
+      {
+       "t": "The blood flow stops, so the oxygen stays there",
+       "why": "The flow increases."
+      },
+      {
+       "t": "The neurons stop using oxygen after the stimulus",
+       "why": "They use more, not less."
+      }
+     ],
+     "why": "Consumption goes up, blood flow goes up even more.",
+     "slides": [
+      46
+     ],
+     "link": "#s7-bold"
+    },
+    {
+     "id": "s7-4",
+     "type": "mc",
+     "topic": "shape of the hemodynamic response",
+     "q": "In which order do the parts of the hemodynamic response come?",
+     "options": [
+      {
+       "t": "Initial dip, peak, undershoot"
+      },
+      {
+       "t": "Peak, initial dip, undershoot",
+       "why": "The dip comes first, as its name says."
+      },
+      {
+       "t": "Undershoot, peak, initial dip",
+       "why": "The undershoot comes at the end."
+      },
+      {
+       "t": "Initial dip, undershoot, peak",
+       "why": "The undershoot comes after the peak."
+      }
+     ],
+     "why": "The peak comes several seconds after the stimulus.",
+     "slides": [
+      47
+     ],
+     "link": "#s7-hrf"
+    },
+    {
+     "id": "s7-5",
+     "type": "mc",
+     "topic": "quality of fMRI images",
+     "q": "Why are fMRI results laid over an anatomical MRI?",
+     "options": [
+      {
+       "t": "fMRI images have a low quality"
+      },
+      {
+       "t": "fMRI images show only the skull",
+       "why": "They show the brain, but blurred."
+      },
+      {
+       "t": "Anatomical MRI shows the activity",
+       "why": "It shows the structure, not the activity."
+      },
+      {
+       "t": "fMRI does not use a magnetic field",
+       "why": "It uses the same scanner."
+      }
+     ],
+     "why": "The sharp anatomical image shows where the activated regions are.",
+     "slides": [
+      48
+     ],
+     "link": "#s7-act"
+    },
+    {
+     "id": "s7-6",
+     "type": "open",
+     "topic": "BOLD phenomenon",
+     "q": "Explain the BOLD phenomenon: how does brain activity change the MRI signal?",
+     "model": "When neurons are active, they need more oxygen. Oxygen is carried by hemoglobin in the blood. The blood flow to the area increases and brings oxyhemoglobin, more than is consumed. So the activated area has a high concentration of oxyhemoglobin and less deoxyhemoglobin. The two have different magnetic properties. This gives a contrast between activated and non-activated areas in the MRI image.",
+     "points": [
+      "Activity increases the oxygen demand",
+      "The blood flow increases (more than the consumption)",
+      "High concentration of oxyhemoglobin in the active area",
+      "Oxy- and deoxyhemoglobin have different magnetic properties",
+      "This gives the image contrast"
+     ],
+     "slides": [
+      46
+     ],
+     "link": "#s7-bold"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "Experiment and preprocessing",
+   "questions": [
+    {
+     "id": "s8-1",
+     "type": "mc",
+     "topic": "rest between blocks",
+     "q": "Why does the subject rest between the task blocks?",
+     "options": [
+      {
+       "t": "So that the hemodynamic response can be completed"
+      },
+      {
+       "t": "So that the scanner can cool down after each block",
+       "why": "This is not the reason given in the lecture."
+      },
+      {
+       "t": "So that the anatomical image can be taken in between",
+       "why": "The anatomical image is a separate scan."
+      },
+      {
+       "t": "So that the neurons can refill with oxyhemoglobin",
+       "why": "Hemoglobin is in the blood, not in the neurons."
+      }
+     ],
+     "why": "The response is slow. Without rest, the responses would run into each other.",
+     "slides": [
+      56
+     ],
+     "link": "#s8-design"
+    },
+    {
+     "id": "s8-2",
+     "type": "mc",
+     "topic": "slice timing problem",
+     "q": "Which problem does slice timing correction solve?",
+     "options": [
+      {
+       "t": "The slices of a volume are measured at different times"
+      },
+      {
+       "t": "The head moves between one volume and the next",
+       "why": "That is solved by motion correction."
+      },
+      {
+       "t": "The brains of the subjects have different shapes",
+       "why": "That is solved by spatial normalization."
+      },
+      {
+       "t": "The signal of the skull covers that of the brain",
+       "why": "That is solved by tissue segmentation."
+      }
+     ],
+     "why": "The analysis assumes that the whole volume belongs to one time point.",
+     "slides": [
+      59
+     ],
+     "link": "#s8-time"
+    },
+    {
+     "id": "s8-3",
+     "type": "mc",
+     "topic": "rigid body",
+     "q": "What does the rigid-body hypothesis say?",
+     "options": [
+      {
+       "t": "Only position and orientation change, not size and shape"
+      },
+      {
+       "t": "Only size and shape change, not position and orientation",
+       "why": "It is the other way round."
+      },
+      {
+       "t": "The head does not move at all during the acquisition",
+       "why": "Then no correction would be needed."
+      },
+      {
+       "t": "All subjects have a brain of the same size and shape",
+       "why": "They do not. That is why normalization is needed."
+      }
+     ],
+     "why": "The head of the same person is moved and turned, but not deformed.",
+     "slides": [
+      60
+     ],
+     "link": "#s8-mot"
+    },
+    {
+     "id": "s8-4",
+     "type": "mc",
+     "topic": "FWHM",
+     "q": "What does the FWHM of the Gaussian filter define?",
+     "options": [
+      {
+       "t": "The degree of smoothing"
+      },
+      {
+       "t": "The number of slices",
+       "why": "The filter does not change the number of slices."
+      },
+      {
+       "t": "The time between volumes",
+       "why": "This is the repetition time."
+      },
+      {
+       "t": "The threshold for activity",
+       "why": "This is decided in the statistical analysis."
+      }
+     ],
+     "why": "A wider filter averages over a larger area. FWHM ≈ 2.355 σ.",
+     "slides": [
+      61
+     ],
+     "link": "#s8-smooth"
+    },
+    {
+     "id": "s8-5",
+     "type": "mc",
+     "topic": "purpose of normalization",
+     "q": "Why is spatial normalization needed?",
+     "options": [
+      {
+       "t": "To compare different brains in a common template"
+      },
+      {
+       "t": "To remove the noise of the scanner from each voxel",
+       "why": "Smoothing reduces noise."
+      },
+      {
+       "t": "To correct the head movement of a single subject",
+       "why": "Motion correction does that, with a rigid transform."
+      },
+      {
+       "t": "To give all slices of a volume the same time point",
+       "why": "Slice timing correction does that."
+      }
+     ],
+     "why": "Brains differ in their anatomy. For a group analysis they are transformed to a template such as MNI.",
+     "slides": [
+      62
+     ],
+     "link": "#s8-norm"
+    },
+    {
+     "id": "s8-6",
+     "type": "open",
+     "topic": "fMRI preprocessing steps",
+     "q": "Name four preprocessing steps of fMRI. For each one, give the problem and the correction.",
+     "model": "Slice timing correction: the slices of a volume are acquired at different times; they are shifted in time and interpolated to a reference slice. Motion correction: the head moves; the volumes are registered to a reference volume with a rigid-body transform. Smoothing: noise; a low-pass Gaussian filter increases the SNR. Spatial normalization: brains have different shapes; the images are transformed to a common template such as MNI or Talairach. Also possible: MRI artifact removal and tissue segmentation, for example skull removal.",
+     "points": [
+      "First step with problem and correction",
+      "Second step with problem and correction",
+      "Third step with problem and correction",
+      "Fourth step with problem and correction"
+     ],
+     "slides": [
+      57,
+      58,
+      59,
+      60,
+      61,
+      62
+     ],
+     "link": "#s8-flow"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "General Linear Model",
+   "questions": [
+    {
+     "id": "s9-1",
+     "type": "mc",
+     "topic": "univariate analysis",
+     "q": "What does univariate analysis mean in fMRI?",
+     "options": [
+      {
+       "t": "Every voxel is tested individually"
+      },
+      {
+       "t": "Only one subject is analyzed at a time",
+       "why": "It is about voxels, not about subjects."
+      },
+      {
+       "t": "Only one stimulus is shown in the scan",
+       "why": "Several EVs can be in the model."
+      },
+      {
+       "t": "All voxels are tested as a single unit",
+       "why": "It is the opposite."
+      }
+     ],
+     "why": "The same model is fitted again for each voxel.",
+     "slides": [
+      64
+     ],
+     "link": "#s9-goal"
+    },
+    {
+     "id": "s9-2",
+     "type": "mc",
+     "topic": "symbols of the GLM",
+     "q": "In y = Xβ + ε, what is X?",
+     "options": [
+      {
+       "t": "The design matrix with the EVs as columns"
+      },
+      {
+       "t": "The measured time series of the voxel",
+       "why": "That is y."
+      },
+      {
+       "t": "The strength of the effect of each EV",
+       "why": "That is β."
+      },
+      {
+       "t": "The part that the model cannot explain",
+       "why": "That is the error ε."
+      }
+     ],
+     "why": "Each column is the expected time series of one phenomenon.",
+     "slides": [
+      67,
+      71
+     ],
+     "link": "#s9-glm"
+    },
+    {
+     "id": "s9-3",
+     "type": "mc",
+     "topic": "negative beta",
+     "q": "A voxel has a clearly negative β for the task. What does this mean?",
+     "options": [
+      {
+       "t": "The signal goes down during the task: deactivation"
+      },
+      {
+       "t": "The signal does not react to the task: no relation",
+       "why": "Then β would be about zero."
+      },
+      {
+       "t": "The model has an error, because β must be positive",
+       "why": "β can have both signs."
+      },
+      {
+       "t": "The signal goes up during the task: strong activation",
+       "why": "This would be a positive β."
+      }
+     ],
+     "why": "The absolute value gives the strength, the sign gives the direction.",
+     "slides": [
+      66,
+      74
+     ],
+     "link": "#s9-glm"
+    },
+    {
+     "id": "s9-4",
+     "type": "mc",
+     "topic": "why convolution",
+     "q": "Why is the stimulus convolved with the hemodynamic response?",
+     "options": [
+      {
+       "t": "Because the BOLD signal follows the stimulus slowly"
+      },
+      {
+       "t": "Because the stimulus must become zeros and ones",
+       "why": "It has this form before the convolution."
+      },
+      {
+       "t": "Because the noise of the scanner must be removed",
+       "why": "Convolution makes the expected curve. It does not clean the data."
+      },
+      {
+       "t": "Because the design matrix must have fewer columns",
+       "why": "The number of columns does not change."
+      }
+     ],
+     "why": "The result shows how the signal of an active voxel should look.",
+     "slides": [
+      69
+     ],
+     "link": "#s9-ev"
+    },
+    {
+     "id": "s9-5",
+     "type": "mc",
+     "topic": "baseline in the design matrix",
+     "q": "Why is the baseline condition not a column of the design matrix?",
+     "options": [
+      {
+       "t": "The columns must be linearly independent"
+      },
+      {
+       "t": "The baseline has no effect on the scanner",
+       "why": "It is about the columns, not about the scanner."
+      },
+      {
+       "t": "The baseline is measured in another person",
+       "why": "It is measured in the same person, between the tasks."
+      },
+      {
+       "t": "The columns must all have the same length",
+       "why": "They do have the same length. This is not the reason."
+      }
+     ],
+     "why": "Baseline = everything that is not a task. It can be calculated from the other columns.",
+     "slides": [
+      71,
+      72
+     ],
+     "link": "#s9-base"
+    },
+    {
+     "id": "s9-6",
+     "type": "open",
+     "topic": "General Linear Model",
+     "q": "Write down the equation of the GLM and explain each symbol. How is β found?",
+     "model": "y = β₁X₁ + β₂X₂ + … + β<sub>k</sub>X<sub>k</sub> + ε, or y = Xβ + ε. y is the measured time series of the voxel (dependent variable). The X are the explanatory variables, the time series of the phenomena that are assumed to affect the activity; together they form the design matrix. β are the parameters: the strength and the direction of the effect of each EV. ε is the error, the difference between the model and reality. β is estimated with the least-squares method, which minimizes the sum of the squared residuals.",
+     "points": [
+      "Equation y = Xβ + ε",
+      "y: measured time series of the voxel",
+      "X: explanatory variables, the design matrix",
+      "β: strength and sign of the effects",
+      "ε: error, not explained by the model",
+      "Least squares: smallest sum of squared residuals"
+     ],
+     "slides": [
+      66,
+      67,
+      74
+     ],
+     "link": "#s9-glm"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Statistical hypothesis testing",
+   "questions": [
+    {
+     "id": "s10-1",
+     "type": "mc",
+     "topic": "null hypothesis",
+     "q": "What is the null hypothesis for the coefficient β<sub>k</sub>?",
+     "options": [
+      {
+       "t": "β<sub>k</sub> = 0: the EV has no effect"
+      },
+      {
+       "t": "β<sub>k</sub> ≠ 0: the EV has an effect",
+       "why": "That is the alternative hypothesis."
+      },
+      {
+       "t": "β<sub>k</sub> = 1: the EV has full effect",
+       "why": "The value 1 has no special meaning here."
+      },
+      {
+       "t": "β<sub>k</sub> &lt; p: the EV is significant",
+       "why": "β and p are not compared with each other."
+      }
+     ],
+     "why": "We start with \"no effect\" and look for evidence against it.",
+     "slides": [
+      78
+     ],
+     "link": "#s10-h0"
+    },
+    {
+     "id": "s10-2",
+     "type": "mc",
+     "topic": "type I error",
+     "q": "A voxel is not active, but the test says it is. Which error is this?",
+     "options": [
+      {
+       "t": "Type I error, a false positive"
+      },
+      {
+       "t": "Type II error, a false negative",
+       "why": "This would be an active voxel that was missed."
+      },
+      {
+       "t": "No error, but a true positive",
+       "why": "The voxel is not active, so it is not true."
+      },
+      {
+       "t": "No error, but a true negative",
+       "why": "Negative would mean that the test finds nothing."
+      }
+     ],
+     "why": "We rejected a null hypothesis that was true.",
+     "slides": [
+      79
+     ],
+     "link": "#s10-four"
+    },
+    {
+     "id": "s10-3",
+     "type": "mc",
+     "topic": "p-value",
+     "q": "What is the p-value?",
+     "options": [
+      {
+       "t": "The probability of such an extreme result if H₀ is true"
+      },
+      {
+       "t": "The probability that the null hypothesis is really true",
+       "why": "This is the most common mistake. H₀ is assumed to be true."
+      },
+      {
+       "t": "The probability that the measured voxel is really active",
+       "why": "p says nothing direct about this."
+      },
+      {
+       "t": "The percentage of the voxels that are active in the image",
+       "why": "p belongs to one test, not to the whole image."
+      }
+     ],
+     "why": "It is calculated for a world without any effect.",
+     "slides": [
+      81
+     ],
+     "link": "#s10-p"
+    },
+    {
+     "id": "s10-4",
+     "type": "mc",
+     "topic": "multiple comparisons",
+     "q": "100,000 voxels are tested with α = 0.05, and none is really active. How many false positives do you expect?",
+     "options": [
+      {
+       "t": "About 5,000"
+      },
+      {
+       "t": "About 50",
+       "why": "5% of 100,000 is much more."
+      },
+      {
+       "t": "Exactly 0",
+       "why": "Each test can be wrong by chance."
+      },
+      {
+       "t": "About 95,000",
+       "why": "These are the correct true negatives."
+      }
+     ],
+     "why": "0.05 × 100,000 = 5,000.",
+     "slides": [
+      84
+     ],
+     "link": "#s10-multi"
+    },
+    {
+     "id": "s10-5",
+     "type": "mc",
+     "topic": "Bonferroni",
+     "q": "How does the Bonferroni correction work?",
+     "options": [
+      {
+       "t": "Divide α by the number of tests"
+      },
+      {
+       "t": "Multiply α by the number of tests",
+       "why": "This would make the test much weaker."
+      },
+      {
+       "t": "Test only the brightest voxels",
+       "why": "All voxels are still tested."
+      },
+      {
+       "t": "Repeat every test two times",
+       "why": "Nothing is repeated."
+      }
+     ],
+     "why": "With 100,000 voxels each voxel needs p &lt; 0.05 / 100,000.",
+     "slides": [
+      85
+     ],
+     "link": "#s10-multi"
+    },
+    {
+     "id": "s10-6",
+     "type": "open",
+     "topic": "hypothesis testing",
+     "q": "Explain how a statistical test decides whether a voxel is activated. Use the words null hypothesis, p-value and significance level.",
+     "model": "We start with the null hypothesis H₀: β = 0, the EV has no effect. The alternative is H₁: β ≠ 0. From β and its variance we calculate a test statistic T, which follows a known distribution. From it we get the p-value: the probability to obtain a value at least as extreme as the observed one, assuming that H₀ is true. We compare p with the significance level α, for example 0.05. If p < α, we reject H₀ and call the effect statistically significant. Otherwise we cannot reject H₀; we do not accept it.",
+     "points": [
+      "Null hypothesis: β = 0, no effect",
+      "Test statistic T from β and its variance",
+      "p-value: probability of such an extreme result if H₀ is true",
+      "Comparison with the significance level α",
+      "p < α: reject H₀; otherwise we are only unable to reject it"
+     ],
+     "slides": [
+      78,
+      79,
+      81
+     ],
+     "link": "#s10-p"
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "Final exam",
+   "questions": [
+    {
+     "id": "exam-1",
+     "type": "mc",
+     "topic": "MRI and radiation",
+     "q": "What does the lecture say about the safety of MRI as a method?",
+     "options": [
+      {
+       "t": "It is non-invasive and uses no ionizing radiation"
+      },
+      {
+       "t": "It is invasive, because a contrast coil is implanted",
+       "why": "Nothing is implanted. The coils are outside the body."
+      },
+      {
+       "t": "It is non-invasive, but it uses strong X-ray radiation",
+       "why": "MRI uses magnetic fields and radio waves."
+      },
+      {
+       "t": "It is invasive, because the nuclei are removed",
+       "why": "The nuclei stay where they are. They only turn."
+      }
+     ],
+     "why": "It uses strong magnetic fields.",
+     "slides": [
+      4
+     ],
+     "link": "#s1-what",
+     "section": "s1"
+    },
+    {
+     "id": "exam-2",
+     "type": "mc",
+     "topic": "what makes the magnetization detectable",
+     "q": "Which step makes the net magnetization detectable?",
+     "options": [
+      {
+       "t": "An additional field that changes it in time and space"
+      },
+      {
+       "t": "A second patient who is scanned at the same time",
+       "why": "Only one person is scanned."
+      },
+      {
+       "t": "A cooling of the body below the normal temperature",
+       "why": "The body is not cooled."
+      },
+      {
+       "t": "A longer stay in the constant external field alone",
+       "why": "In the constant field alone M is still, and the coil gets nothing."
+      }
+     ],
+     "why": "Only a changing magnetization can be picked up by the coils.",
+     "slides": [
+      5
+     ],
+     "link": "#s1-chain",
+     "section": "s1"
+    },
+    {
+     "id": "exam-3",
+     "type": "mc",
+     "topic": "direction of M",
+     "q": "Only B₀ is on. In which direction does the net magnetization point?",
+     "options": [
+      {
+       "t": "Along B₀, the z axis"
+      },
+      {
+       "t": "Across B₀, in the x-y plane",
+       "why": "This needs an RF pulse."
+      },
+      {
+       "t": "Against B₀, the −z axis",
+       "why": "More moments are parallel than anti-parallel."
+      },
+      {
+       "t": "In a random direction",
+       "why": "This is only true for single moments without a field."
+      }
+     ],
+     "why": "The parallel moments are in the majority, and the sideways parts cancel.",
+     "slides": [
+      9,
+      11
+     ],
+     "link": "#s2-align",
+     "section": "s2"
+    },
+    {
+     "id": "exam-4",
+     "type": "mc",
+     "topic": "meaning of the Larmor frequency",
+     "q": "What does the Larmor frequency describe?",
+     "options": [
+      {
+       "t": "How fast a moment rotates around the axis of B₀"
+      },
+      {
+       "t": "How fast the longitudinal magnetization recovers",
+       "why": "This is described by T1."
+      },
+      {
+       "t": "How often the RF pulse is repeated per second",
+       "why": "This depends on TR."
+      },
+      {
+       "t": "How fast the gradient coils can be switched on",
+       "why": "This is a property of the scanner."
+      }
+     ],
+     "why": "It depends on the nucleus (γ) and on the field.",
+     "slides": [
+      8
+     ],
+     "link": "#s2-larmor",
+     "section": "s2"
+    },
+    {
+     "id": "exam-5",
+     "type": "mc",
+     "topic": "transverse relaxation",
+     "q": "Which other name does T2 relaxation have?",
+     "options": [
+      {
+       "t": "Spin-spin relaxation"
+      },
+      {
+       "t": "Spin-lattice relaxation",
+       "why": "This is T1."
+      },
+      {
+       "t": "Spin-coil relaxation",
+       "why": "The coil only listens."
+      },
+      {
+       "t": "Spin-echo relaxation",
+       "why": "An echo is something different, and not in this list."
+      }
+     ],
+     "why": "Neighboring spins disturb each other.",
+     "slides": [
+      18
+     ],
+     "link": "#s3-relax",
+     "section": "s3"
+    },
+    {
+     "id": "exam-6",
+     "type": "mc",
+     "topic": "effect of a 90° pulse",
+     "q": "Where is the magnetization right after a 90° pulse?",
+     "options": [
+      {
+       "t": "In the x-y plane, rotating"
+      },
+      {
+       "t": "On the z axis, not moving",
+       "why": "This is the situation before the pulse."
+      },
+      {
+       "t": "On the −z axis, upside down",
+       "why": "This would be a 180° pulse."
+      },
+      {
+       "t": "Nowhere, it is destroyed",
+       "why": "It is only turned."
+      }
+     ],
+     "why": "There it induces the strongest signal in the coil.",
+     "slides": [
+      13
+     ],
+     "link": "#s3-rf",
+     "section": "s3"
+    },
+    {
+     "id": "exam-7",
+     "type": "mc",
+     "topic": "order of the encoding steps",
+     "q": "Which gradient acts at the same time as the RF pulse?",
+     "options": [
+      {
+       "t": "The slice selection gradient"
+      },
+      {
+       "t": "The phase encoding gradient",
+       "why": "It comes after the slice is excited."
+      },
+      {
+       "t": "The frequency encoding gradient",
+       "why": "It is on during the measurement."
+      },
+      {
+       "t": "None of the three gradients",
+       "why": "Without a gradient the whole volume would be excited."
+      }
+     ],
+     "why": "The pulse can only choose a plane if the frequencies differ at this moment.",
+     "slides": [
+      21,
+      22
+     ],
+     "link": "#s4-ss",
+     "section": "s4"
+    },
+    {
+     "id": "exam-8",
+     "type": "mc",
+     "topic": "principle of localization",
+     "q": "Why does a gradient tell us where a signal comes from?",
+     "options": [
+      {
+       "t": "Because the frequency depends on the field at each place"
+      },
+      {
+       "t": "Because the coil moves along the body during the scan",
+       "why": "The coil does not move."
+      },
+      {
+       "t": "Because T1 becomes the same in all tissues of the body",
+       "why": "T1 stays different in each tissue."
+      },
+      {
+       "t": "Because the nuclei travel toward the stronger field",
+       "why": "The nuclei stay in their place. Only their frequency changes."
+      }
+     ],
+     "why": "ω₀(r) = −γ · B(r).",
+     "slides": [
+      20
+     ],
+     "link": "#s4-prob",
+     "section": "s4"
+    },
+    {
+     "id": "exam-9",
+     "type": "mc",
+     "topic": "high spatial frequencies",
+     "q": "Which part of an image needs high spatial frequencies?",
+     "options": [
+      {
+       "t": "Sharp borders and fine details"
+      },
+      {
+       "t": "The average brightness",
+       "why": "This is the very center of k-space."
+      },
+      {
+       "t": "Large and smooth areas",
+       "why": "These are low spatial frequencies."
+      },
+      {
+       "t": "The black background",
+       "why": "The background has no structure at all."
+      }
+     ],
+     "why": "Fast changes of brightness are high spatial frequencies. They lie at the edge of k-space.",
+     "slides": [
+      29
+     ],
+     "link": "#s5-k",
+     "section": "s5"
+    },
+    {
+     "id": "exam-10",
+     "type": "mc",
+     "topic": "3-D image",
+     "q": "How does the lecture describe the way to a 3-D image?",
+     "options": [
+      {
+       "t": "The 2-D slices of multiple scans are combined"
+      },
+      {
+       "t": "One FID signal gives the complete 3-D image",
+       "why": "One FID alone contains no position."
+      },
+      {
+       "t": "The patient is turned around during the scan",
+       "why": "The patient lies still."
+      },
+      {
+       "t": "A 2-D slice is stretched along the third axis",
+       "why": "Then the third axis would contain nothing new."
+      }
+     ],
+     "why": "Slice after slice is measured and put together.",
+     "slides": [
+      30
+     ],
+     "link": "#s5-3d",
+     "section": "s5"
+    },
+    {
+     "id": "exam-11",
+     "type": "mc",
+     "topic": "active shimming",
+     "q": "What is the difference between passive and active shimming?",
+     "options": [
+      {
+       "t": "Passive: metal plates. Active: coils"
+      },
+      {
+       "t": "Passive: coils. Active: metal plates",
+       "why": "It is the other way round."
+      },
+      {
+       "t": "Passive: at 1.5 T. Active: at 3 T",
+       "why": "It does not depend on the field strength."
+      },
+      {
+       "t": "Passive: copper. Active: aluminum",
+       "why": "These are materials for the Faraday cage."
+      }
+     ],
+     "why": "Both make the field more homogeneous.",
+     "slides": [
+      33
+     ],
+     "link": "#s6-mag",
+     "section": "s6"
+    },
+    {
+     "id": "exam-12",
+     "type": "mc",
+     "topic": "Faraday cage",
+     "q": "Why is the scanner room a Faraday cage?",
+     "options": [
+      {
+       "t": "To stop radio waves in both directions"
+      },
+      {
+       "t": "To make the static field B₀ stronger",
+       "why": "The cage does not make a field."
+      },
+      {
+       "t": "To protect the patient from the noise",
+       "why": "The cage does not stop sound."
+      },
+      {
+       "t": "To keep the magnet at a low temperature",
+       "why": "The cage does not cool."
+      }
+     ],
+     "why": "External interference stays out, emissions of the scanner stay in.",
+     "slides": [
+      36
+     ],
+     "link": "#s6-shield",
+     "section": "s6"
+    },
+    {
+     "id": "exam-13",
+     "type": "mc",
+     "topic": "DTI in the brain",
+     "q": "What can DTI show in the brain?",
+     "options": [
+      {
+       "t": "The integrity of the white matter tracts"
+      },
+      {
+       "t": "The electrical rhythm of the cortex",
+       "why": "That is shown by the EEG."
+      },
+      {
+       "t": "The oxygen use during a memory task",
+       "why": "That is studied with fMRI."
+      },
+      {
+       "t": "The density of the bones of the skull",
+       "why": "DTI follows water, not bone."
+      }
+     ],
+     "why": "The tracts limit the diffusion, so the diffusion shows the tracts.",
+     "slides": [
+      45
+     ],
+     "link": "#s7-dti",
+     "section": "s7"
+    },
+    {
+     "id": "exam-14",
+     "type": "mc",
+     "topic": "time scale of the BOLD signal",
+     "q": "How does the BOLD signal follow the neural activity?",
+     "options": [
+      {
+       "t": "With a delay of several seconds"
+      },
+      {
+       "t": "At once, within one millisecond",
+       "why": "This is true for the EEG, not for fMRI."
+      },
+      {
+       "t": "With a delay of several hours",
+       "why": "The whole response takes about 25 seconds."
+      },
+      {
+       "t": "Not at all, it is independent",
+       "why": "It is a delayed reflection of the activity."
+      }
+     ],
+     "why": "The hemodynamic response is a slow phenomenon.",
+     "slides": [
+      47
+     ],
+     "link": "#s7-hrf",
+     "section": "s7"
+    },
+    {
+     "id": "exam-15",
+     "type": "mc",
+     "topic": "motion limit",
+     "q": "From which head displacement on is a correction required?",
+     "options": [
+      {
+       "t": "More than 0.5 voxel"
+      },
+      {
+       "t": "More than 5 voxels",
+       "why": "The limit in the lecture is much smaller."
+      },
+      {
+       "t": "More than 0.05 mm",
+       "why": "The lecture gives the limit in voxels."
+      },
+      {
+       "t": "More than 2 volumes",
+       "why": "Volumes are a unit of time here."
+      }
+     ],
+     "why": "Then the voxel contains clearly different tissue.",
+     "slides": [
+      60
+     ],
+     "link": "#s8-mot",
+     "section": "s8"
+    },
+    {
+     "id": "exam-16",
+     "type": "mc",
+     "topic": "effect of spatial smoothing",
+     "q": "What does spatial smoothing increase?",
+     "options": [
+      {
+       "t": "The signal-to-noise ratio"
+      },
+      {
+       "t": "The spatial resolution",
+       "why": "Smoothing blurs the image."
+      },
+      {
+       "t": "The number of voxels",
+       "why": "The number stays the same."
+      },
+      {
+       "t": "The strength of B₀",
+       "why": "This is fixed by the magnet."
+      }
+     ],
+     "why": "Averaging neighbors reduces noise more than signal, if the filter fits the size of the area.",
+     "slides": [
+      61
+     ],
+     "link": "#s8-smooth",
+     "section": "s8"
+    },
+    {
+     "id": "exam-17",
+     "type": "mc",
+     "topic": "least squares",
+     "q": "What does the least-squares method minimize?",
+     "options": [
+      {
+       "t": "The sum of the squared residuals"
+      },
+      {
+       "t": "The number of explanatory variables",
+       "why": "The number of EVs is chosen before."
+      },
+      {
+       "t": "The sum of the β coefficients",
+       "why": "β should fit, not be small."
+      },
+      {
+       "t": "The size of the design matrix",
+       "why": "The matrix is fixed by the experiment."
+      }
+     ],
+     "why": "The residuals are the differences between real and estimated intensity.",
+     "slides": [
+      74
+     ],
+     "link": "#s9-fit",
+     "section": "s9"
+    },
+    {
+     "id": "exam-18",
+     "type": "mc",
+     "topic": "role of the error term",
+     "q": "Why does the GLM need the error ε?",
+     "options": [
+      {
+       "t": "Our EVs never explain the voxel completely"
+      },
+      {
+       "t": "The β coefficients are always equal to zero",
+       "why": "Then no voxel would ever be active."
+      },
+      {
+       "t": "The stimulus is written with ones and zeros",
+       "why": "This is only the first step to an EV."
+      },
+      {
+       "t": "The scanner measures only one voxel at once",
+       "why": "It measures all voxels of the volume."
+      }
+     ],
+     "why": "Other processes and noise also affect the voxel.",
+     "slides": [
+      66
+     ],
+     "link": "#s9-glm",
+     "section": "s9"
+    },
+    {
+     "id": "exam-19",
+     "type": "mc",
+     "topic": "what a large p means",
+     "q": "The test gives p = 0.30 with α = 0.05. What do we say?",
+     "options": [
+      {
+       "t": "We are unable to reject the null hypothesis"
+      },
+      {
+       "t": "We accept that the null hypothesis is true",
+       "why": "The null hypothesis is never accepted."
+      },
+      {
+       "t": "We reject it, because 0.30 is more than 0.05",
+       "why": "We reject only if p is smaller than α."
+      },
+      {
+       "t": "We have proven that the voxel is not active",
+       "why": "A missing proof is not a proof of the opposite."
+      }
+     ],
+     "why": "No evidence against H₀ is not evidence for H₀.",
+     "slides": [
+      79,
+      81
+     ],
+     "link": "#s10-four",
+     "section": "s10"
+    },
+    {
+     "id": "exam-20",
+     "type": "mc",
+     "topic": "one-tailed test",
+     "q": "Which null hypothesis belongs to a one-tailed test for activation?",
+     "options": [
+      {
+       "t": "H₀: β<sub>k</sub> ≤ 0"
+      },
+      {
+       "t": "H₀: β<sub>k</sub> = 0",
+       "why": "This belongs to the two-tailed test."
+      },
+      {
+       "t": "H₀: β<sub>k</sub> ≠ 0",
+       "why": "This is an alternative hypothesis."
+      },
+      {
+       "t": "H₀: β<sub>k</sub> &gt; 0",
+       "why": "This is what we want to show, so it is the alternative."
+      }
+     ],
+     "why": "Only positive effects count against this null hypothesis.",
+     "slides": [
+      83
+     ],
+     "link": "#s10-tail",
+     "section": "s10"
+    },
+    {
+     "id": "exam-21",
+     "type": "open",
+     "topic": "T1 and T2 relaxation",
+     "q": "Compare T1 and T2 relaxation: component, cause, definition of the constant.",
+     "model": "T1 (longitudinal, spin-lattice): the component M<sub>z</sub> recovers exponentially. The spins exchange energy with the surrounding molecules. T1 is the time until about 63% of the equilibrium value is reached. T2 (transverse, spin-spin): the component M<sub>xy</sub> decays exponentially. Neighboring spins interact and lose phase coherence. T2 is the time until about 37% is left. Because of field inhomogeneities the real decay is faster (T2*).",
+     "points": [
+      "T1: longitudinal component recovers",
+      "T1: energy exchange with the surroundings (spin-lattice), 63%",
+      "T2: transverse component decays",
+      "T2: loss of phase coherence between neighboring spins (spin-spin), 37%"
+     ],
+     "slides": [
+      16,
+      17,
+      18
+     ],
+     "link": "#s3-relax",
+     "section": "s3"
+    },
+    {
+     "id": "exam-22",
+     "type": "open",
+     "topic": "magnet and gradient coils",
+     "q": "Explain the different tasks of the main magnet and the gradient coils. Why must the main field be homogeneous?",
+     "model": "The main magnet makes a very strong, constant field B₀ (1.5 T or 3 T in clinical systems) that aligns the nuclei. The gradient coils add small fields that change linearly along x, y or z. They are switched on and off repeatedly for spatial encoding; their strength is given in mT/m. The main field must be homogeneous to minimize distortions. Shimming with metal plates or coils improves the homogeneity.",
+     "points": [
+      "Magnet: strong constant field, aligns the nuclei",
+      "Gradient coils: linear changes along x, y, z",
+      "Gradients are switched on and off for spatial encoding",
+      "Homogeneity minimizes distortions (shimming)"
+     ],
+     "slides": [
+      33,
+      34
+     ],
+     "link": "#s6-mag",
+     "section": "s6"
+    },
+    {
+     "id": "exam-23",
+     "type": "open",
+     "topic": "voxel time series",
+     "q": "What is a voxel time series, and how does fMRI use it to find active areas?",
+     "model": "fMRI acquires many 3-D images one after the other. The intensity values of the same voxel in all these images are its time series. If the values change according to a stimulus, the voxel belongs to an area that is affected by the stimulus. This is tested for every voxel and gives a statistical map, which is overlaid on an anatomical MRI.",
+     "points": [
+      "Many 3-D images over time",
+      "Time series: intensity of one voxel over time",
+      "Changes are related to the stimulus",
+      "Result: statistical map, overlaid on an anatomical MRI"
+     ],
+     "slides": [
+      48,
+      64
+     ],
+     "link": "#s7-act",
+     "section": "s7"
+    },
+    {
+     "id": "exam-24",
+     "type": "open",
+     "topic": "motion correction and normalization",
+     "q": "Compare motion correction and spatial normalization.",
+     "model": "Motion correction works within one subject. The volumes are registered to a reference volume. The transform is rigid: only position and orientation change, size and shape stay. Spatial normalization is used for group analysis. The brains of different subjects are transformed to a common template, such as MNI or Talairach, based on anatomical landmarks. Here the images are distorted, so the shape changes.",
+     "points": [
+      "Motion correction: same subject, reference volume",
+      "Rigid-body transform: shape stays the same",
+      "Normalization: different subjects, common template (MNI, Talairach)",
+      "The images are distorted to fit the template"
+     ],
+     "slides": [
+      60,
+      62
+     ],
+     "link": "#s8-norm",
+     "section": "s8"
+    },
+    {
+     "id": "exam-25",
+     "type": "open",
+     "topic": "making an EV",
+     "q": "How do you get from a stimulus in the experiment to an explanatory variable (EV) in the model?",
+     "model": "The presentation of the stimulus is written as a time series of ones (stimulus present) and zeros (stimulus absent). The BOLD signal reacts slowly and with a delay. Therefore this time series is convolved with the hemodynamic response function. The result is the final EV, the expected signal of an active voxel. It becomes a column of the design matrix.",
+     "points": [
+      "Ones and zeros for stimulus on and off",
+      "Convolution with the hemodynamic response function",
+      "Reason: the BOLD response is slow and delayed",
+      "The result is a column of the design matrix"
+     ],
+     "slides": [
+      69,
+      70
+     ],
+     "link": "#s9-ev",
+     "section": "s9"
+    },
+    {
+     "id": "exam-26",
+     "type": "open",
+     "topic": "multiple comparisons problem",
+     "q": "What is the multiple comparisons problem in fMRI, and how does the Bonferroni correction solve it?",
+     "model": "The hypothesis test is performed separately for every voxel. Each test has a probability α of a false positive (type I error). With very many voxels, many false positives occur by chance, even without any true activation. For 100,000 tests and α = 5%, about 5,000 are expected. The Bonferroni correction divides α by the number of tests. It controls the probability of at least one false positive across all tests, the family-wise error rate.",
+     "points": [
+      "A separate test for each voxel",
+      "Each test can give a false positive with probability α",
+      "Many tests give many false positives, for example 5,000 of 100,000",
+      "Bonferroni: α divided by the number of tests",
+      "Controls the family-wise error rate (at least one false positive)"
+     ],
+     "slides": [
+      84,
+      85
+     ],
+     "link": "#s10-multi",
+     "section": "s10"
+    }
+   ]
+  }
+ ]
+}

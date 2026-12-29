@@ -11,8 +11,8 @@
 </head>
 <body>
 <main class="home-main">
-  <h1>Biosignals, one signal at a time</h1>
-  <p class="lead">Notes, figures you can play, and tests. Each signal answers the same six questions: what produces it, what it looks like, how it is recorded, what corrupts it, how it is processed and what it is used for.</p>
+  <h1>Biosignals, one lecture at a time</h1>
+  <p class="lead">Notes, figures you can play, and tests. Each signal answers the same six questions: what produces it, what it looks like, how it is recorded, what corrupts it, how it is processed and what it is used for. The last page is about connections between brain areas.</p>
   <ul class="signals">
     <li><a class="card" href="emg/index.html"><h2>EMG</h2><p>Electricity of the muscles. 10 sections with tests, a one-page summary and a final exam.<br><span class="go">Open the EMG notes</span></p>
       <svg viewBox="0 0 220 56" role="img" aria-label="EMG: irregular bursts"><path d="" fill="none" stroke="var(--c-signal)" stroke-width="1.6" stroke-linejoin="round" id="emg-line"/></svg></a></li>
@@ -20,7 +20,10 @@
       <svg viewBox="0 0 220 56" role="img" aria-label="ECG: regular heartbeats"><path d="" fill="none" stroke="var(--c-signal)" stroke-width="1.6" stroke-linejoin="round" id="ecg-line"/></svg></a></li>
     <li><a class="card" href="eeg/index.html"><h2>EEG</h2><p>Electricity of the brain. 10 sections with tests, a one-page summary and a final exam.<br><span class="go">Open the EEG notes</span></p>
       <svg viewBox="0 0 220 56" role="img" aria-label="EEG: small irregular waves"><path d="" fill="none" stroke="var(--c-signal)" stroke-width="1.6" stroke-linejoin="round" id="eeg-line"/></svg></a></li>
-    <li><div class="card later"><h2>fMRI</h2><p>Blood oxygen changes in the active brain. Coming later.</p></div></li>
+    <li><a class="card" href="mri/index.html"><h2>MRI</h2><p>Images from magnetic fields, and fMRI: the active brain. 10 sections with tests, a one-page summary and a final exam.<br><span class="go">Open the MRI notes</span></p>
+      <svg viewBox="0 0 220 56" role="img" aria-label="MRI: a signal that rotates and decays"><path d="" fill="none" stroke="var(--c-signal)" stroke-width="1.6" stroke-linejoin="round" id="mri-line"/></svg></a></li>
+    <li><a class="card" href="connectivity/index.html"><h2>Networks</h2><p>Brain connectivity: which areas work together, how to measure it, and how to study the network. 10 sections with tests, a one-page summary and a final exam.<br><span class="go">Open the connectivity notes</span></p>
+      <svg viewBox="0 0 220 56" role="img" aria-label="A network of seven nodes"><path d="M20 40L52 12L84 34L20 40M84 34L128 28M128 28L160 46L196 38L176 10L128 28L196 38M160 46L176 10" fill="none" stroke="var(--c-link)" stroke-width="1.6"/><g fill="var(--bg)" stroke="var(--c-link)" stroke-width="2"><circle cx="20" cy="40" r="5"/><circle cx="52" cy="12" r="5"/><circle cx="84" cy="34" r="6"/><circle cx="128" cy="28" r="7"/><circle cx="160" cy="46" r="5"/><circle cx="196" cy="38" r="5"/><circle cx="176" cy="10" r="5"/></g></svg></a></li>
   </ul>
   <p><button type="button" data-act="theme">Dark mode</button></p>
 </main>
@@ -30,6 +33,8 @@
   document.getElementById("ecg-line").setAttribute("d", "M" + DSP.ecg(400, 2.2, [0.35, 1.1, 1.85]).map((v, i) => (i * 0.25).toFixed(1) + " " + (45 - v * 46).toFixed(1)).join("L"));
   /* simulated EEG with a clear alpha rhythm */
   document.getElementById("eeg-line").setAttribute("d", "M" + DSP.eeg(128, 2.4, 5, { delta: 3, theta: 3, alpha: 8, beta: 2 }).map((v, i) => (i * 0.717).toFixed(1) + " " + (28 - v).toFixed(1)).join("L"));
+  /* free induction decay */
+  document.getElementById("mri-line").setAttribute("d", "M" + Array.from({ length: 441 }, (_, i) => (i / 2).toFixed(1) + " " + (28 - 25 * Math.exp(-i / 130) * Math.cos(i * 0.21)).toFixed(1)).join("L"));
   /* two simulated EMG bursts */
   (function () {
     const f = 1000, up = (t, a, b) => Math.max(0, Math.min(1, (t - a) / 0.1, (b - t) / 0.1));

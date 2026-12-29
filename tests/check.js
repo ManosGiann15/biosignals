@@ -11,6 +11,9 @@ const SIGNALS = [
   { dir: "emg", slides: 50, empty: [3, 14, 36, 44] },
   { dir: "ecg", slides: 86, empty: [3, 38] },
   { dir: "eeg", slides: 55, empty: [2, 13, 34] },
+  /* exam: the slides that slide 93 lists for the exam; the tests may use only these */
+  { dir: "mri", slides: 93, empty: [1, 2, 3, 6, 19, 31, 37, 42, 49, 55, 86, 92], exam: [[1, 25], [28, 36], [45, 48], [55, 74], [77, 85]] },
+  { dir: "connectivity", slides: 76, empty: [1, 2, 3, 16, 37, 40, 46, 64, 68, 74, 76] },
 ];
 const idsOf = {};
 for (const S of SIGNALS) {
@@ -32,6 +35,7 @@ for (const t of data.tests) {
     ok(!seen.has(q.q), "repeated question " + q.id); seen.add(q.q);
     ok(ids.includes(q.link.slice(1)), `${q.id}: link ${q.link} not on the page`);
     ok(q.slides.length && q.slides.every((s) => s >= 1 && s <= S.slides), q.id + ": slides");
+    ok(!S.exam || q.slides.every((s) => S.exam.some(([a, b]) => s >= a && s <= b)), q.id + ": asks about a slide that is not on the exam list");
     ok(q.topic, q.id + ": topic");
     if (q.type === "mc") {
       mcs++;
@@ -54,11 +58,14 @@ const missing = []; for (let s = 1; s <= S.slides; s++) if (!S.empty.includes(s)
 ok(!missing.length, S.dir + ": slides never cited: " + missing);
 }
 
+/* pages outside the site that we link to on purpose */
+const OUTSIDE = ["https://claude.ai/artifact/Hsy5PxVuv3nSCncbpbe4x4"];
 /* ---- links: relative, and the target exists ---- */
 for (const f of ["ecg/pump.html", "ecg/leads.html"]) idsOf[f] = [...read(f).matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
 for (const f of ["index.html", ...Object.keys(idsOf)]) for (const m of read(f).matchAll(/(?:href|src)="([^"]+)"/g)) {
   const u = m[1]; if (u.startsWith("data:")) continue;
   if (u.startsWith("#")) { ok((idsOf[f] || []).includes(u.slice(1)), `${f}: ${u}`); continue; }
+  if (OUTSIDE.includes(u)) continue;
   ok(!/^(\/|https?:)/.test(u), `${f}: not relative: ${u}`);
   const [file, id] = u.split("#"), to = path.posix.join(path.posix.dirname(f), file);
   ok(fs.existsSync(path.join(root, to)), `${f}: missing ${u}`);
@@ -90,5 +97,22 @@ near(D.line([3, 5, 7, 9]).b, 2, 1e-9, "least-squares slope"); near(D.rms(D.detre
   const r = D.ica([[1, 3, 0.4], [2, 1, 0.5], [3, 0.4, 0.4]].map((m) => t.map((_, i) => m.reduce((a, q, j) => a + q * S[j][i], 0))));
   S.forEach((s, j) => near(Math.max(...r.S.map((q) => Math.abs(D.corr(s, q)))), 1, 0.05, "ICA source " + (j + 1)));
 }
+/* MRI: known values */
+near(D.larmor(1.5), 63.87, 0.01, "Larmor frequency at 1.5 T"); near(D.flip(5.8717, 1), 90, 0.01, "90 degree pulse"); near(D.t1(900, 900), 0.632, 0.001, "T1: 63%"); near(D.t2(80, 80), 0.368, 0.001, "T2: 37%");
+{ const r = D.rng(3), M = Array.from({ length: 8 }, () => Array.from({ length: 8 }, () => r())), Z = M.map((x) => x.map(() => 0)), f = D.fft2(M, Z), b = D.fft2(f.re, f.im, true);
+  near(Math.max(...M.flatMap((x, i) => x.map((v, j) => Math.abs(v - b.re[i][j])))), 0, 1e-9, "2-D Fourier transform and back"); near(f.re[0][0], M.flat().reduce((a, v) => a + v, 0), 1e-9, "center of k-space is the sum of the image"); }
+{ let m = 0, at = 0; for (let t = 0; t < 30; t += 0.01) if (D.hrf(t) > m) { m = D.hrf(t); at = t; } near(m, 1, 1e-3, "hemodynamic response: peak"); near(at, 5, 0.1, "hemodynamic response: time of the peak"); }
+{ const b = D.lsq([[1, 1, 1, 1], [0, 1, 2, 3]], [1, 3, 5, 7]); near(b[0], 1, 1e-9, "GLM constant"); near(b[1], 2, 1e-9, "GLM slope"); }
+near(D.tail(1.96) * 2, 0.05, 1e-4, "two-tailed p at 1.96"); near(D.tail(1.6449), 0.05, 1e-4, "one-tailed p at 1.645"); near(D.tail(4.4172) * 1e6, 5, 0.05, "Bonferroni for 10,000 voxels");
+/* connectivity: the worked examples of the slides and signals with a known answer */
+{ const N = D.net, s55 = N.from(5, [[0, 1], [0, 2], [0, 3], [1, 2], [3, 4]]), s57 = N.from(4, [[0, 1], [0, 2], [1, 2], [2, 3]]);
+  near(N.local(s55, 0), 1 / 3, 1e-9, "slide 55: local clustering"); near(N.triplets(s57), 5, 0, "slide 57: connected triplets"); near(N.global(s57), 0.6, 1e-9, "slide 57: global clustering"); near(N.local(s57, 2), 1 / 3, 1e-9, "exam: local clustering of node 3");
+  near(N.strength(N.from(6, [[1, 3, 4], [1, 0, 4], [1, 2, 1], [1, 4, 2], [0, 2, 2], [4, 5, 1]]))[1], 11, 0, "slide 52: strength of node B");
+  ok(N.path(N.from(3, [[0, 1]])) === Infinity, "path length of an unconnected graph"); near(N.efficiency(N.from(3, [[0, 1]])), 1 / 3, 1e-9, "efficiency of an unconnected graph"); }
+{ const r = D.rng(5), x = Array.from({ length: 300 }, () => r.normal()), i = x.slice(20, 270), j = x.slice(13, 263); let best = 0; for (let q = -20; q <= 20; q++) if (D.xcorr(i, j, q) > D.xcorr(i, j, best)) best = q; near(best, 7, 0, "slide 27: x_j comes 7 samples later, so the best lag is positive"); near(D.xcorr(i, i, 0), 1, 1e-9, "correlation of a signal with itself"); }
+{ const n = 256, w = (d) => D.analytic(Array.from({ length: n }, (_, t) => Math.cos((2 * Math.PI * 8 * t) / n - d))).phase, a = w(0), b = w(Math.PI / 2); near(D.mean(a.map((v, t) => D.wrap(v - b[t]))), Math.PI / 2, 1e-6, "phase difference from the Hilbert transform"); near(D.pli(a.map((v, t) => v - b[t])), 1, 1e-9, "PLI of a constant delay"); near(D.pli(a.map(() => 0)), 0, 0, "PLI without delay"); }
+{ const r = D.rng(4), x = [0, 0], y = [0, 0]; for (let t = 2; t < 2000; t++) { x.push(0.5 * x[t - 1] - 0.8 * x[t - 2] + 0.2 * y[t - 1] - 0.1 * y[t - 2] + r.normal()); y.push(0.5 * y[t - 1] - 0.8 * y[t - 2] + r.normal()); } const X = [x, y], B = X.map((v) => v.slice().reverse());
+  ok(D.granger(X, 1, 0, 2) > 10 * D.granger(X, 0, 1, 2), "slide 45: channel 2 drives channel 1"); ok(D.granger(B, 0, 1, 2) > 10 * D.granger(B, 1, 0, 2), "slide 45: the direction turns around with time reversal"); }
+{ const r = D.rng(6), x = Array.from({ length: 128 }, () => r.normal()), s = D.surrogate(x, r), P = (z) => { const re = z.slice(), im = z.map(() => 0); D.fft(re, im); return re.map((v, k) => Math.hypot(v, im[k])); }, a = P(x), b = P(s); near(Math.max(...a.map((v, k) => Math.abs(v - b[k]))), 0, 1e-9, "surrogate data: same spectrum"); ok(Math.abs(D.corr(x, s)) < 0.3, "surrogate data: relation destroyed"); }
 console.log(bad ? bad + " problem(s)" : "All content checks passed");
 process.exitCode = bad ? 1 : 0;

@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRI: study notes</title>
+<meta name="description" content="Study notes, animations and tests for the MRI and fMRI lecture.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/core.js"></script>
+</head>
+<body>
+<a class="skip" href="#s1">Skip to the notes</a>
+<div class="layout">
+<nav class="side" aria-label="Sections">
+  <button class="toc-toggle" type="button" aria-expanded="false"><span class="now">Sections</span><span>Sections</span></button>
+  <div class="side-in">
+    <a class="home" href="../index.html">All signals</a>
+    <div class="toc">
+      <p class="toc-group">How the signal is made</p>
+      <ol>
+        <li><a href="#s1"><span class="tick"></span><span class="name">1. The big picture</span><span class="pct"></span></a></li>
+        <li><a href="#s2"><span class="tick"></span><span class="name">2. Spins in a magnetic field</span><span class="pct"></span></a></li>
+        <li><a href="#s3"><span class="tick"></span><span class="name">3. RF pulse and relaxation</span><span class="pct"></span></a></li>
+      </ol>
+      <p class="toc-group">From signal to image</p>
+      <ol>
+        <li><a href="#s4"><span class="tick"></span><span class="name">4. Spatial encoding</span><span class="pct"></span></a></li>
+        <li><a href="#s5"><span class="tick"></span><span class="name">5. k-space and the image</span><span class="pct"></span></a></li>
+        <li><a href="#s6"><span class="tick"></span><span class="name">6. The scanner</span><span class="pct"></span></a></li>
+      </ol>
+      <p class="toc-group">DTI and fMRI</p>
+      <ol>
+        <li><a href="#s7"><span class="tick"></span><span class="name">7. DTI, BOLD and fMRI</span><span class="pct"></span></a></li>
+        <li><a href="#s8"><span class="tick"></span><span class="name">8. Experiment and preprocessing</span><span class="pct"></span></a></li>
+        <li><a href="#s9"><span class="tick"></span><span class="name">9. General Linear Model</span><span class="pct"></span></a></li>
+        <li><a href="#s10"><span class="tick"></span><span class="name">10. Hypothesis testing</span><span class="pct"></span></a></li>
+      </ol>
+      <p class="toc-group">Before the exam</p>
+      <ol>
+        <li><a href="#s11"><span class="tick"></span><span class="name">11. One-page summary</span><span class="pct"></span></a></li>
+        <li><a href="#exam"><span class="tick"></span><span class="name">Final exam</span><span class="pct"></span></a></li>
+        <li><a href="#progress"><span></span><span class="name">My progress</span><span></span></a></li>
+        <li><a href="#extra"><span></span><span class="name">Not on the exam list</span><span></span></a></li>
+      </ol>
+    </div>
+    <div class="side-tools"><button type="button" data-act="theme">Dark mode</button></div>
+  </div>
+</nav>
+
+<main>
+<header>
+  <h1>Magnetic Resonance Imaging (MRI and fMRI)</h1>
+  <p class="lead">Notes for the MRI lecture, 93 slides. Read a section, play its figures, then take its test. The section gets its tick when the test is finished.</p>
+  <div class="exam"><b>What is on the exam</b><p>The last slide gives the list for 2026–2027: slides <b>1–25, 28–36, 45–48, 55–74 and 77–85</b>. The ten sections and all tests here follow this list. The other slides are short, at the end of the page: <a href="#extra">Not on the exam list</a>. <span class="ref">slide 93</span></p></div>
+  <p>Three kinds of box appear in these notes:</p>
+  <div class="exam"><b>Say this in the exam</b><p>The wording to learn. It follows the slides.</p></div>
+  <div class="beyond"><b>Beyond the slides</b><p>Extra background that helps you understand. The tests never ask about it.</p></div>
+  <div class="watch"><b>Watch out</b><p>A place where a slide is wrong, unclear or contradicts another slide.</p></div>
+  <p>Colors always mean the same thing:
+    <span class="c c-b0">magnetic field</span>, <span class="c c-mag">magnetization M</span>, <span class="c c-rf">RF pulse</span>, <span class="c c-signal">measured signal</span>, <span class="c c-nerve">neurons and stimulus</span>, <span class="c c-o2">blood with oxygen</span>, <span class="c c-noo2">blood without oxygen</span>.</p>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="topic" id="s1">
+<h2>1. The big picture</h2>
+<p>EMG, ECG and EEG measure electricity that the body makes. MRI is different. The body gives no signal by itself. The scanner first puts the atoms in order, then disturbs them, and then listens to how they come back.</p>
+<h3 id="s1-what">What MRI is <span class="ref">slide 4</span></h3>
+<ul>
+  <li><dfn>Magnetic</dfn>: it uses strong magnetic fields.</li>
+  <li><dfn>Resonance</dfn>: the nuclei react only to a pulse with exactly their own frequency. Like a swing: it goes high only if you push in its rhythm.</li>
+  <li><dfn>Imaging</dfn>: the result is a picture of the inside of the body.</li>
+</ul>
+<p>A <dfn>nucleus</dfn> (plural: nuclei) is the core of an atom. MRI mostly uses the nucleus of hydrogen, H⁺. It is a single <dfn>proton</dfn>. The body is full of hydrogen, because water and fat contain it.</p>
+<div class="exam"><b>Say this in the exam</b><p>MRI is a non-invasive imaging technique. It uses strong magnetic fields and no (ionizing) radiation. It is based on the magnetic properties of nuclei in the human body, for example hydrogen nuclei H⁺. Under the effect of a magnetic field, the concentration of these nuclei can be detected. <span class="ref">slide 4</span></p></div>
+<div class="watch"><b>Watch out</b><p>Slide 4 says MRI "does not engage radiation". It means no <b>ionizing</b> radiation, such as X-rays, which can damage cells. The RF pulse is a radio wave, so it is a kind of radiation too, but not an ionizing one.</p></div>
+
+<h3 id="s1-chain">The whole story in six steps <span class="ref">slide 5</span></h3>
+<div class="fig" id="m-chain"><p class="fig-title">From protons to a picture</p><p class="fig-note">Simplified. The head in the last step is a drawing, not a real scan.</p></div>
+<p>If you can write down these six steps, you have the frame for the first half of the lecture:</p>
+<ol class="chain">
+  <li><span>Hydrogen nuclei carry a charge and rotate. So each one is a small magnet, a <dfn>magnetic dipole</dfn> (a magnet with two poles).</span></li>
+  <li><span>They point in random directions. The total is zero.</span></li>
+  <li><span>An external magnetic field aligns them. Together they give the <b>net magnetization vector</b>.</span></li>
+  <li><span>An additional field changes the magnetization in time and space. Now it can be detected.</span></li>
+  <li><span>These changes affect the total magnetic field. Receiver coils pick them up.</span></li>
+  <li><span>A transformation of the received signal gives the image.</span></li>
+</ol>
+<p>By varying the additional field, you can make different kinds of images that show different information.</p>
+<div class="watch"><b>Watch out</b><p>Slide 5 says the charge <b>causes</b> the nuclei to rotate. That is not right. The spin is a built-in property of the nucleus. The rotation of the charge is a simple picture of why it is magnetic: <b>charge + spin → magnetic moment</b>.</p></div>
+<div class="quiz" data-test="s1"></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="topic" id="s2">
+<h2>2. Spins in a magnetic field</h2>
+<h3 id="s2-moment">The magnetic moment <span class="ref">slide 7</span></h3>
+<p>A charged particle that rotates around its own axis has two properties:</p>
+<ul>
+  <li><dfn>Angular momentum</dfn>, called <dfn>spin</dfn>, <b>I</b>: a measure of its rotation.</li>
+  <li><dfn>Magnetic moment</dfn> <b>μ</b>: an arrow that says how strong the small magnet is and where it points. It is parallel to the axis of rotation.</li>
+</ul>
+<p>The two are connected by the <dfn>gyromagnetic ratio</dfn> <b>γ</b> (gamma). It is a fixed number for each kind of nucleus.</p>
+<div class="exam"><b>Say this in the exam</b><p>A particle with charge q and mass m that rotates around its axis has an angular momentum (spin) I, with |I| = √(I(I+1)). The rotation creates a magnetic field, a dipole parallel to the rotation axis: the magnetic moment. <b>μ = γ · I</b>, where γ = q/2m is the gyromagnetic ratio. <span class="ref">slide 7</span></p></div>
+<div class="watch"><b>Watch out</b><ul>
+<li>In |I| = √(I(I+1)) the letter I has two meanings. On the left it is the vector. On the right it is the spin quantum number, ½ for hydrogen. The complete formula also has the constant ħ in front.</li>
+<li>γ = q/2m is the classical picture of a rotating charged ball. The real γ of hydrogen is about 5.6 times larger; it is measured. For the exam, know the formula of the slide.</li></ul></div>
+
+<h3 id="s2-align">Parallel and anti-parallel <span class="ref">slides 8–10</span></h3>
+<p>The strong field of the scanner is called <b>B₀</b>. Its direction is the <b>z axis</b>, also called the <dfn>longitudinal</dfn> axis. The plane across it is the <b>x-y plane</b>, the <dfn>transverse</dfn> plane.</p>
+<div class="fig" id="m-spin"><p class="fig-title">From many spins to one arrow M</p><p class="fig-note">Simplified. The numbers of arrows are exaggerated: see the box below.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>Without an external field, the magnetic moments have random orientations and their vector sum is zero. Under an external field B₀, they align parallel (spin-up) or anti-parallel (spin-down) to the field. The vector sum is no longer zero. It is the <b>net magnetization M = Σμ<sub>i</sub></b>. <span class="ref">slides 8, 9</span></p></div>
+<div class="beyond"><b>Beyond the slides: how big is the difference?</b><p>Very small. At 1.5 T, only about 5 of a million protons more point up than down. It works because a few grams of tissue contain an enormous number of protons. A stronger field gives a bigger difference and so a better signal.</p></div>
+<div class="watch"><b>Watch out</b><p>Slide 8 writes "parallel (paramagnetism / spin-up)" and "anti-parallel (diamagnetism / spin-down)". <b>Spin-up and spin-down</b> are the right words. Paramagnetic and diamagnetic describe whole materials, not single nuclei.</p></div>
+
+<h3 id="s2-larmor">Larmor precession <span class="ref">slide 8</span></h3>
+<p>The moments do not lie exactly along B₀. Because of their spin, an angle θ stays. So each moment circles around the axis of B₀, like a leaning spinning top. This movement is <dfn>Larmor precession</dfn>. Its speed is the <dfn>Larmor frequency</dfn> ω₀.</p>
+<div class="fig" id="m-larmor"><p class="fig-title">Try it: a stronger field, a faster rotation</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Calculated for hydrogen: 42.58 MHz per tesla. This number is not on the slides, but slide 22 shows a scanner with 64 MHz, which fits 1.5 T.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>Larmor precession is the rotation of the magnetic moment around the axis of the external field B₀, caused by the incomplete parallelism. The frequency is the Larmor frequency: <b>ω₀ = −γ · B₀</b>. It is characteristic of a nucleus in a given external field. <span class="ref">slide 8</span></p></div>
+<p>The minus sign only gives the direction of the rotation. What you need for the rest of the lecture is: <b>frequency ∝ field</b>. Change the field, and you change the frequency.</p>
+
+<h3 id="s2-comp">Two parts of the arrow <span class="ref">slide 11</span></h3>
+<p>Every arrow can be split into a part along z and a part in the x-y plane. We do this for each moment μ and for the sum M.</p>
+<div class="table"><table class="stack">
+<thead><tr><th>Part of M</th><th>With B₀ only</th><th>Why</th></tr></thead>
+<tbody>
+<tr><th scope="row">Longitudinal, M<sub>z</sub></th><td data-l="B₀ only">Not zero</td><td data-l="Why">More moments point along the field than against it</td></tr>
+<tr><th scope="row">Transverse, M<sub>xy</sub></th><td data-l="B₀ only">About zero</td><td data-l="Why">The moments are <dfn>out of phase</dfn>: spread around the circle, so they cancel</td></tr>
+</tbody></table></div>
+<p><dfn>In phase</dfn> means: all point to the same side at the same time, like dancers who turn together. Only then is M<sub>xy</sub> not zero.</p>
+<div class="exam"><b>Say this in the exam</b><p>The external field B₀ causes a non-zero longitudinal component, M<sub>z</sub> = Σμ<sub>z</sub> ≠ 0. The transverse component M<sub>xy</sub> = Σμ<sub>xy</sub> is about zero when the moments are out of phase, and non-zero when they are in phase. Another field in the transverse x-y plane is needed to create it. <span class="ref">slide 11</span></p></div>
+<div class="quiz" data-test="s2"></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="topic" id="s3">
+<h2>3. RF pulse and relaxation</h2>
+<p class="lead">This is the heart of the physics and a likely open question: how does the scanner get a signal?</p>
+<h3 id="s3-rf">The RF pulse and the flip angle <span class="ref">slides 12, 13</span></h3>
+<p>M points along the huge field B₀. There it is still and hidden. To see it, we must tip it sideways. A second, much weaker field does this: <b>B₁</b>. It is a radio wave, a short <dfn>RF pulse</dfn> (radio frequency). It rotates with exactly the Larmor frequency.</p>
+<div class="fig" id="m-rf"><p class="fig-title">Try it: how far does M tip?</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Calculated with α = γ · B₁ · Δt for hydrogen. The real M also circles around z many thousand times during the pulse; this is left out here.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>The B₁ field is an RF pulse that rotates with the Larmor frequency ω₀. It moves the magnetization M from the z axis toward the x-y plane. The angle is the flip angle: <b>α = Δθ = γ · B₁ · Δt</b>. It increases with the duration and the intensity of the pulse. Because M also rotates around B₀, its real movement is a helix (spiral). <span class="ref">slides 12, 13</span></p></div>
+<p>Why must B₁ have the Larmor frequency? Think of the swing again. Only pushes in its own rhythm add up. A pulse with another frequency does not affect the moments. <span class="ref">slide 15</span></p>
+
+<h3 id="s3-story">The complete story <span class="ref">slides 14, 15</span></h3>
+<div class="fig" id="m-story"><p class="fig-title">How MRI gets its signal</p><p class="fig-note">Simplified and not to scale. The rotation is much slower than in reality: at 1.5 T, M turns 64 million times per second. The return to z (T1) really starts at the same time as the dephasing (T2), but it is slower.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>The goal is a measurable signal. B₀ creates a non-zero magnetization along z. B₁ brings the moments in phase and moves M toward the transverse plane. When B₁ stops, M returns to its alignment with B₀. This is called <b>relaxation</b>. The movement of M during the return creates measurable changes of the magnetic field. <span class="ref">slides 14, 15</span></p></div>
+
+<h3 id="s3-relax">Two kinds of relaxation <span class="ref">slides 14, 16–18</span></h3>
+<div class="fig" id="m-relax"><p class="fig-title">Try it: T1 and T2</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Calculated for a 90° pulse. The two time axes are different: seconds on the left, tenths of a second on the right. For T2*, T2 divided by 2.5 is an example.</p></div>
+<div class="table"><table class="stack">
+<thead><tr><th></th><th>T1</th><th>T2</th></tr></thead>
+<tbody>
+<tr><th scope="row">Name</th><td data-l="T1">Longitudinal relaxation</td><td data-l="T2">Transverse relaxation</td></tr>
+<tr><th scope="row">What happens</th><td data-l="T1">M<sub>z</sub> grows back (exponential recovery)</td><td data-l="T2">M<sub>xy</sub> disappears (exponential decay)</td></tr>
+<tr><th scope="row">Why</th><td data-l="T1">Spins give energy to the surrounding molecules. Anti-parallel nuclei decrease, parallel nuclei increase</td><td data-l="T2">Magnetic interactions between neighboring spins. They lose their <dfn>phase coherence</dfn>, which means they no longer rotate together</td></tr>
+<tr><th scope="row">Other name</th><td data-l="T1"><b>Spin-lattice</b> relaxation</td><td data-l="T2"><b>Spin-spin</b> relaxation</td></tr>
+<tr><th scope="row">The constant</th><td data-l="T1">Time until M<sub>z</sub> is back to about <b>63%</b> of its equilibrium value</td><td data-l="T2">Time until M<sub>xy</sub> has fallen to about <b>37%</b></td></tr>
+<tr><th scope="row">Also</th><td data-l="T1">Generally gets longer when B₀ is stronger</td><td data-l="T2">M<sub>xy</sub> = M₀ · e<sup>−t/T2</sup>. In reality the decay is faster: <b>T2*</b></td></tr>
+</tbody></table></div>
+<p>Memory help: the <dfn>lattice</dfn> is the surroundings, all molecules around the spin. T<b>1</b>: the spin deals with the lattice, <b>one</b> spin. T<b>2</b>: spin with spin, <b>two</b> spins.</p>
+<p>Each tissue has its own T1 and T2. This is why MRI can tell tissues apart.</p>
+<div class="exam"><b>Say this in the exam</b><p>T1 and T2 are inherent characteristics of each tissue and reflect the speed of the two relaxations. T1 is the time for the recovery of the longitudinal component to approximately 63% of the equilibrium value. T2 is the time for the decay of the transverse component to approximately 37%. T2* is T2 accounting for the inhomogeneities of the field; it is shorter than T2. <span class="ref">slides 16–18</span></p></div>
+<h3 id="s3-fid">The FID <span class="ref">slide 18</span></h3>
+<p>While M<sub>xy</sub> rotates, it passes the receiver coil again and again. A changing magnetic field makes a voltage in a coil, like in a bicycle dynamo. This is called <dfn>induction</dfn>. The voltage goes up and down with the Larmor frequency and gets weaker with T2*.</p>
+<div class="exam"><b>Say this in the exam</b><p>The precessing transverse magnetization induces an oscillating voltage in the receiver coil. This is the <b>Free Induction Decay (FID)</b> signal. <span class="ref">slide 18</span></p></div>
+<div class="watch"><b>Watch out: 63% and 37%</b><p>They belong to different things. 63% is what has <b>come back</b> after T1. 37% is what is still <b>left</b> after T2. After the time T2, 63% is lost and 37% is left.</p></div>
+<div class="quiz" data-test="s3"></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="topic" id="s4">
+<h2>4. Spatial encoding</h2>
+<h3 id="s4-prob">The problem <span class="ref">slide 20</span></h3>
+<p>So far we get one FID from the whole excited volume. That is like hearing a whole choir through one microphone. You hear the sum, but not who stands where. For an image we must know where each part of the signal comes from.</p>
+<p>The idea uses the one formula from section 2: frequency ∝ field. If the field is different at every place, the Larmor frequency is different at every place. Then the frequency tells you the place.</p>
+<p>A <dfn>gradient</dfn> is an extra field that grows evenly in one direction. <dfn>Gradient coils</dfn> make it, one set for each axis: G<sub>x</sub>, G<sub>y</sub>, G<sub>z</sub>.</p>
+<div class="exam"><b>Say this in the exam</b><p>For a full image we need to know the source location of each signal. Therefore the Larmor frequency must depend on the location, so the field B must change as a function of location. Gradient coils produce linear changes along the x, y and z axes: <b>B(r) = [B₀ + G<sub>x</sub>(x−x₀) + G<sub>y</sub>(y−y₀) + G<sub>z</sub>(z−z₀)] · ẑ</b> and <b>ω₀(r) = −γ · B(r)</b>. <span class="ref">slide 20</span></p></div>
+<p>The ẑ at the end means: the field always points along z. The gradients only change how <b>strong</b> it is.</p>
+
+<h3 id="s4-ss">Step 1: slice selection <span class="ref">slides 21, 22</span></h3>
+<div class="fig" id="m-slice"><p class="fig-title">Try it: choose a slice with the RF frequency</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Frequencies from the picture on slide 22. The field arrows are exaggerated: the real difference between the slices is tiny.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>Slice selection (SS): B₀ gives all nuclei the same Larmor frequency. The gradient G<sub>z</sub> makes it different along the z axis, the slice-selection axis. An RF pulse affects only the plane whose Larmor frequency is equal to the frequency of the pulse. <span class="ref">slides 21, 22</span></p></div>
+
+<h3 id="s4-pf">Steps 2 and 3: phase and frequency encoding <span class="ref">slides 21, 23–25</span></h3>
+<p>Now one slice is excited. It consists of many <dfn>voxels</dfn>, small boxes of tissue (a pixel with a depth). Each voxel has its own magnetization M. Picture each M as the hand of a clock.</p>
+<div class="fig" id="m-clocks"><p class="fig-title">Nine clocks: how each voxel gets its address</p><p class="fig-note">As on slides 23 to 25, with nine voxels. A real image has many more. Angles are examples.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>Phase encoding (PE): a gradient is applied <b>temporarily</b> along the PE axis, so the Larmor frequencies differ. When it is lifted, the frequencies return to their initial value, but a <b>phase difference</b> stays. Frequency encoding (FE): a gradient along the FE axis makes the Larmor <b>frequencies</b> different. Every voxel of the slice then has a unique combination of phase and frequency. <span class="ref">slides 21, 23–25</span></p></div>
+<div class="table"><table class="stack">
+<thead><tr><th>Step</th><th>When</th><th>What it marks</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. Slice selection</th><td data-l="When">Together with the RF pulse</td><td data-l="Marks">Which slice reacts</td></tr>
+<tr><th scope="row">2. Phase encoding</th><td data-l="When">Short, then off again</td><td data-l="Marks">First direction in the slice, by a phase difference</td></tr>
+<tr><th scope="row">3. Frequency encoding</th><td data-l="When">While the coil measures the signal</td><td data-l="Marks">Second direction in the slice, by a different frequency</td></tr>
+</tbody></table></div>
+<div class="watch"><b>Watch out: which axis?</b><p>On slides 24 and 25 the phase encoding is along <b>x</b> and the frequency encoding along <b>y</b>. In the pictures on slides 28 and 30 it is the other way round. Both are possible: you choose the axes. In an answer, say which one you use.</p></div>
+<div class="quiz" data-test="s4"></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="topic" id="s5">
+<h2>5. k-space and the image</h2>
+<h3 id="s5-fill">Filling k-space <span class="ref">slide 28</span></h3>
+<p>One measurement is not enough. The scanner repeats it many times for the same slice, each time with a different strength of the phase encoding gradient. Each time, the coil hears the sum of all voxels. Each measured signal becomes <b>one line</b> in a table. This table is <dfn>k-space</dfn>.</p>
+<div class="fig" id="m-kspace"><p class="fig-title">Try it: from k-space to the image</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Calculated with a real Fourier transform, 64 × 64 points. The head is a drawing. Brightness in k-space is shown on a logarithmic scale, so that you can see the weak points too.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>For each slice, the MR signal is acquired repeatedly with different phase-encoding gradients. In each acquisition the receiver coils detect the combined signal from all excited voxels, sampled under the frequency-encoding gradient. The signals are organized line by line in a 2-D matrix called <b>k-space</b>, which represents spatial frequency information. A 2-D Fourier transform of the k-space data gives the slice. <span class="ref">slide 28</span></p></div>
+
+<h3 id="s5-k">What a point in k-space means <span class="ref">slide 29</span></h3>
+<p><dfn>Spatial frequency</dfn> says how fast the brightness changes from place to place. Wide, soft stripes have a low spatial frequency. Fine lines and sharp edges have a high one.</p>
+<div class="fig" id="m-wave"><p class="fig-title">Try it: one point is one stripe pattern</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div></div>
+<div class="table"><table class="stack">
+<thead><tr><th>Place in k-space</th><th>Spatial frequency</th><th>What it gives the image</th></tr></thead>
+<tbody>
+<tr><th scope="row">Center</th><td data-l="Frequency">Low</td><td data-l="Gives">Large shapes, contrast</td></tr>
+<tr><th scope="row">Edge (periphery)</th><td data-l="Frequency">High</td><td data-l="Gives">Details, sharp borders</td></tr>
+</tbody></table></div>
+<div class="exam"><b>Say this in the exam</b><p>k-space represents spatial frequency. High frequencies lie toward the periphery, low frequencies toward the center. The inverse 2-D Fourier transform of k-space reconstructs the image. There is <b>no 1-1 correspondence</b> between the points of k-space and the points of the image: each point of k-space contributes to the whole image. k-space can be filled in many ways, depending on the pulse sequence. <span class="ref">slide 29</span></p></div>
+<div class="watch"><b>Watch out</b><p>Slide 28 says "2-D Fourier transform", slide 29 says "<b>inverse</b> 2-D Fourier transform". They mean the same step, from k-space to the image. The two transforms differ only in a sign and a factor. "Inverse" is the more exact word.</p></div>
+
+<h3 id="s5-3d">From slices to a 3-D image <span class="ref">slide 30</span></h3>
+<p>The steps are repeated for slice after slice. The 2-D slices are then put together, like slices of bread to a loaf. The result is the 3-D image.</p>
+<div class="quiz" data-test="s5"></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="topic" id="s6">
+<h2>6. The scanner</h2>
+<h3 id="s6-parts">The parts <span class="ref">slide 32</span></h3>
+<div class="fig" id="m-scan"><p class="fig-title">The scanner, cut open from the side</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simplified and not to scale. The tube in the middle, where the patient lies, is called the bore.</p></div>
+<p>Remember them from outside to inside: <b>magnet, gradient coils, RF coils, patient</b>.</p>
+
+<h3 id="s6-mag">Magnet and field homogeneity <span class="ref">slide 33</span></h3>
+<p>The unit of the magnetic field is the <dfn>tesla</dfn> (T).</p>
+<div class="table"><table class="stack">
+<tbody>
+<tr><th scope="row">Strength</th><td>Clinical systems usually 1.5 T and 3 T. 7 T in specialized applications</td></tr>
+<tr><th scope="row">Types</th><td>Superconducting, resistive and permanent magnets. Superconducting ones give stronger and more stable fields</td></tr>
+</tbody></table></div>
+<p><dfn>Homogeneous</dfn> means the same everywhere. The field must be homogeneous, because the place is calculated from the frequency, and the frequency from the field. A wrong field gives a wrong place: the image is distorted.</p>
+<div class="exam"><b>Say this in the exam</b><p>Field homogeneity is required to minimize distortions. It is affected by the magnet design and the spatial conditions. <b>Shimming</b> improves it. Passive shimming uses small metal plates. Active shimming uses coils that modify the total magnetic field. <span class="ref">slide 33</span></p></div>
+<div class="beyond"><b>Beyond the slides</b><p>A superconductor is a wire without electrical resistance. It must be very cold, so the magnet is cooled with liquid helium. The current then flows without loss, and the field is always on. For comparison: the field of the earth is about 0.00005 T.</p></div>
+
+<h3 id="s6-grad">Gradient coils <span class="ref">slide 34</span></h3>
+<div class="exam"><b>Say this in the exam</b><p>Gradient coils are switched on and off repeatedly during the acquisition for spatial encoding. They can work separately, to change the field along x, y or z, or in combination, for a custom axis. The gradient strength is expressed in <b>mT/m</b> (millitesla per meter). <span class="ref">slide 34</span></p></div>
+<div class="beyond"><b>Beyond the slides</b><p>This switching makes the loud knocking of the scanner. The strong field pushes the coils each time the current changes.</p></div>
+
+<h3 id="s6-rf">RF coils <span class="ref">slide 35</span></h3>
+<p>RF coils can send the pulse (transmitter) and pick up the signal (receiver). There are different designs for different parts of the body: whole body, head, knee, spine.</p>
+<div class="exam"><b>Say this in the exam</b><p>RF coils may act as transmitters and receivers. There are designs for different anatomical sites. <b>Surface coils</b> are placed close to the body and give a better image quality for small anatomical sites. <span class="ref">slide 35</span></p></div>
+
+<h3 id="s6-shield">RF shielding <span class="ref">slide 36</span></h3>
+<p>The MR signal is a very weak radio wave. Radio stations use similar frequencies. So the room is built as a <dfn>Faraday cage</dfn>: a closed box of metal that radio waves cannot pass.</p>
+<div class="exam"><b>Say this in the exam</b><p>RF shielding has two tasks. It prevents external RF interference from entering the acquisition room, and it prevents emissions of the MRI system from reaching the surroundings. It is a Faraday cage, a "box" of high conductivity, for example copper or aluminum. A thin layer is sufficient. <span class="ref">slide 36</span></p></div>
+<div class="quiz" data-test="s6"></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="topic" id="s7">
+<h2>7. DTI, BOLD and fMRI</h2>
+<p>With the same scanner you can make different kinds of images. This section shows two: one follows the movement of water, one follows the oxygen in the blood.</p>
+<h3 id="s7-dti">Diffusion Tensor Imaging (DTI) <span class="ref">slide 45</span></h3>
+<p><dfn>Diffusion</dfn> is the random movement of molecules. <dfn>White matter</dfn> is the part of the brain with the cables: bundles of axons called <dfn>tracts</dfn>.</p>
+<div class="fig" id="m-dti"><p class="fig-title">Try it: where can the water go?</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simulated random walks, the same number of steps in both pictures. The fibers are much too large.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>DTI studies the intensity and the direction of the diffusion of water molecules. In the brain, diffusion is mainly delimited by the white matter tracts, so DTI shows the integrity and properties of the tracts. In the heart it is used to study the architecture of the myocardium; this is difficult because of heart and respiratory movements and signal inhomogeneities in the thorax. The result is overlaid on an anatomical MRI. <span class="ref">slide 45</span></p></div>
+
+<h3 id="s7-bold">The BOLD phenomenon <span class="ref">slide 46</span></h3>
+<p><dfn>Functional MRI</dfn> (fMRI) shows which areas of the brain are active. It does not measure the electricity of the neurons. It uses the blood as a clue.</p>
+<p><dfn>Hemoglobin</dfn> is the protein in the red blood cells that carries oxygen. With oxygen it is <dfn>oxyhemoglobin</dfn>, without oxygen <dfn>deoxyhemoglobin</dfn>. (The slides use the British spelling, haemoglobin.) <dfn>BOLD</dfn> means Blood Oxygen Level Dependent.</p>
+<div class="fig" id="m-bold"><p class="fig-title">Why an active area gets brighter</p><p class="fig-note">Simplified. The bars show directions, not exact values. The real change of the MRI signal is only a few percent.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>Increased brain activity → increased oxygen demand → increased blood flow that brings oxyhemoglobin → high concentration of oxyhemoglobin in the activated areas. Oxyhemoglobin and deoxyhemoglobin have different magnetic properties. This gives an image contrast between activated and non-activated areas. <span class="ref">slide 46</span></p></div>
+<div class="watch"><b>Watch out: the step that seems wrong</b><p>If active neurons <b>use</b> oxygen, why is there <b>more</b> oxygen? Because the blood flow increases more than the consumption. The picture on slide 46 shows it with arrows: consumption ↑, blood flow ↑↑. Always say this in your answer.</p></div>
+
+<h3 id="s7-hrf">The hemodynamic response <span class="ref">slide 47</span></h3>
+<p><dfn>Hemodynamic</dfn> means: about the movement of the blood. The hemodynamic response is the curve of the BOLD signal after one short stimulus.</p>
+<div class="fig" id="m-hrf"><p class="fig-title">Try it: walk along the curve</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Drawn after the picture on slide 47.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>The hemodynamic response represents changes of the blood flow with respect to the transfer of oxyhemoglobin. It is the response to a stimulus that creates an oxygen demand, and a <b>delayed</b> reflection of the neural activity. It is a slow phenomenon that takes several seconds: initial dip, peak, post-stimulus undershoot. <span class="ref">slide 47</span></p></div>
+
+<h3 id="s7-act">Studying brain activation <span class="ref">slide 48</span></h3>
+<p>fMRI takes one image of the whole brain every few seconds, again and again. So every voxel has a <dfn>time series</dfn>: a list of its brightness values over time. If the values follow the stimulus, the voxel reacts to it.</p>
+<div class="table"><table class="stack">
+<tbody>
+<tr><th scope="row">Resting-state fMRI</th><td>The person does nothing special</td></tr>
+<tr><th scope="row">Task-related fMRI</th><td>The person does a task or gets a stimulus</td></tr>
+</tbody></table></div>
+<div class="exam"><b>Say this in the exam</b><p>fMRI studies the activation and deactivation of brain areas under specific conditions and creates statistical maps. For every voxel, the time series of the image intensity is studied. The changes can be related to a specific stimulus. fMRI images have a low quality, so the activated regions are overlaid on an anatomical MRI. <span class="ref">slide 48</span></p></div>
+<div class="quiz" data-test="s7"></div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="topic" id="s8">
+<h2>8. Experiment and preprocessing</h2>
+<h3 id="s8-design">Block design <span class="ref">slide 56</span></h3>
+<p>In <dfn>task-related fMRI</dfn> the person does a task or gets a stimulus, and we look for the areas that react. Usually the stimuli come in blocks: task, rest, task, rest.</p>
+<div class="fig" id="m-block"><p class="fig-title">Try it: why is there rest between the tasks?</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Calculated. Three tasks of 10 s and a standard hemodynamic response.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>Task-related fMRI studies the brain function during a specific task or stimulus and identifies the activated or deactivated areas. The stimuli are presented in blocks. In between, the subject remains at rest, so that the hemodynamic response can be completed before the next stimulus. Non-block designs are also possible. <span class="ref">slide 56</span></p></div>
+
+<h3 id="s8-flow">The workflow <span class="ref">slides 57, 58</span></h3>
+<ol class="chain">
+  <li><span><b>Data acquisition</b> and image reconstruction</span></li>
+  <li><span><b>Preprocessing</b>: MRI artifact removal, slice timing correction, motion correction, tissue segmentation, spatial and temporal smoothing, spatial normalization</span></li>
+  <li><span><b>Analysis and inference</b>: statistical analysis to find activated and deactivated areas; study of the brain connectivity</span></li>
+</ol>
+<p>Every preprocessing step repairs one problem:</p>
+<div class="table"><table class="stack">
+<thead><tr><th>Problem</th><th>Step</th></tr></thead>
+<tbody>
+<tr><th scope="row">Errors of the acquisition, breathing, heartbeat</th><td data-l="Step">MRI artifact removal</td></tr>
+<tr><th scope="row">The slices of one volume are measured at different times</th><td data-l="Step">Slice timing correction</td></tr>
+<tr><th scope="row">The person moves</th><td data-l="Step">Motion correction</td></tr>
+<tr><th scope="row">The skull and other tissue are in the image</th><td data-l="Step">Tissue <dfn>segmentation</dfn> (dividing the image into kinds of tissue), for example skull removal</td></tr>
+<tr><th scope="row">Noise</th><td data-l="Step">Smoothing in space and time</td></tr>
+<tr><th scope="row">Every brain has a different shape</th><td data-l="Step">Spatial normalization to an atlas</td></tr>
+</tbody></table></div>
+
+<h3 id="s8-time">Slice timing correction <span class="ref">slide 59</span></h3>
+<p>A <dfn>volume</dfn> is one complete 3-D image. Its slices are measured one after the other. The <dfn>repetition time</dfn> TR is here the time from one volume to the next.</p>
+<div class="fig" id="m-timing"><p class="fig-title">Try it: the same reaction in two slices</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Calculated: both slices react at exactly the same time, slice 5 is measured 2 s after slice 1. The faint line shows slice 1 again.</p></div>
+<div class="exam"><b>Say this in the exam</b><p><b>Issue:</b> the 2-D slices of a 3-D volume are not acquired simultaneously, but the statistical analysis assumes that the whole volume belongs to a single time point. <b>Correction:</b> 1) select a reference slice, 2) shift the other slices in time and interpolate, based on the reference slice. <b>Drawback:</b> noise can spread across slices. It is not required if a small TR (≤ 2 s) is used. <span class="ref">slide 59</span></p></div>
+<p><dfn>Interpolation</dfn> means: calculate a value between two measured values.</p>
+<div class="watch"><b>Watch out: left or right?</b><p>In the picture on slide 59 the curve of slice 5 comes too <b>late</b> and is moved to the left. In the figure above it comes too <b>early</b>. If a slice is measured later but gets the time stamp of the first slice, its curve looks too early. Learn the idea, not the direction: shift in time, then interpolate.</p></div>
+
+<h3 id="s8-mot">Motion correction <span class="ref">slide 60</span></h3>
+<div class="fig" id="m-motion"><p class="fig-title">Try it: the head moves, the voxel does not</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simplified. The green piece of brain has the same brightness all the time.</p></div>
+<div class="exam"><b>Say this in the exam</b><p><b>Issue:</b> body movement gives spatial differences among the volumes along the time axis, so the time series of a voxel is incorrect. A displacement of more than 0.5 voxel requires correction. <b>Correction:</b> image registration. One 3-D image is selected as reference, and the others are registered to it with a rigid-body transform for every time point. <b>Rigid-body hypothesis:</b> size and shape stay the same, only position and orientation change. <span class="ref">slide 60</span></p></div>
+<p><dfn>Registration</dfn> means: laying one image exactly over another.</p>
+
+<h3 id="s8-smooth">Smoothing <span class="ref">slide 61</span></h3>
+<p>Smoothing replaces every value by an average of its neighbors. Near neighbors count more than far ones. The weights follow a bell curve, a <dfn>Gaussian</dfn>. How wide it is, is given by the <dfn>FWHM</dfn> (Full Width at Half Maximum): the width of the bell at half of its height.</p>
+<div class="fig" id="m-smooth"><p class="fig-title">Try it: how much smoothing is good?</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simulated image with random noise, 3 mm per voxel, filtered with a real Gaussian.</p></div>
+<div class="exam"><b>Say this in the exam</b><p><b>Spatial smoothing</b> increases the signal-to-noise ratio (SNR), reduces high-frequency artifacts and makes it easier to match images of different subjects. It uses a low-pass Gaussian filter. The degree is defined by the <b>FWHM ≈ 2.355 σ</b>. It should fit the spatial scale of the investigated phenomenon. <b>Temporal smoothing</b> increases the SNR and reduces high-frequency components, which are mostly noise. <span class="ref">slide 61</span></p></div>
+
+<h3 id="s8-norm">Spatial normalization <span class="ref">slides 62, 63</span></h3>
+<div class="fig" id="m-norm"><p class="fig-title">From two brains to one template</p><p class="fig-note">Simplified. The shapes are exaggerated.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>Spatial normalization is used for group analysis. Individual brains differ in their anatomy, so the images are transformed to a common anatomical template, for example Talairach or MNI. The template corresponds to a "mean" brain. The transformation is based on anatomical landmarks. Before that, the fMRI can be registered to an anatomical image of the same subject (co-registration). Contrary to motion correction, the images are <b>distorted</b> to fit the template. <span class="ref">slide 62</span></p></div>
+<p>The way on slide 63: fMRI → (linear) → T1-weighted image of the same person → (linear and non-linear) → MNI152. <dfn>T1-weighted</dfn> is a sharp anatomical image.</p>
+<div class="table"><table class="stack">
+<thead><tr><th></th><th>Motion correction</th><th>Normalization</th></tr></thead>
+<tbody>
+<tr><th scope="row">Compares</th><td data-l="Motion">Volumes of the same person</td><td data-l="Normal.">Brains of different people</td></tr>
+<tr><th scope="row">Transform</th><td data-l="Motion">Rigid: move and turn</td><td data-l="Normal.">Also stretch and bend</td></tr>
+<tr><th scope="row">Shape changes?</th><td data-l="Motion">No</td><td data-l="Normal.">Yes, on purpose</td></tr>
+</tbody></table></div>
+<div class="quiz" data-test="s8"></div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section class="topic" id="s9">
+<h2>9. The General Linear Model (GLM)</h2>
+<h3 id="s9-goal">The question for every voxel <span class="ref">slides 64, 65</span></h3>
+<p>After preprocessing we have <dfn>4-D data</dfn>: a 3-D image that changes over time. We ask the same question for each voxel: <b>does its brightness follow the stimulus?</b></p>
+<p>Testing each voxel by itself is called <dfn>univariate analysis</dfn>.</p>
+<p>You cannot simply look at the image or use a fixed threshold ("bright means active"). The changes are too small to see. And many things change the same voxel at the same time: other brain processes and noise.</p>
+<div class="exam"><b>Say this in the exam</b><p>1. Define a list of phenomena that are hypothesized to affect the voxel intensity. 2. Each phenomenon corresponds to a time series, for example the stimulus presentation. 3. For every voxel, construct a model with the voxel time series and these time series. 4. Investigate whether the phenomena affect the intensity. <span class="ref">slide 65</span></p></div>
+
+<h3 id="s9-glm">The model <span class="ref">slides 66–68</span></h3>
+<p>Imagine a recipe. The measured curve y is the finished soup. The EVs are the possible ingredients. The β say how much of each ingredient is in it. ε is the taste that you cannot explain.</p>
+<div class="table"><table class="stack">
+<thead><tr><th>Name</th><th>Symbol</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><th scope="row">Dependent variable</th><td data-l="Symbol">y</td><td data-l="Is">The time series of the voxel, as measured</td></tr>
+<tr><th scope="row">Explanatory variables (EVs), independent variables</th><td data-l="Symbol">X₁, X₂, …, X<sub>k</sub></td><td data-l="Is">The time series of the phenomena that we think affect the brain activity</td></tr>
+<tr><th scope="row">Parameters</th><td data-l="Symbol">β₁, β₂, …, β<sub>k</sub></td><td data-l="Is">How strong the effect of each EV is. Large absolute value: strong effect. Sign: activation (+) or deactivation (−)</td></tr>
+<tr><th scope="row">Estimation error</th><td data-l="Symbol">ε</td><td data-l="Is">What the EVs cannot explain: the difference between model and reality</td></tr>
+</tbody></table></div>
+<div class="exam"><b>Say this in the exam</b><p>The GLM regards the data as a linear combination of the explanatory variables plus an error: <b>y = β₁X₁ + β₂X₂ + … + β<sub>k</sub>X<sub>k</sub> + ε</b>, or in matrix form <b>y = Xβ + ε</b>. X is the <b>design matrix</b>; each column is one EV. The estimation of the model is ŷ = Xβ, so y = ŷ + ε. <span class="ref">slides 66–68, 71</span></p></div>
+<p>Without ε, two things would have to be true: the voxel is affected <b>only</b> by our EVs and in a linear way, and the EVs are represented exactly. Both are never quite true. So we need ε. <span class="ref">slide 66</span></p>
+<div class="watch"><b>Watch out</b><ul>
+<li>Slide 66 first writes y = αx + <b>β</b>. There β is the constant of a straight line. In the rest of the lecture β is the <b>coefficient</b> of an EV.</li>
+<li>In the matrix on slide 67 the first column is only ones, with the coefficient b₀. This is the constant level of the voxel. Equation (1) on slide 66 leaves it out.</li>
+<li>Slide 68 names the hemodynamic response as an example of an EV. The EV is the stimulus <b>convolved with</b> the hemodynamic response, as slide 69 shows.</li></ul></div>
+
+<h3 id="s9-ev">How to make an EV: convolution <span class="ref">slides 69, 70</span></h3>
+<div class="fig" id="m-conv"><p class="fig-title">From a stimulus to the expected signal</p><p class="fig-note">Calculated with the times of slide 69. Heights are scaled to 1.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>The stimulus presentation is represented with ones and zeros. It is <b>convolved with the hemodynamic response function</b>. The result is the final EV time series. This is needed because the BOLD signal follows the stimulus slowly and with a delay. <span class="ref">slide 69</span></p></div>
+
+<h3 id="s9-base">Why the baseline is not in the matrix <span class="ref">slides 70–72</span></h3>
+<p>Example of slide 70: the person sees a white cross (EV<sub>b</sub>, the <dfn>baseline</dfn> or control), texts (EV₁) and images (EV₂). Only one of them at a time:</p>
+<div class="table"><table>
+<thead><tr><th></th><th>cross</th><th>text</th><th>cross</th><th>image</th></tr></thead>
+<tbody>
+<tr><th scope="row">EV<sub>b</sub></th><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><th scope="row">EV₁</th><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">EV₂</th><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><th scope="row">Sum</th><td><b>1</b></td><td><b>1</b></td><td><b>1</b></td><td><b>1</b></td></tr>
+</tbody></table></div>
+<p>The sum is always 1. So if you know two rows, you can calculate the third. The baseline brings no new information. Columns that can be calculated from each other are <dfn>linearly dependent</dfn>, and then there is no single best solution for β.</p>
+<div class="exam"><b>Say this in the exam</b><p>The columns of the design matrix must be <b>linearly independent</b>. Hence the baseline (control condition) is not included in the matrix as an EV. The effects of the tasks are measured relative to the baseline. <span class="ref">slides 71, 72</span></p></div>
+
+<h3 id="s9-fit">Finding β: least squares <span class="ref">slides 72–74</span></h3>
+<div class="fig" id="m-glm"><p class="fig-title">Try it: fit the voxel by hand</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simulated voxel after the example of slides 72 and 73: Task 1, Task 1, Task 2. The gray area is the residual.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>The solution of the GLM computes the β parameters, to estimate the effect of each EV. It uses the <b>least-squares method</b>: it minimizes the sum of the squares of the residuals, the differences between the real and the estimated voxel intensity. If |β<sub>k</sub>| is sufficiently large, there is a linear relationship between X<sub>k</sub> and y. β<sub>k</sub> &gt; 0 is a positive regression effect, β<sub>k</sub> &lt; 0 a negative one. <span class="ref">slide 74</span></p></div>
+<p>With only one EV, this is a straight line through a cloud of points: y = β₀ + β₁ · x.</p>
+<div class="quiz" data-test="s9"></div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="topic" id="s10">
+<h2>10. Statistical hypothesis testing</h2>
+<h3 id="s10-why">Is β real or only chance? <span class="ref">slide 77</span></h3>
+<p>Now every voxel has its β. But noise also gives a β that is not exactly zero. And the size alone does not decide: a small β can be a real effect, a large one can be chance. A statistical test decides how much we can trust it.</p>
+<h3 id="s10-h0">The two hypotheses <span class="ref">slide 78</span></h3>
+<p>It works like a trial in court. We start with "not guilty". Only strong evidence changes this.</p>
+<div class="table"><table class="stack">
+<tbody>
+<tr><th scope="row">Null hypothesis H₀</th><td>β<sub>k</sub> = 0. The EV has no effect. β does not differ significantly from zero</td></tr>
+<tr><th scope="row">Alternative hypothesis H₁</th><td>β<sub>k</sub> ≠ 0. The EV has an effect</td></tr>
+</tbody></table></div>
+<p>You can also test several β together. A <dfn>contrast vector</dfn> c chooses them: H₀: c<sup>T</sup> · β = 0. Example of the slide: for β₁ + β₃, c<sup>T</sup> = [0 1 0 1 0 … 0]. The first number belongs to β₀.</p>
+<div class="beyond"><b>Beyond the slides</b><p>The most common contrast is a comparison. [0 1 −1] tests β₁ − β₂ = 0: does the voxel react differently to texts and to images?</p></div>
+
+<h3 id="s10-four">Four possible outcomes <span class="ref">slides 79, 80</span></h3>
+<div class="table"><table class="stack">
+<thead><tr><th></th><th>H₀ is true (no effect)</th><th>H₀ is false (real effect)</th></tr></thead>
+<tbody>
+<tr><th scope="row">We reject H₀</th><td data-l="No effect"><b>Type I error</b>: false positive. Probability α</td><td data-l="Real effect">Correct: true positive. Probability 1 − β</td></tr>
+<tr><th scope="row">We do not reject H₀</th><td data-l="No effect">Correct: true negative. Probability 1 − α</td><td data-l="Real effect"><b>Type II error</b>: false negative. Probability β</td></tr>
+</tbody></table></div>
+<p>The picture on slide 80: a doctor tells a man "You're pregnant!" and a pregnant woman "You're not pregnant!". The null hypothesis is "not pregnant". The man gets a <b>type I</b> error, the woman a <b>type II</b> error.</p>
+<p>Slide 80 asks which error we can afford. It gives no answer, because it <b>depends on the case</b>. With a false positive, you report an active area that does not exist. With a false negative, you miss a real one. Before an operation, a missed area can be worse. In a scientific paper, a false discovery is usually worse.</p>
+<div class="exam"><b>Say this in the exam</b><p>A type I error is a false positive: we reject a true null hypothesis. A type II error is a false negative: we do not reject a false null hypothesis. We never <b>accept</b> the null hypothesis. We only declare that we are unable to reject it. <span class="ref">slide 79</span></p></div>
+<div class="watch"><b>Watch out: β again</b><p>In this table β is the probability of a type II error. It has nothing to do with the coefficients β<sub>k</sub> of the GLM. The same letter is used for two things.</p></div>
+
+<h3 id="s10-p">T and the p-value <span class="ref">slides 81, 82</span></h3>
+<p>We compare β with its uncertainty: <b>T = β̂<sub>k</sub> / √var(β̂<sub>k</sub>)</b>. A large T means: the effect is large compared with the noise. T follows a known distribution, so we can look up how rare such a value is.</p>
+<div class="fig" id="m-p"><p class="fig-title">Try it: from T to p</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Calculated with the normal curve. The real T distribution is almost the same when there are many time points.</p></div>
+<div class="exam"><b>Say this in the exam</b><p>The <b>p-value</b> is the probability to obtain a test statistic at least as extreme as the observed one, assuming that the null hypothesis is true. It is compared with the significance level α, which says how strict the test is. If <b>p &lt; α</b>, we reject the null hypothesis: the difference from zero is statistically significant. Example: α = 0.05 means a confidence level of 95%. <span class="ref">slides 81, 82</span></p></div>
+<div class="watch"><b>Watch out: a very common mistake</b><p>p is <b>not</b> the probability that H₀ is true. It is calculated for a world <b>in which H₀ is true</b>. Always add "assuming the null hypothesis is true".</p></div>
+
+<h3 id="s10-tail">One-tailed and two-tailed <span class="ref">slide 83</span></h3>
+<div class="table"><table class="stack">
+<thead><tr><th></th><th>Null hypothesis</th><th>Finds</th></tr></thead>
+<tbody>
+<tr><th scope="row">One-tailed</th><td data-l="H₀">β<sub>k</sub> ≤ 0</td><td data-l="Finds">Effects in one direction: only activation (β &gt; 0)</td></tr>
+<tr><th scope="row">Two-tailed</th><td data-l="H₀">β<sub>k</sub> = 0</td><td data-l="Finds">Effects in both directions: activation and deactivation</td></tr>
+</tbody></table></div>
+<div class="watch"><b>Watch out: the picture on slide 83</b><ul>
+<li>The one-tailed curve has its colored area on the <b>left</b>. For H₀: β<sub>k</sub> ≤ 0 we look for large positive values, so it should be on the <b>right</b>.</li>
+<li>The two-tailed curve has 0.05 on <b>each</b> side and 0.90 in the middle. Together this is α = 0.10. For α = 0.05 there must be 0.025 on each side.</li></ul></div>
+
+<h3 id="s10-multi">Many voxels, many mistakes <span class="ref">slides 84, 85</span></h3>
+<p>The p-values of all voxels together make the <dfn>statistical map</dfn>: the colored areas on a brain image. But here is a trap. Buy one lottery ticket, and you will hardly win. Buy 100,000, and you will win something. If you test 100,000 voxels, some will look active only by chance.</p>
+<div class="fig" id="m-many"><p class="fig-title">Try it: 10,000 voxels with nothing but noise</p><p class="fig-cap" aria-live="polite"></p><div class="fig-ctl"></div><p class="fig-note">Simulated random values, one-tailed test. Red: false positive. Green: a voxel that is really active.</p></div>
+<div class="exam"><b>Say this in the exam</b><p><b>Multiple comparisons problem:</b> the test is performed separately at each voxel. Each test has a probability α of a type I error. With thousands of voxels, many false positives occur by chance, even without any true activation. For 100,000 tests and α = 5% we expect about <b>5,000</b> false positives. So p &lt; 0.05 is not sufficient for the whole brain. <span class="ref">slide 84</span></p></div>
+<div class="exam"><b>Say this in the exam</b><p><b>Bonferroni correction:</b> divide the desired overall significance level α by the number of tests, that is, the number of voxels. It controls the probability of making <b>at least one</b> false positive across all tests, the Family-Wise Error Rate (FWER). <span class="ref">slide 85</span></p></div>
+<p>Example: 0.05 / 100,000 = 0.0000005 for each voxel. The brain images at the bottom of slide 85 show the same idea: the higher the threshold for t, the fewer voxels stay, first the small false spots, then also parts of the real areas.</p>
+<div class="quiz" data-test="s10"></div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section class="topic" id="s11">
+<h2>11. MRI and fMRI on one page</h2>
+<p class="no-print fig-ctl" style="padding:0"><button type="button" id="print-sum">Print this page</button> <button type="button" id="read-sum">Mark as read</button></p>
+<h3>The way of the signal</h3>
+<div class="table"><table class="stack">
+<tbody>
+<tr><th scope="row">Order</th><td>Spin → magnetic moment μ. Random without field. B₀: parallel / anti-parallel → net magnetization M along z. Larmor precession.</td></tr>
+<tr><th scope="row">Disturb</th><td>RF pulse B₁ with the Larmor frequency: brings the moments in phase and tips M toward the x-y plane by the flip angle.</td></tr>
+<tr><th scope="row">Listen</th><td>Pulse off → relaxation (T1, T2). The rotating M<sub>xy</sub> induces the FID in the coil.</td></tr>
+<tr><th scope="row">Locate</th><td>Gradients: slice selection (with RF) → phase encoding (short) → frequency encoding (during the measurement).</td></tr>
+<tr><th scope="row">Image</th><td>Each phase step fills a line of k-space. Inverse 2-D Fourier transform → slice. Slices → 3-D.</td></tr>
+<tr><th scope="row">Scanner</th><td>Magnet (1.5 T, 3 T; 7 T special) with shimming, gradient coils (mT/m), RF coils, Faraday cage.</td></tr>
+<tr><th scope="row">fMRI</th><td>Activity → O₂ demand → blood flow rises more than consumption → more oxyhemoglobin → contrast (BOLD). Slow: dip, peak, undershoot.</td></tr>
+<tr><th scope="row">Preprocessing</th><td>Artifacts, slice timing (reference slice, shift, interpolate), motion (rigid), segmentation, smoothing (Gaussian, FWHM), normalization (Talairach / MNI, distorts).</td></tr>
+<tr><th scope="row">Analysis</th><td>GLM for each voxel → β by least squares → T → p &lt; α? → statistical map with Bonferroni correction.</td></tr>
+</tbody></table></div>
+<h3>Formulas and numbers</h3>
+<div class="table"><table class="stack">
+<tbody>
+<tr><th scope="row">Physics</th><td>μ = γI, γ = q/2m. ω₀ = −γB₀. M = Σμ<sub>i</sub>. α = γB₁Δt. M<sub>xy</sub> = M₀e<sup>−t/T2</sup></td></tr>
+<tr><th scope="row">Constants</th><td>T1: 63% back. T2: 37% left. T2* &lt; T2</td></tr>
+<tr><th scope="row">Encoding</th><td>B(r) = [B₀ + G<sub>x</sub>(x−x₀) + G<sub>y</sub>(y−y₀) + G<sub>z</sub>(z−z₀)]ẑ</td></tr>
+<tr><th scope="row">fMRI</th><td>Slice timing not needed if TR ≤ 2 s. Motion: correct above 0.5 voxel. FWHM ≈ 2.355σ</td></tr>
+<tr><th scope="row">Statistics</th><td>y = Xβ + ε. EV = stimulus ∗ hemodynamic response. T = β̂/√var(β̂). 100,000 tests at 5% → 5,000 false positives. Bonferroni: α / number of voxels</td></tr>
+</tbody></table></div>
+<h3>Pairs people confuse</h3>
+<div class="table"><table class="stack">
+<tbody>
+<tr><th scope="row">B₀ / B₁</th><td>Strong, constant, along z / weak, rotating RF pulse in the x-y plane</td></tr>
+<tr><th scope="row">T1 / T2</th><td>Longitudinal, spin-lattice, recovery / transverse, spin-spin, decay</td></tr>
+<tr><th scope="row">Phase / frequency encoding</th><td>Gradient short, then off / gradient on during the measurement</td></tr>
+<tr><th scope="row">k-space center / edge</th><td>Low frequencies, shapes / high frequencies, details</td></tr>
+<tr><th scope="row">Passive / active shimming</th><td>Metal plates / coils</td></tr>
+<tr><th scope="row">DTI / fMRI</th><td>Water diffusion, tracts / blood oxygen, activity</td></tr>
+<tr><th scope="row">Motion correction / normalization</th><td>Same person, rigid / to a template, distorted</td></tr>
+<tr><th scope="row">Type I / type II</th><td>False positive (α) / false negative (β)</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="topic no-print" id="exam">
+<h2>Final exam</h2>
+<p>20 multiple choice and 6 open questions from all ten sections. All of them are new. Do it without looking back. Each question is worth one point.</p>
+<div class="quiz" data-test="exam" style="border:0;margin-top:1.5rem;padding-top:0"></div>
+</section>
+
+<section class="topic no-print" id="progress">
+<h2>My progress</h2>
+<p>Your answers are saved in this browser only.</p>
+<div id="overview"></div>
+</section>
+
+<section class="topic no-print" id="extra">
+<h2>Not on the exam list</h2>
+<p>These slides are in the lecture, but slide 93 does not list them for the 2026–2027 exam. Here is the short version. The tests never ask about them.</p>
+
+<h3 id="x-seq">Pulse sequence, TR and TE <span class="ref">slides 26, 27</span></h3>
+<p>The order of one measurement: slice gradient with RF pulse → phase gradient on → phase gradient off → frequency gradient with the measurement (<dfn>readout</dfn>). A drawing of this timing is a <dfn>pulse sequence diagram</dfn>. The phase encoding axis is usually the shorter axis of the body part.</p>
+<ul>
+  <li><dfn>TR</dfn>, repetition time: from one pulse sequence to the next.</li>
+  <li><dfn>TE</dfn>, echo time: from the RF pulse to the measurement of the echo.</li>
+</ul>
+
+<h3 id="x-art">Artifacts <span class="ref">slides 38–41</span></h3>
+<div class="table"><table class="stack">
+<thead><tr><th>Artifact</th><th>Cause</th><th>What helps</th></tr></thead>
+<tbody>
+<tr><th scope="row">Zipper</th><td data-l="Cause">Hardware or software problems, poor shielding</td><td data-l="Helps">–</td></tr>
+<tr><th scope="row">Central point</th><td data-l="Cause">Constant offset (DC) in the signal</td><td data-l="Helps">Receiver calibration, signal processing</td></tr>
+<tr><th scope="row">Aliasing</th><td data-l="Cause">Field of view smaller than the body part</td><td data-l="Helps">Larger field of view, software, surface coil</td></tr>
+<tr><th scope="row">Entry slice</th><td data-l="Cause">Blood brings nuclei that were not excited into the slice</td><td data-l="Helps">Specialized pulses</td></tr>
+<tr><th scope="row">Susceptibility</th><td data-l="Cause">Uneven field, for example because of dental braces</td><td data-l="Helps">Specialized pulses</td></tr>
+<tr><th scope="row">Chemical shift</th><td data-l="Cause">H⁺ in fat and in water have slightly different Larmor frequencies</td><td data-l="Helps">–</td></tr>
+<tr><th scope="row">Ghosting</th><td data-l="Cause">Movement, heartbeat, breathing</td><td data-l="Helps">Gating: measure in step with heart or breathing</td></tr>
+</tbody></table></div>
+
+<h3 id="x-con">Image contrast <span class="ref">slides 43, 44</span></h3>
+<p>The settings decide which property makes the contrast: T1, T2 or the <dfn>proton density</dfn> (PD, how many protons there are).</p>
+<div class="table"><table class="stack">
+<thead><tr><th>Tissue</th><th>T1-weighted</th><th>T2-weighted</th></tr></thead>
+<tbody>
+<tr><th scope="row">Water, brain fluid (CSF)</th><td data-l="T1">Black</td><td data-l="T2">White</td></tr>
+<tr><th scope="row">Gray matter</th><td data-l="T1">Gray</td><td data-l="T2">Light gray</td></tr>
+<tr><th scope="row">White matter</th><td data-l="T1">White</td><td data-l="T2">Dark gray</td></tr>
+</tbody></table></div>
+
+<h3 id="x-app">Applications <span class="ref">slides 50–54</span></h3>
+<ul>
+  <li>Diagnosis and monitoring: tumors, inflammation, hernia, dementia, epileptic areas, effect of a treatment.</li>
+  <li><dfn>ROI</dfn> (region of interest): an area marked by an expert, or found by a program with a seed point, clustering or a mask.</li>
+  <li>Statistical maps and brain networks, for one person or a group, healthy or ill.</li>
+  <li>fMRI together with EEG: fMRI shows <b>where</b> (spatial resolution), EEG shows <b>when</b> (temporal resolution).</li>
+  <li>Surgery: plan the operation, protect important areas, check afterwards.</li>
+</ul>
+
+<h3 id="x-glm">GLM solution and group analysis <span class="ref">slides 75, 76</span></h3>
+<p>The least-squares solution as a formula: <b>β̂ = (X<sup>T</sup>X)<sup>−1</sup>X<sup>T</sup>Y</b>. For groups there are two levels. First level: one model for each person. Second level: the β of all persons become the data of a new model.</p>
+
+<h3 id="x-dicom">DICOM and software <span class="ref">slides 87–91</span></h3>
+<p><dfn>DICOM</dfn> is the standard format for medical images. A file has a <b>header</b> with information (patient, study, series, instance) and the image data. Each entry has a number of two parts, group and element, for example (0008,0020). Type 1 entries must exist and have a value. Type 2 must exist but can be empty. Type 3 is optional. Software: MATLAB with SPM, Python with pydicom, FSL. Some programs use <b>NIfTI</b> files instead.</p>
+</section>
+</main>
+</div>
+
+<script src="../assets/js/dsp.js"></script>
+<script src="../assets/js/anim.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script src="physics.js"></script>
+<script src="image.js"></script>
+<script src="fmri.js"></script>
+<script>
+  (function () {
+    let scores = {};
+    const paint = () => Bio.paintToc({ ...scores, s11: { done: Bio.store.get("bio.mri.read11", false) } });
+    const btn = document.getElementById("read-sum");
+    const label = () => { const on = Bio.store.get("bio.mri.read11", false); btn.setAttribute("aria-pressed", on); btn.textContent = on ? "✓ Read" : "Mark as read"; paint(); };
+    btn.addEventListener("click", () => { Bio.store.set("bio.mri.read11", !Bio.store.get("bio.mri.read11", false)); label(); });
+    label();
+    Bio.quiz("../data/mri-questions.json", (s) => { scores = s; paint(); });
+    document.getElementById("print-sum").addEventListener("click", () => {
+      document.body.classList.add("print-summary"); window.print(); document.body.classList.remove("print-summary");
+    });
+  })();
+</script>
+</body>
+</html>
