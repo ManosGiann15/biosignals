@@ -1,5 +1,5 @@
 /* Shows and marks the exercises of exercises.js. Used by the "Exam practice" part of each
-   lecture (Bio.practice) and by the mock exam (mock/mock.js, through Bio.showExercise). */
+   lecture (Bio.practice) and by the mock exam (mock/mock.js, through Bio.showExercise). mock/more.html has the lectures without a page. */
 (function () {
   "use strict";
   const Bio = window.Bio, X = Bio.exercises;
@@ -53,13 +53,13 @@
         inp.addEventListener("change", () => { a.set = a.set.filter((k) => k !== i); if (inp.checked) a.set.push(i); o.change(); });
         const lab = h("label", { className: "q-opt" }, inp, html("span", "", c.h + (o.marked ? `<br><span class="muted">${c.why}</span>` : "")));
         if (o.marked && c.ok) { lab.classList.add(on ? "right" : "wrong"); lab.append(html("span", "mark", on ? "✓ Right" : "✗ You missed this")); }
-        else if (o.marked && on) { lab.classList.add("wrong"); lab.append(html("span", "mark", "✗ Not noise")); }
+        else if (o.marked && on) { lab.classList.add("wrong"); lab.append(html("span", "mark", "✗ Not right")); }
         return lab;
       });
     },
     order(p, a, o) {
       a.seq = a.seq || [];
-      const Z = "ABCDEFGH", grid = h("div", { className: "ex-cards" }), say = html("p", "ex-seq", ""); say.setAttribute("aria-live", "polite");
+      const Z = "ABCDEFGH", what = p.text ? "steps" : "pictures", grid = h("div", { className: "ex-cards" + (p.text ? " text" : "") }), say = html("p", "ex-seq", ""); say.setAttribute("aria-live", "polite");
       const cards = p.cards.map((c, i) => {
         const b = h("button", { type: "button", className: "ex-card", disabled: o.marked, innerHTML: `<span class="nr"></span>${c}` });
         b.addEventListener("click", () => { a.seq = a.seq.includes(i) ? a.seq.filter((k) => k !== i) : [...a.seq, i]; sync(); o.change(); });
@@ -67,7 +67,7 @@
       });
       const sync = () => {
         cards.forEach((b, i) => { const k = a.seq.indexOf(i); b.querySelector(".nr").textContent = k < 0 ? "" : k + 1; b.setAttribute("aria-pressed", k >= 0); });
-        say.innerHTML = a.seq.length ? `Your order: <b>${a.seq.map((i) => Z[i]).join(", ")}</b>` : o.marked ? "You gave no order." : "Click the pictures one after the other. Click again to take one out.";
+        say.innerHTML = a.seq.length ? `Your order: <b>${a.seq.map((i) => Z[i]).join(", ")}</b>` : o.marked ? "You gave no order." : `Click the ${what} one after the other. Click again to take one out.`;
       };
       sync();
       const out = [grid, html("div", "", p.note || ""), say];
@@ -97,18 +97,18 @@
     if (o.marked) {
       const sl = e.slides.length ? `Slide${e.slides.length > 1 ? "s" : ""} ${e.slides.join(", ")}.` : "Not on the slides.", s = h("div", { className: "q-fb" }, html("p", "", "<b>Solution, step by step</b>"), html("ol", "", x.sol.map((t) => `<li>${t}</li>`).join("")));
       if (x.solFig) s.append(html("div", "q-fig", x.solFig));
-      s.append(h("p", {}, sl + " ", h("a", { href: (o.base ? `${o.base}${e.lec}/index.html` : "") + e.link, textContent: "Go to this part of the notes" }))); box.append(s);
+      s.append(e.src ? html("p", "", "In the slides: " + e.src) : h("p", {}, sl + " ", h("a", { href: (o.base ? `${o.base}${e.lec}/index.html` : "") + e.link, textContent: "Go to this part of the notes" }))); box.append(s);
     }
     return box;
   }
 
-  /* the practice part of one lecture */
-  function practice(lec) {
-    const KEY = "bio.practice.v1", list = X.list.filter((e) => e.lec === lec), root = document.getElementById("practice-list"), toc = document.getElementById("practice-toc");
+  /* the practice part of one lecture, or of several with a heading for each */
+  function practice(...lecs) {
+    const KEY = "bio.practice.v1", list = X.list.filter((e) => lecs.includes(e.lec)), root = document.getElementById("practice-list"), toc = document.getElementById("practice-toc");
     let all = Bio.store.get(KEY, {});
     const save = () => Bio.store.set(KEY, all), pc = (v) => Math.round(v * 100) + "%";
     const paint = [];
-    const head = () => { const n = list.filter((e) => (all[e.id]?.best || 0) >= 0.85).length; toc.textContent = n ? `${n}/${list.length}` : ""; paint.forEach((f) => f()); };
+    const head = () => { const n = list.filter((e) => (all[e.id]?.best || 0) >= 0.85).length; if (toc) toc.textContent = n ? `${n}/${list.length}` : ""; paint.forEach((f) => f()); };
     const items = list.map((e) => {
       const stat = html("span", "ex-stat", ""), body = h("div"), d = h("details", { className: "ex", id: "x-" + e.id }, h("summary", {}, html("span", "ex-name", `${e.title}${e.asked ? ' <span class="tag-asked">Asked last year</span>' : ""}`), html("span", "ex-kind", e.kind), stat), body);
       paint.push(() => { const r = all[e.id] || {}; stat.textContent = r.best == null ? "not tried" : (r.best >= 0.85 ? "✓ " : "") + "best " + pc(r.best); });
@@ -129,10 +129,10 @@
       return d;
     });
     const wipe = button("Delete my practice results", false, () => {
-      if (!confirm(`Delete your results of these ${X.names[lec]} exercises? This cannot be undone.`)) return;
+      if (!confirm(`Delete your results of these ${lecs.map((l) => X.names[l]).join(", ")} exercises? This cannot be undone.`)) return;
       list.forEach((e) => delete all[e.id]); save(); items.forEach((d) => d.redraw()); head();
     });
-    root.replaceChildren(...items, h("p", { className: "ex-row" }, wipe)); head();
+    root.replaceChildren(...(lecs.length > 1 ? lecs.flatMap((l) => [html("h2", "", X.names[l]), h("div", { className: "ex-list" }, ...items.filter((_, i) => list[i].lec === l))]) : items), h("p", { className: "ex-row" }, wipe)); head();
     /* a link such as #x-ecg-strip opens the exercise */
     const jump = () => { const d = items.find((i) => "#" + i.id === location.hash); if (d) { d.open = true; d.scrollIntoView(); } };
     addEventListener("hashchange", jump); jump();

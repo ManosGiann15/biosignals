@@ -22,6 +22,10 @@
   --btn-ink: #ffffff;
   --exam-bg: #fff3b8;
   --exam-ink: #2b2300;
+  --asked-bg: #ffdad5;     /* "Asked last year": box, and the label */
+  --asked-ink: #3a0805;
+  --asked-tag: #b3261e;
+  --asked-tag-ink: #ffffff;
   --good: #146c2e;
   --bad: #b3261e;
 
@@ -73,6 +77,10 @@
   --btn-ink: #13191e;
   --exam-bg: #463c0c;
   --exam-ink: #fff6cf;
+  --asked-bg: #5e1d18;
+  --asked-ink: #ffebe8;
+  --asked-tag: #ff9d94;
+  --asked-tag-ink: #2b0503;
   --good: #7ddb95;
   --bad: #ff9d94;
   --c-na: #f59a4a;
@@ -198,10 +206,13 @@ section.topic > h2 { border-top: 3px solid var(--ink); padding-top: 1.25rem; }
 .beyond { border: 1.5px dashed var(--control); }
 .watch { border: 2px solid var(--ink); }
 .watch > b:first-child::before { content: "⚠ "; }
-.asked { border: 5px double var(--control); }
+.asked { background: var(--asked-bg); color: var(--asked-ink); border-left: 7px solid var(--asked-tag); }
+.asked .ref { background: transparent; color: inherit; padding-left: 0; }
+.asked a, .asked .c { color: inherit; }
 .asked > b:first-child::before { content: "✎ "; }
-.tag-asked { display: inline-block; font-size: .875rem; line-height: 1.3; font-weight: 600; border: 1.5px solid var(--control); border-radius: 5px; padding: .05rem .45rem; vertical-align: .1em; white-space: nowrap; }
-.asked-list { columns: 2 20rem; max-width: 52rem; margin-bottom: 2.5rem; }
+.tag-asked { display: inline-block; font-size: .875rem; line-height: 1.3; font-weight: 700; background: var(--asked-tag); color: var(--asked-tag-ink); border-radius: 5px; padding: .12rem .5rem; vertical-align: .1em; white-space: nowrap; }
+.asked-list { columns: 2 20rem; max-width: 52rem; }
+section.asked { margin-bottom: 2.5rem; } .asked h2 { margin-top: 0; }
 .asked-list li { break-inside: avoid; }
 
 /* tables */
@@ -337,6 +348,8 @@ tbody th { font-weight: 700; }
 .ex-card[aria-pressed="true"] { background: var(--bg); color: var(--ink); border: 2.5px solid var(--ink); }
 .ex-card .nr { position: absolute; top: .35rem; right: .35rem; min-width: 1.75rem; line-height: 1.75rem; border-radius: 6px; background: var(--btn-bg); color: var(--btn-ink); font-weight: 700; }
 .ex-card .nr:empty { display: none; }
+.ex-cards.text { grid-template-columns: minmax(0, 1fr); max-width: 40rem; gap: .5rem; }
+.ex-txt { display: block; padding: .3rem 2.6rem .3rem .5rem; text-align: left; font-size: 1.0625rem; line-height: 1.4; font-weight: 400; }
 .ex-seq { margin: .75rem 0; }
 .mock-main { max-width: 48rem; }
 .mock-about { margin-bottom: 1.5rem; } .mock-about summary { cursor: pointer; } .mock-about p { margin-top: .5rem; }

@@ -142,6 +142,6 @@ function matrix(A) {
   return svg(x + n * s + 4, y + n * s + 4, "Adjacency matrix with weights. " + A.map((r, i) => `Row ${AZ[i]}: ${r.join(", ")}`).join(". "), b, 330);
 }
 
-const Pics = { heart, mini, key, strip, granger, scene, glm, plot, trace, headMap, HEAD, graph, matrix, AZ };
+const Pics = { heart, mini, key, strip, granger, scene, glm, plot, trace, headMap, HEAD, graph, matrix, AZ, svg, line, text };
 if (typeof module !== "undefined") module.exports = Pics; else window.Pics = Pics;
 })();

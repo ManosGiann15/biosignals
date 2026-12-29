@@ -1,10 +1,11 @@
 /* Exam-style exercises. Each entry has make(R): R gives random numbers from one seed, so the same
    seed always gives the same exercise. Works in the browser (Bio.exercises) and in node (tests).
+   The lectures without a page, and the plan of the mock tests, are in exercises-more.js.
    Parts of an exercise:
      num    f: [{ l: label, u: unit, v: right value, tol: allowed error (absolute), pct: percent }]
      mc     q, o: [{ h: text, ok: right?, why }]      one right option
      multi  q, o: [{ h: text, ok, why }]              several right options
-     order  q, cards: [html], right: [card numbers in the right order]
+     order  q, cards: [html], right: [card numbers in the right order], text: true for cards with words
      open   q, model, pts: [points to tick]
    w: weight of the part inside the exercise (1 if not given). d: the given numbers, for the tests. */
 (function () {
@@ -298,20 +299,7 @@ function score(p, a) {
 }
 const total = (x, ans) => x.parts.reduce((s, p, i) => s + (p.w || 1) * score(p, ans[i]), 0) / x.parts.reduce((s, p) => s + (p.w || 1), 0);
 
-/* ---------- the mock exam ---------- */
-/* topic 1 is always the pair that was worth 3 points; the other ten are worth 7 together */
 const byId = Object.fromEntries(L.map((e) => [e.id, e]));
-function plan(mode, seed) {
-  const R = dice(seed), out = [["mri-glm", 1.5], ["mri-grad", 1.5]], noise = () => R.pick(["emg-noise", "ecg-noise", "eeg-noise", "ecg-dirty", "eeg-dirty"]);
-  if (mode === "last") out.push(["emg-adc", 0.7], ["connectivity-lag", 0.6], ["mri-kspace", 0.4], ["ecg-six", 0.6], ["ecg-strip", 0.7], ["ecg-leads", 1], ["mri-recall", 1], [noise(), 0.5], ["connectivity-granger", 0.9], ["eeg-ep", 0.6]);
-  else {
-    const old = R.some([R.pick(["emg-adc", "eeg-adc"]), "connectivity-lag", "mri-kspace", R.pick(["ecg-six", "ecg-part"]), "ecg-strip", "ecg-leads", "mri-recall", noise(), "connectivity-granger", "eeg-ep"], 5);
-    const neu = ["emg", "ecg", "eeg", "mri", "connectivity"].map((l) => R.pick(L.filter((e) => e.lec === l && !e.asked)).id);
-    out.push(...R.mix([...old, ...neu]).map((id) => [id, 0.7]));
-  }
-  return out.map(([id, pts], i) => ({ id, pts, seed: (seed * 31 + i * 7919 + 17) >>> 0 }));
-}
-
-const X = { list: L, byId, make: (id, seed) => byId[id].make(dice(seed)), dice, readings, right, score, total, plan, fmt, names: { emg: "EMG", ecg: "ECG", eeg: "EEG", mri: "MRI", connectivity: "Connectivity" } };
+const X = { list: L, byId, make: (id, seed) => byId[id].make(dice(seed)), dice, readings, right, score, total, fmt, kit: { one, fmt, sg, br, s3, rnd, dice, CALC, READ, ORDER, PICK, WHY, WRITE }, names: { emg: "EMG", ecg: "ECG", eeg: "EEG", mri: "MRI", connectivity: "Connectivity" } };
 if (node) module.exports = X; else window.Bio.exercises = X;
 })();

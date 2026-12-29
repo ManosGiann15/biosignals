@@ -62,7 +62,9 @@ repository name works.
 | `assets/js/exercises.js` | The exam-style exercises, with new numbers each time |
 | `assets/js/practice.js` | Shows and marks them: the part "Exam practice" on each page |
 | `assets/js/pictures.js` | The drawings in the exercises |
-| `mock/index.html`, `mock/mock.js` | The mock exam: timer, marking, results |
+| `assets/js/exercises-more.js` | Exercises for the lectures without a page (introduction, signal processing, machine learning), and the plan of the mock tests |
+| `mock/index.html`, `mock/mock.js` | The mock tests: timer, marking, results |
+| `mock/more.html` | Practice for the lectures without a page |
 | `assets/js/dsp.js` | Signal math: filters, spectrum, ICA, simulated signals, MRI, connectivity, networks |
 | `tests/check.js` | Content checks: `node tests/check.js` |
 | `source/` | The lecture slides. Not in git |
@@ -101,7 +103,9 @@ link to the notes, slides, and a function that makes the question, the answers a
 The kinds of answers are explained at the top of the file. `d` holds the given numbers. If an exercise has number
 fields, add a second calculation of them to `SOLVE` in `tests/check.js`; the check compares both for 400 versions.
 
-The mock exam takes its exercises from the function `plan` in the same file. There you can also change the points.
+`exercises-more.js` works in the same way, but with `src` (where it is in the slides) instead of the link and the slides.
+The mock tests are at the end of that file: `TYPES` has the question types of last year with their points, `TESTS` the
+exercises of each test, one for each type and in the same order. For a new test, add a line to `TESTS`.
 Results are saved in the browser: `bio.practice.v1` and `bio.mock.v1`.
 
 ## Add another page
